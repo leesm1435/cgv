@@ -1,1 +1,101 @@
-/*# sourceMappingURL=Main.css.map */
+.specialWrap {
+  background-color: #111;
+  width: 100%;
+  height: 800px;
+}
+.specialWrap h2 {
+  padding: 50px;
+  color: #fff;
+  font-size: 50px;
+  font-weight: bold;
+}
+.specialWrap .movieWrap {
+  width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+}
+.specialWrap .movieWrap > li {
+  z-index: 100;
+  background-color: #333;
+  width: 165px;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.specialWrap .movieWrap > li:hover {
+  background-color: #111;
+}
+.specialWrap .movieWrap > li img {
+  height: 30px;
+}
+.specialWrap .movieWrap > li:nth-child(2) img {
+  height: 40px;
+}
+.specialWrap .movieWrap > li:nth-child(3) img {
+  height: 50px;
+}
+.specialWrap .movieWrap > li:nth-child(4) img {
+  height: 40px;
+}
+.specialWrap .movieWrap > li:nth-child(5) img {
+  height: 50px;
+}
+.specialWrap .movieWrap > li:nth-child(6) img {
+  height: 42px;
+}
+.specialWrap .movieWrap > li:nth-child(7) img {
+  height: 45px;
+}
+.specialWrap .movieWrap > li > a {
+  position: absolute;
+  width: 1200px;
+  top: 70px;
+  left: 0;
+}
+.specialWrap .movieWrap > li > a .textWrap {
+  width: 1200px;
+  height: 500px;
+  position: relative;
+}
+.specialWrap .movieWrap > li > a .textWrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 60%);
+  pointer-events: none;
+}
+.specialWrap .movieWrap > li > a .textWrap > img {
+  border-radius: 15px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  width: 100% !important;
+  height: 100% !important;
+}
+.specialWrap .movieWrap > li > a .textWrap .sSmallTitle {
+  position: absolute;
+  bottom: 50px;
+  left: 40px;
+  z-index: 100;
+  font-size: 20px;
+  font-weight: 300;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+}
+.specialWrap .movieWrap > li > a .textWrap .sSmallTitle .sBigTitle {
+  font-size: 60px;
+  font-weight: bold;
+}
+.specialWrap .movieWrap > li > a .textWrap p {
+  width: 400px;
+  position: absolute;
+  color: #fff;
+  bottom: 50px;
+  font-size: 20px;
+  right: 40px;
+}/*# sourceMappingURL=Main.css.map */

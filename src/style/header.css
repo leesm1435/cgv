@@ -6,6 +6,7 @@ header {
   width: 100%;
 }
 header > h1 {
+  flex-shrink: 0;
   width: 180px;
   height: 100%;
   padding: 10px 20px;
