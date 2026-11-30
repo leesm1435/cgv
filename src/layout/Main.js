@@ -3,6 +3,7 @@ import Icecon from '../components/Icecon';
 import MainContent from '../components/MainContent'
 import Store from '../components/Store'
 import Special from '../components/Special';
+import Help from '../components/Help';
 
 function Main() {
   return (
@@ -11,6 +12,7 @@ function Main() {
     <Icecon />
     <Store />
     <Special/>
+    <Help/>
     </>
   )
 }

@@ -36,7 +36,7 @@ export default function Header() {
         </ul>
       </li>
       <li>
-        <Link to="극장">극장</Link>
+        <Link to="/theaters">극장</Link>
         <ul className="sub">
           <li><Link to="submenu">서브메뉴</Link></li>
           <li><Link to="submenu">서브메뉴</Link></li>
