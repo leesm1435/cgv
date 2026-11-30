@@ -110,7 +110,6 @@ header .iconBox {
   position: relative;
   display: flex;
   margin-left: auto;
-  line-height: 120px;
   font-size: 26px;
   width: 400px;
 }
@@ -123,7 +122,8 @@ header .iconBox .searchbox {
 }
 header .iconBox .searchbox > input[type=text] {
   position: absolute;
-  right: 0;
+  right: -25px;
+  top: 52px;
   margin: 0 20px;
   width: 200px;
   border-radius: 10px;
@@ -132,7 +132,7 @@ header .iconBox .searchbox > input[type=text] {
   border: none;
 }
 header .iconBox .searchbox a {
-  padding: 0 30px;
+  padding: 0 px;
   right: 0;
   z-index: 10;
   position: absolute;
@@ -140,7 +140,7 @@ header .iconBox .searchbox a {
 }
 header .iconBox > a {
   padding: 0 20px;
-  top: 20px;
+  top: 75px;
   position: relative;
   right: 10px;
   color: #fff;

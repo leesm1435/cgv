@@ -15,7 +15,10 @@
   font-weight: bold;
   padding-top: 100px;
 }
-.LP_wrap > form > p {
+.LP_wrap > form > .LP_labelId,
+.LP_wrap > form > .LP_labelPw {
+  width: 100%;
+  display: block;
   text-align: left;
   font-size: 16px;
   padding: 40px 0px 10px 0px;
@@ -92,8 +95,39 @@
   padding: 20px 0px 20px 0px;
   color: #333;
 }
+.LP_wrap > form > .LP_easyTitle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  margin: 30px 0px 10px 0px;
+}
+.LP_wrap > form > .LP_easyTitle > span {
+  flex: 1;
+  height: 1px;
+  background: #ccc;
+}
+.LP_wrap > form > .LP_easyTitle > p {
+  font-size: 20px;
+  font-weight: 500;
+}
+.LP_wrap > form > .LP_easyList {
+  display: flex;
+  width: 500px;
+  margin: 40px auto 40px auto;
+  justify-content: center;
+}
+.LP_wrap > form > .LP_easyList > li {
+  margin: 0px 10px;
+}
 .LP_wrap > form > .LP_easyList > li > button {
-  border: none;
-  border-radius: 5px;
   cursor: pointer;
+  border: none;
+  width: 60px;
+  height: 60px;
+  background: #fff;
+}
+.LP_wrap > form > .LP_easyList > li > button > img {
+  width: 100%;
 }/*# sourceMappingURL=Login.css.map */
