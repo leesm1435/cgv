@@ -65,18 +65,18 @@ export default function Header() {
 
   <ul className="lnb">
     <li><Link to="/login">로그인</Link></li>
-    <li><Link to="회원가입">회원가입</Link></li>
+    <li><Link to="/join">회원가입</Link></li>
     <li><Link to="고객센터">고객센터</Link></li>
   </ul>
       {/* //////////////////////////////// */}
     <div className='iconBox'>
       <div className="searchbox">
-        <Link>
+        <Link to="/search"> 
           <FontAwesomeIcon icon={faMagnifyingGlass} />
         </Link>
         <input type="text" id="search" />
       </div>
-      <Link>
+      <Link to="/mypage">
         <FontAwesomeIcon icon={faUser} />
       </Link>
     </div>

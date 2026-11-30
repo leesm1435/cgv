@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import "../style/Login.css";
 
 function Login() {
@@ -12,16 +12,18 @@ function Login() {
           <form>
             <h2 className="LP_h2">로그인</h2>
 
-            <p>아이디</p>
+            <label className="LP_labelId" htmlFor="LP_idBox">아이디</label>
             <input
+              id="LP_idBox"
               type="text"
               name="userId"
               placeholder="아이디를 입력해주세요"
               required
             />
 
-            <p>비밀번호</p>
+            <label className="LP_labelPw" htmlFor="LP_pwBox">비밀번호</label>
             <input
+              id="LP_pwBox"
               type="password"
               name="password"
               placeholder="비밀번호를 입력해주세요."
@@ -36,12 +38,12 @@ function Login() {
             <button type="submit">로그인</button>
 
             <ul className="LP_accountLink">
-              <li><Link to="/signup">회원가입</Link></li>
+              <li><Link to="/join">회원가입</Link></li>
               <li><Link to="/findid">아이디 찾기</Link></li>
               <li><Link to="/findpassword">비밀번호 찾기</Link></li>
             </ul>
 
-            <Link to="/nonemembers">비회원으로 예매조회</Link>
+            <Link to="/nonmember">비회원으로 예매조회</Link>
 
             {/* 간편 로그인 */}
             <div className="LP_easyTitle">
@@ -52,15 +54,15 @@ function Login() {
 
             <ul className="LP_easyList">
               <li>
-                <button type="button" className="LP_naver">naver</button>
+                <button type="button" className="LP_naver"><img src={`/images/naver_btn.png`} /></button>
               </li>
 
               <li>
-                <button type="button" className="LP_kakao">kakao</button>
+                <button type="button" className="LP_kakao"><img src={`/images/kakao_btn.png`} /></button>
               </li>
 
               <li>
-                <button type="button" className="LP_google">google</button>
+                <button type="button" className="LP_google"><img src={`/images/google_btn.png`} /></button>
               </li>
             </ul>
           </form>

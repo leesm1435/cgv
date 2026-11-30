@@ -5,7 +5,6 @@ import Header from './layout/Header';
 import Main from './layout/Main';
 import Footer from './layout/Footer';
 import Login from './components/Login'
-import Theaters from './components/Theaters';
 
 function App() {
   return (
@@ -17,7 +16,6 @@ function App() {
         <Route path='/' element={<Main />} />
         <Route path='/cgv/' element={<Main />} />
         <Route path='/login' element={<Login />} />
-        <Route path='/theaters' element={<Theaters />} />
 
         </Routes>
 
