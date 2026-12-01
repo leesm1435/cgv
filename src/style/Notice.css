@@ -1,0 +1,53 @@
+.noticeWrap {
+  width: 100%;
+  padding: 20px 0 100px 0;
+}
+.noticeWrap h2 {
+  width: 1200px;
+  margin: 0 auto;
+  font-size: 30px;
+  font-weight: bold;
+  line-height: 90px;
+}
+.noticeWrap .noticeTable {
+  margin: 0 auto;
+  width: 1200px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  position: relative;
+}
+.noticeWrap .noticeTable th:nth-child(1) {
+  border: 1px;
+  width: 50px;
+}
+.noticeWrap .noticeTable th:nth-child(2) {
+  text-indent: 50px;
+  width: auto;
+}
+.noticeWrap .noticeTable th:nth-child(3) {
+  width: 150px;
+}
+.noticeWrap .noticeTable th:nth-child(4) {
+  width: 150px;
+}
+.noticeWrap .noticeTable .noticeTableHead tr:first-child {
+  background-color: #333;
+  line-height: 60px;
+  height: 60px;
+}
+.noticeWrap .noticeTable .noticeTableBody tr {
+  border: 1px solid rgba(51, 51, 51, 0.3568627451);
+  height: 60px;
+  line-height: 60px;
+  font-weight: 400;
+}
+.noticeWrap .noticeTable .noticeTableBody tr th:nth-child(2) {
+  text-align: left;
+  font-weight: 500;
+}
+.noticeWrap .noticeTable .noticeTableBody tr:nth-child(2n) {
+  background-color: #999;
+}
+.noticeWrap .noticeTable .noticeTableBody tr:nth-child(2n+1) {
+  background-color: rgba(153, 153, 153, 0.6705882353);
+}/*# sourceMappingURL=Notice.css.map */

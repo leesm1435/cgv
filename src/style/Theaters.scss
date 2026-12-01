@@ -21,10 +21,17 @@
       width: 600px;
       height: 57px;
       border: 1.5px solid gray;
-      >button{
+      >button, >a{
+        display: block;
         width: 100%;
         height: 100%;
         border: none;
+        text-align: center;
+        line-height: 57px;
+      }
+      >a.active{
+        background: #e8313a;
+        color: #fff;
       }
     }
   }
@@ -50,7 +57,7 @@
       line-height: 60px;
       .nameWrap{
         padding: 30px 0;
-        @include testbox(pink);
+        // @include testbox(pink);
         box-sizing: border-box;
         position: absolute;
         top: 60px;
@@ -68,39 +75,92 @@
           padding: 10px 20px;
           text-align: left;
           border-left: 1px solid #333;
-        &:first-child{
-          border: none;
-        }
+          &:first-child{
+            border: none;
+          }
         &:nth-child(4n+1){
           border: none;
         }
-        }
-      }
-      &:not(:nth-child(3)) .nameWrap{
-        display: none;
       }
     }
+    &:not(:nth-child(3)) .nameWrap{
+      display: none;
+    }
   }
+}
 }
 
 ////////전체 상영관 서식 종료
 
 /////////특별관 서식 시작
+
+
 .specialTheatersWrap{
-  @include testbox(gray);
+  h2{
+    font-size: 40px;
+    padding: 30px 0 20px 0;
+  }
   width: 100%;
   text-align: center; 
   ul{
+    padding-bottom: 50px;
     width: 1200px;
     margin: 0 auto;
     li{
-      padding: 20px;
-      >img{
-        width: 80%;
+      margin: 0 auto;
+      width: 900px;
+      height: 400px;
+      position: relative;
+      padding: 20px 0;
+      transition: 0.3s;
+      &:hover{
+        transform: scale(1.005);
       }
-      >span{
-        display: none;
+      &::after{
+        content: '';
+        position: absolute;
+        top: 20px;             
+        bottom: 20px;
+        left: 0;
+        width: 100%;
+        border-radius: 20px; 
+        background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 60%);
+        pointer-events: none;
+      }
+      >img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 20px;
+        box-shadow: 0px 1px 5px #999;
+      }
+      >.sSmallTitle{
+        z-index: 1;
+        text-align: left;
+        position: absolute;
+        color: #ffffffea;
+        left: 40px;
+        bottom: 60px;
+        display: flex;
+        line-height: 20px;
+        font-size: 16px;
+        font-weight: 400;
+        flex-direction: column;
+        .sBigTitle{
+          color: #fff;
+          font-size: 30px;
+          line-height: 40px;
+          font-weight: bold;
+        }
       }
     }
   }
+  background-color: #333;
+}
+// @include testbox(green);
+// @include testbox(gray);
+#imageticket{
+  width: 200px;
+  color: #333;
+  filter: grayscale(20);
 }

@@ -5,6 +5,12 @@ import Header from './layout/Header';
 import Main from './layout/Main';
 import Footer from './layout/Footer';
 import Login from './components/Login'
+import NonMember from './components/NonMember'
+import Join from './components/Join';
+import Theaters from './components/Theaters';
+import TheatersAll from './components/TheatersAll';
+import TheatersSpecial from './components/TheatersSpecial';
+import Notice from './components/Notice';
 
 function App() {
   return (
@@ -16,6 +22,13 @@ function App() {
         <Route path='/' element={<Main />} />
         <Route path='/cgv/' element={<Main />} />
         <Route path='/login' element={<Login />} />
+        <Route path='/nonmember' element={<NonMember />} />
+        <Route path='/join' element={<Join />} />
+        <Route path='/theaters' element={<Theaters />}>
+          <Route index element={<TheatersAll />} />
+          <Route path='special' element={<TheatersSpecial />} />
+        </Route>
+        <Route path='/notice' element={<Notice />}/>
 
         </Routes>
 

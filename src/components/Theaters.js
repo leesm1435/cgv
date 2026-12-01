@@ -1,20 +1,21 @@
 import React from 'react'
+import { NavLink, Outlet } from 'react-router-dom'
 import '../style/Theaters.css'
-import TheatersAll from './TheatersAll'
-import TheatersSpecial from './TheatersSpecial'
+
 function Theaters() {
   return (
     <div className='theaters'>
       <ul>
         <li>
-          <button>전체 극장</button>
+          <NavLink to='/theaters' end>전체 극장</NavLink>
         </li>
         <li>
-          <button>특별관</button>
+          <NavLink to='/theaters/special'>특별관</NavLink>
         </li>
       </ul>
-      {/* <TheatersAll/> */}
-      <TheatersSpecial/>
+
+      {/* 주소에 맞는 컴포넌트(TheatersAll / TheatersSpecial)가 여기에 나옵니다 */}
+      <Outlet />
     </div>
   )
 }
