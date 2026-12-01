@@ -1,0 +1,77 @@
+@charset "utf-8";
+
+.stores_page {
+  width: 100%;
+  padding: 100px 0;
+  background: #fff;
+
+  > h1 {
+    display: none;
+  }
+
+  > .storesPage_wrap {
+    width: 1200px;
+    margin: 0 auto;
+
+    > .storesPage_top {
+      width: 100%;
+
+      > ul {
+        display: flex;
+        justify-content: center;
+        border-bottom: 1px solid #ccc;
+        padding: 0;
+
+        > li {
+          width: 33.333%;
+          text-align: center;
+          list-style: none;
+
+          > a {
+            display: block;
+            padding: 20px 0;
+            font-size: 18px;
+            font-weight: bold;
+            color: #191919;
+
+            &:hover {
+              color: #E63238;
+            }
+          }
+        }
+      }
+
+      > a {
+        display: block;
+        width: 100%;
+        margin: 40px 0;
+
+        > img {
+          width: 100%;
+          display: block;
+        }
+      }
+    } // .storesPage_top
+
+    > .storesPage_list {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px 20px;
+      padding: 0;
+      list-style: none;
+    } // .storesPage_list
+
+    > button {
+      width: 100%;
+      height: 60px;
+      margin-top: 50px;
+      background: #E63238;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 20px;
+      border: none;
+      cursor: pointer;
+    }
+  } // .storesPage_wrap
+} // .stores_page

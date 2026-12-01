@@ -11,6 +11,7 @@ import Theaters from './components/Theaters';
 import TheatersAll from './components/TheatersAll';
 import TheatersSpecial from './components/TheatersSpecial';
 import Notice from './components/Notice';
+import Stores from './components/Stores';
 
 function App() {
   return (

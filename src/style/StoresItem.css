@@ -1,0 +1,64 @@
+@charset "UTF-8";
+.storesPage_list > li {
+  width: 100%;
+  border: 1px solid #aaa;
+  box-shadow: 2px 2px 5px #ccc;
+  overflow: hidden;
+}
+
+/* 상품 전체 링크 */
+.storesPage_list > li > a {
+  width: 100%;
+  display: block;
+  position: relative;
+  text-decoration: none;
+  color: #333;
+  background: #fff;
+}
+
+/* 상품 이미지 */
+.storesPage_list > li > a > img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  display: block;
+  -o-object-fit: contain;
+     object-fit: contain;
+  background: #e5e6f5;
+  border-bottom: 1px solid #aaa;
+}
+
+/* BEST */
+.storesPage_list > li > a > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #E63238;
+  color: #fff;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+
+/* 상품명 */
+.Stores_itemName {
+  color: #333;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 20px 10px 10px;
+}
+
+/* 상품 구성 */
+.Stores_itemInfo {
+  color: #999;
+  font-size: 16px;
+  padding: 5px 10px 12px;
+}
+
+/* 상품 가격 */
+.Stores_itemPrice {
+  color: #333;
+  font-size: 16px;
+  font-weight: bold;
+  border-top: 1px solid #ccc;
+  margin: 0 10px;
+  padding: 10px 0;
+}/*# sourceMappingURL=StoresItem.css.map */

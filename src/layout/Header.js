@@ -44,7 +44,7 @@ export default function Header() {
         </ul>
       </li>
       <li>
-        <Link to="스토어">스토어</Link>
+        <Link to="/store">스토어</Link>
         <ul className="sub">
           <li><Link to="submenu">서브메뉴</Link></li>
           <li><Link to="submenu">서브메뉴</Link></li>

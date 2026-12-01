@@ -1,0 +1,197 @@
+
+@charset "utf-8";
+
+.JP_wrap {
+  width: 800px;
+  margin: 0 auto;
+  font-size: 16px;
+
+  > .JP_h1 {
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 100px 0px 50px 0px;
+  } // .JP_h1
+
+  > form {
+
+    // 입력 박스 공통
+    > .JP_idBoxWrap,
+    > .JP_pwBoxWrap,
+    > .JP_pwReBoxWrap,
+    > .JP_nameBoxWrap,
+    > .JP_birthBoxWrap,
+    > .JP_telBoxWrap {
+      width: 100%;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #333;
+      padding: 20px 4px;
+
+
+      > label {
+        width: 120px;
+        font-size: 16px;
+        font-weight: 500;
+        color: #333;
+        flex-shrink: 0;
+      } // label
+
+      > input {
+        width: 500px;
+        height: 50px;
+        padding: 0 15px;
+        border: 1px solid #aaa;
+        border-radius: 7px;
+        font-size: 16px;
+        outline: none;
+
+        &::placeholder {
+          color: #999;
+          font-size: 16px;
+        } // &::placeholder
+      } // input
+    } // 입력 박스 공통
+
+    // 아이디 박스
+    > .JP_idBoxWrap {
+      border-top: 2px solid #999;
+
+      > .JP_checkid {
+        width: 112px;
+        height: 50px;
+        margin-left: 15px;
+        border: none;
+        border-radius: 7px;
+        background-color: #e9363d;
+        color: #fff;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+
+      } // .JP_checkid
+    } // .JP_idBoxWrap
+
+    // 약관 동의 영역
+    > .JP_info_wrap {
+      width: 100%;
+      margin: 20px 0px;
+      
+      > .JP_marketing_wrap {
+        margin-bottom: 20px;
+      }
+
+      // 약관 공통
+      > .JP_terms_wrap,
+      > .JP_privacy_wrap,
+      > .JP_thirdParty_wrap,
+      > .JP_marketing_wrap,
+      > .JP_acceptAll_wrap {
+        display: flex;
+        align-items: center;
+        line-height: 40px;
+        padding: 0px 10px;
+
+        > input[type="checkbox"] {
+          width: 18px;
+          height: 18px;
+          margin-right: 10px;
+          accent-color: #E63238;
+          cursor: pointer;
+        } // input[type="checkbox"]
+
+        > label {
+          font-size: 16px;
+          cursor: pointer;
+        } // label
+
+        > span {
+          margin-left: auto;
+          color: #888;
+          cursor: pointer;
+        } // span
+      } // 약관 공통
+
+      // 모두 동의하기
+      > .JP_acceptAll_wrap {
+        border-top: 1px solid #ccc;
+        font-weight: bold;
+      } // .JP_acceptAll_wrap
+
+      // 회원가입 버튼
+      > .JP_joinBtn {
+        width: 100%;
+        height: 50px;
+        margin-top: 25px;
+        border: none;
+        border-radius: 7px;
+        background-color: #E63238;
+        color: #fff;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+
+        &:hover {
+          background-color: #cc171d;
+        } // &:hover
+      } // .JP_joinBtn
+    } // .JP_info_wrap
+
+    // 빠른 회원가입 제목
+    > .JP_easyTitle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 70px 0 30px;
+
+      > span {
+        flex: 1;
+        height: 1px;
+        background-color: #ccc;
+      } // span
+
+      > p {
+        font-size: 16px;
+        font-weight: bold;
+        color: #333;
+      } // p
+    } // .JP_easyTitle
+
+    // 간편 회원가입 목록
+    > .JP_easyList {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 50px;
+      gap: 25px;
+      list-style: none;
+
+      > li {
+        > button {
+          border: none;
+          background: none;
+          cursor: pointer;
+
+          > img {
+            display: block;
+            width: 50px;
+            height: 50px;
+          } // img
+        } // button
+
+        > .JP_naver {
+
+        } // .JP_naver
+
+        > .JP_kakao {
+
+        } // .JP_kakao
+
+        > .JP_google {
+
+        } // .JP_google
+      } // li
+    } // .JP_easyList
+  } // form
+} // .JP_wrap
