@@ -8,7 +8,7 @@
   margin: 0 auto;
 }
 .M_MC_Store .M_MC_Store_inner h2 {
-  font-size: 50px;
+  font-size: 60px;
   font-weight: bold;
   color: #191919;
 }
@@ -18,7 +18,7 @@
   justify-content: space-around;
 }
 .M_MC_Store .M_MC_Store_inner ul li {
-  margin: 50px 0;
+  margin: 100px 0 50px 0;
 }
 .M_MC_Store .M_MC_Store_inner ul li a {
   width: 200px;
@@ -61,9 +61,17 @@
   height: 60px;
   background: #E63238;
   border-radius: 10px;
+  border: 1px solid #E63238;
   color: #fff;
   font-size: 20px;
   border: none;
+  transition: all 0.3s;
+}
+.M_MC_Store .M_MC_Store_inner button:hover {
+  background: #fff;
+  border: 1px solid #E63238;
+  color: #E63238;
+  cursor: pointer;
 }
 .M_MC_Store .M_MC_Store_inner .Store_banner {
   display: block;

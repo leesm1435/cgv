@@ -64,7 +64,7 @@ export default function MainContent() {
             <Link to='/'>영화 더보기</Link>
           </li>
           <li>
-            <Link to='/'>빠른 예매</Link>
+            <Link to='/tickets'>빠른 예매</Link>
           </li>
         </ul>
 
