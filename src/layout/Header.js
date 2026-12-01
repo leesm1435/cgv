@@ -38,8 +38,8 @@ export default function Header() {
       <li>
         <Link to="/theaters">극장</Link>
         <ul className="sub">
-          <li><Link to="submenu">서브메뉴</Link></li>
-          <li><Link to="submenu">서브메뉴</Link></li>
+          <li><Link to="/theaters">전체 상영관</Link></li>
+          <li><Link to="/theaters/special">특별관</Link></li>
           <li><Link to="submenu">서브메뉴</Link></li>
         </ul>
       </li>
@@ -54,7 +54,7 @@ export default function Header() {
       <li>
         <Link to="이벤트">이벤트</Link>
         <ul className="sub">
-          <li><Link to="submenu">서브메뉴</Link></li>
+          <li><Link to="/notice">공지사항</Link></li>
           <li><Link to="submenu">서브메뉴</Link></li>
           <li><Link to="submenu">서브메뉴</Link></li>
         </ul>

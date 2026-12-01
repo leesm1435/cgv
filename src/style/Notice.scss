@@ -1,0 +1,67 @@
+@charset "utf-8";
+
+
+@mixin testbox($c){
+  border: 3px dotted black;
+  background-color: $c;
+}
+.noticeWrap{
+  width: 100%;
+  padding: 20px 0 100px 0;
+  h2{
+    width: 1200px;
+    margin: 0 auto;
+    font-size: 30px;
+    font-weight: bold;
+    line-height: 90px
+  }
+  .noticeTable{
+    margin: 0 auto;
+    width: 1200px;
+    table-layout: fixed;
+    border-collapse: collapse;
+    position: relative;    
+    th:nth-child(1) {
+      border: 1px;
+      width: 50px;
+    } 
+    th:nth-child(2) {
+      text-indent: 50px;
+      width: auto; 
+    }
+    th:nth-child(3) {
+      width: 150px;
+    }
+    th:nth-child(4) {
+      width: 150px;
+    }
+    .noticeTableHead{
+
+      tr:first-child{
+        background-color: #333;
+        line-height: 60px;
+        height: 60px;
+      }
+    }
+    .noticeTableBody{
+      tr{
+        border: 1px solid #3333335b;
+        height: 60px;
+        line-height: 60px;
+        font-weight: 400;
+        th:nth-child(2){
+          text-align: left;
+          font-weight: 500;
+        }
+        &:nth-child(2n){
+          background-color: #999;
+        }
+        &:nth-child(2n+1){
+          background-color: #999999ab;
+        }
+      }
+    }
+
+  }/////////테이블 서식
+  
+}////////묶음서식
