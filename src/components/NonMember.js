@@ -59,7 +59,7 @@ function NonMember() {
 
               <div className='NMP_privacy_wrap'>
                 <input type="checkbox" id='NMP_privacy'/>
-                <label htmlFor='NMP_privacy'>개인정보 수집 및 이용 동의 (필수)</label>
+                <label htmlFor='NMP_privacy'>개인정보 수집 및 이용 동의(필수)</label>
                 <span><FontAwesomeIcon icon={faAngleRight} /></span>
               </div>
             </div>

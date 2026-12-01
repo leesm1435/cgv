@@ -1,8 +1,10 @@
 import React from 'react'
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import '../style/Store.css'
 
 function Store() {
+  const navigate = useNavigate();
+
   return (
     <>
       <section className='M_MC_Store'>
@@ -52,7 +54,7 @@ function Store() {
               <p>16,000원</p>
             </li>
           </ul>
-          <button type='button'>더보기</button>
+          <button type='button' onClick={() => navigate('/store')}>더보기</button>
 
           <Link to='/' className='Store_banner'>
             <img src={`/images/StoreBanner.png`} />
