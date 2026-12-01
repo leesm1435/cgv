@@ -43,7 +43,7 @@ function Login() {
               <li><Link to="/findpassword">비밀번호 찾기</Link></li>
             </ul>
 
-            <Link to="/nonmember">비회원으로 예매조회</Link>
+            <Link to="/nonmember">비회원으로 예매하기</Link>
 
             {/* 간편 로그인 */}
             <div className="LP_easyTitle">
