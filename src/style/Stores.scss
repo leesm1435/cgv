@@ -27,14 +27,24 @@
           text-align: center;
           list-style: none;
 
+          &:first-child {
+            background: #E63238;
+
+            > a {
+              color: #fff;
+            }
+          }
+
           > a {
             display: block;
             padding: 20px 0;
             font-size: 18px;
             font-weight: bold;
             color: #191919;
+          }
 
-            &:hover {
+          &:not(:first-child):hover {
+            > a {
               color: #E63238;
             }
           }
