@@ -1,0 +1,33 @@
+.MoviesInput {
+  background-color: gray;
+  border: 3px dotted blueviolet;
+  width: 100%;
+  height: 300px;
+}
+.MoviesInput > p {
+  display: flex;
+  align-items: center;
+  width: 80%;
+  height: 40px;
+  margin: 10px auto;
+}
+.MoviesInput > p > label {
+  width: 70px;
+  height: 100%;
+  line-height: 40px;
+}
+.MoviesInput > p > label::after {
+  content: "*";
+  color: red;
+}
+.MoviesInput > p > input {
+  width: 80%;
+  height: 100%;
+}
+.MoviesInput > p > select {
+  width: 100px;
+  height: 100%;
+}
+.MoviesInput > p > span {
+  padding-right: 10px;
+}/*# sourceMappingURL=Movies.css.map */

@@ -18,7 +18,7 @@ export default function Header() {
     <nav className="gnb">
       <ul>
         <li>
-          <Link to="상영정보">상영정보</Link>
+          <Link to="/movies">상영정보</Link>
           <ul className="sub">
             <li>
               <Link to="submenu">서브메뉴</Link>
