@@ -9,6 +9,7 @@ import NonMember from './components/NonMember';
 import Join from './components/Join'
 import Stores from './components/Stores';
 import Tickets from './components/Tickets';
+import TicketInfo from './components/TicketInfo';
 import Theaters from './components/Theaters';
 import TheatersAll from './components/TheatersAll';
 import TheatersSpecial from './components/TheatersSpecial';
@@ -28,6 +29,7 @@ function App() {
         <Route path='/join' element={<Join />} />
         <Route path='/store' element={<Stores />} />
         <Route path='/tickets' element={<Tickets />} />
+        <Route path='/ticketinfo' element={<TicketInfo />} />
         
         <Route path='/theaters' element={<Theaters />}>
           <Route index element={<TheatersAll />} />
