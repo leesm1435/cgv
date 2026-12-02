@@ -76,7 +76,7 @@ export default function Header() {
         </Link>
         <input type="text" id="search" />
       </div>
-      <Link to="/mypage">
+      <Link to="/ticketinfo">
         <FontAwesomeIcon icon={faUser} />
       </Link>
     </div>
