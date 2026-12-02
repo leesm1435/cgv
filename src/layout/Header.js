@@ -22,7 +22,7 @@ export default function Header() {
         <nav className="gnb">
           <ul>
             <li>
-              <Link to="상영정보">상영정보</Link>
+              <Link to="movies">상영정보</Link>
               <ul className="sub">
                 <li><Link to="submenu">영화</Link></li>
                 <li><Link to="submenu">ICECON</Link></li>
@@ -94,7 +94,7 @@ export default function Header() {
 
           </div>
 
-          <Link to="/mypage">
+          <Link to="/ticketinfo">
             <FontAwesomeIcon icon={faUser} />
           </Link>
 
