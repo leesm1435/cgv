@@ -5,11 +5,40 @@
   background-color: $c;
   border: 3px dotted blueviolet;
 }
-
+.addButton, .editButton{
+  margin: 20px 10px;
+  width: 100px;
+  height: 30px;
+  font-size: 18px;
+  font-weight: 500;
+  color:#fff;
+  background: linear-gradient(0deg,rgb(46, 55, 58) 0%, rgb(161, 168, 164) 50%, rgb(75, 74, 66) 100%);
+  border-radius: 5px;
+}
 .MoviesInput{
-  @include testbox(gray);
-  width: 100%;
-  height: 300px;
+  position: absolute;
+  z-index: 10;
+  // @include testbox(gray);
+  background-color: rgba(43, 41, 41, 0.925);
+  width: 50%;
+  border: 4px solid #110f0f;
+  height: 40%;
+  padding-top: 50px;
+  color: #fff;
+  top: 200px;
+  border-radius: 10px;
+  left: -100%;
+  transform: translateX(-50%);
+  transition: 1s;
+  .wide &{
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  >h2{
+    width: 80%;
+    margin: 20px auto;
+
+  }
   >p{
     display: flex;
     align-items: center;
@@ -18,7 +47,6 @@
     height: 40px;
     margin: 10px auto;
     >label{
-      // @include testbox(red);
       width: 70px;
       height: 100%;
       line-height: 40px;
@@ -28,11 +56,15 @@
       }
     }
     >input{
+      border-radius: 5px;
+      border: none;
       width: 80%;
       height: 100%;
       
     }
     >select{
+      border-radius: 5px;
+      border: none;
       width: 100px;
       height: 100%;
     }
@@ -40,4 +72,141 @@
       padding-right: 10px;
     }
   }
+  .movieError{
+    width: 80%;
+    margin: 0 auto;
+    color: red;
+  }
+  .buttonSpace{
+    width: 80%;
+    margin: 0 auto;
+    text-align: center;
+    .submit_btn{
+      margin: 10px auto;
+      width: 200px;
+      height: 50px;
+      border-radius: 5px;
+      background-color: #333;
+      color: #fff;
+      box-shadow: 2px 2px 3px #333;
+    }
+  }
+}
+/////////////////////input
+
+
+
+
+/////////////////////output
+.Movies{
+  height: 800px;
+  text-align: center;
+  background-color: antiquewhite;
+  .MoviesUl{
+    display: flex;
+    flex-wrap: wrap;
+    width: 1200px;
+    margin: 0 auto;
+    padding: 20px 5%;
+    justify-content: space-between;
+    // @include testbox(brown);
+    .movieBlock{
+      text-align: left;
+      position: relative;
+      width: 250px;
+      padding: 10px;
+      margin: 10px 10px;
+      border-radius: 10px;
+      background-color: rgba(128, 128, 128, 0.253);
+      box-shadow: 1px 1px 3px gray;
+      img{
+        width: 100%;
+        border-radius: 5px;
+      }
+      .moviesAge{
+        width: 20px;
+        height: 20px;
+        color: #fff;
+        text-align: center;
+        font-size: 16px;
+        line-height: 16px;
+        font-weight: bold;
+        background-color: green;
+        padding: 1px;
+        border-radius: 2px;
+      }
+      .twelve{
+        background-color: yellow;
+        box-shadow: 0 0 1px rgb(141, 141, 3);
+        color: #fff;
+      }
+      .fifteen{
+        background-color: orange;
+        box-shadow: 0 0 1px rgb(124, 82, 2);
+        color: #fff;
+      }
+      .nineteen{
+        background-color: red;
+        box-shadow: 0 0 1px rgb(185, 4, 4);
+      }
+      .movieAgeTextWrap{
+        align-items: center;
+        display: flex;
+        padding: 5px 0;
+        width: 100%;
+        .moviesTitle{
+          padding: 0 5px;
+          width: 80%;
+          text-overflow: ellipsis;
+          white-space:no-wrap;
+          overflow: hidden;
+          font-weight: bold;
+          font-size: 18px;
+        }
+      }
+      .movieButtonWrap{
+        width: 100%;
+        height: 30px;
+        display: flex;
+        justify-content: space-between;
+        .moviesLike{
+          // @include testbox(white);
+          border-radius: 3px;
+          width: 23%;
+          height: 28px;
+          padding:0 4px ;
+          line-height: 28px;
+          text-overflow: ellipsis;
+          white-space:no-wrap;
+          overflow: hidden;
+          text-align: center;
+          font-size: 14px;
+          // visibility: hidden;
+          font-weight: bold;
+          color: #E63238;
+          border: 1px solid #E63238;
+        }
+        .Reservebutton{
+          border-radius: 3px;
+          width: 70%;
+          height: 30px;
+          border: none;
+          background-color: #E63238;
+        }
+      }
+      .del_btn{
+        // display: none;
+        visibility: hidden;
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        top: 10px;
+        right: 10px;
+    }
+    .on{
+      visibility: visible;
+    }
+    }
+  }
+  
 }
