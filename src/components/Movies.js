@@ -21,36 +21,88 @@ function Movies() {
     like:''
   })
   
+  //////////////////////onremove
+  const onRemove=(id)=>{
+    setItem(item.filter((number)=>number.id!==id))
+  }
+  ////////////////////////ondatachange
   const{image, age, title, like}=inputs;
+  const onDataChange=(e)=>{
+    const {name, value} = e.target;
 
+    setInputs({
+      ...inputs,
+      [name]:value
+    })
+  }
+/////////////////////////oncreate
+const onCreate = ()=>{
+  const product={
+    id:nextId.current,
+    image,
+    age,
+    title,
+    like
+  }
+  
 
-
-
-  console.log(item)
-  console.log(movielist)
-  console.log(nextId)
+  setItem([
+      ...item,
+      product      
+    ])
+    setInputs({
+      image:'',
+      age:'',
+      title:'',
+      like:''
+    })
+    nextId.current+=1
+  }
+    console.log(inputs)
+    const [open, setOpen] = useState(false)
+    const [on, setOn] = useState(false)
+    const onToggle = ()=>{
+    setOpen(!open)
+  }
+  const onToggle2 = ()=>{
+    setOn(!on)
+  }
   return (
-    <>
-      전체영화페이지
+    <div className='Movies'>
+      {/* 전체영화페이지
       <ul>
         <li><Link to=''>전체영화</Link></li>
         <li><Link to=''>ICECON</Link></li>
         <li><Link to=''>CGV ONLY</Link></li>
         <li><Link to=''>아트하우스</Link></li>
         <li><Link to=''>액티비티</Link></li>
-      </ul>
+      </ul> */}
+      <button name='add' className='addButton' onClick={onToggle}>추가/닫기</button>
+      <button name='edit' className='editButton' onClick={onToggle2}>삭제/닫기</button>
+      <div className={`openInput ${ open ? 'wide' : ''}`}>
+
       <MoviesInput
       image={image}
       age={age}
       title={title}
       like={like}
+      onDataChange={onDataChange}
+      onCreate={onCreate}
       />
+      </div>
+    <ul className='MoviesUl'>
       {item.map((abcd)=>
-      <MoviesOutput item={abcd} key={abcd.id}/>
+      <MoviesOutput 
+      item={abcd} 
+      key={abcd.id}
+      onRemove={onRemove}
+      on={on}
+      />
     )}
+    </ul>
 
       
-    </>
+    </div>
   )
 }
 

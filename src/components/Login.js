@@ -1,13 +1,20 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "../style/Login.css";
+import { faAngleLeft } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 function Login() {
+  const navigate = useNavigate();
+
   return (
     <>
       <main>
         <section className="LP_wrap">
           <h1 className="LP_h1">로그인페이지</h1>
+          <button className="LP_backPage" onClick={() => navigate(-1)}>
+            <FontAwesomeIcon icon={faAngleLeft} />
+        </button>
 
           <form>
             <h2 className="LP_h2">로그인</h2>

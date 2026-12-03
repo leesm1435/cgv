@@ -5,6 +5,11 @@
   margin: 0 auto;
   text-align: center;
 
+  > .NMP_backPage {
+    display: none;
+  }
+
+
   > h1 {
     font-size: 30px;
     font-weight: bold;
@@ -49,7 +54,7 @@
       border-bottom: 1px solid #000;
     }
 
-  .NMP_info_wrap {
+    > .NMP_info_wrap {
     margin: 20px 0px;
 
     > .NMP_terms_wrap,
@@ -76,11 +81,11 @@
         cursor: pointer;
       } // span
     } // 체크박스영역
-  } // .NMP_info_wrap
+    } // .NMP_info_wrap
 
     > button {
       width: 100%; height: 50px;
-      margin: 10px 0px 20px 0px;
+      margin: 10px 0px 100px 0px;
       border: none;
       border-radius: 10px;
       background: #E63238;
@@ -90,3 +95,220 @@
     } // button
   } // form
 } // .nonmemberPage_wrap
+
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+  .nonmemberPage_wrap {
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+
+    > h1 {
+      font-size: 1.8rem;
+      font-weight: bold;
+      text-align: center;
+      margin: 100px 0px 50px 0px;
+    } // h1
+
+    > .NMP_backPage {
+      display: block;
+      background: #E63238;
+      padding: 10px 10px;
+      color: #fff;
+      border-radius: 5px;
+      border: none;
+      font-size: 1.3rem;
+      position: absolute;
+      top: 200px; left: 5%; 
+      cursor: pointer;
+    }
+
+    > form {
+      width: 70%;
+      margin: 0 auto;
+
+      > .NMP_name,
+        .NMP_birth,
+        .NMP_tel,
+        .NMP_pw {
+          width: 100%;
+          border-top: 1px solid #000;
+          padding: 20px 0px;
+          > .NMP_nameBox_label,
+            .NMP_birthBox_label,
+            .NMP_telBox_label,
+            .NMP_pwBox_label {
+              display: block;
+              width: 80%;
+              text-align: left;
+              margin-bottom: 20px;
+              text-indent: 12%;
+            } // 정보별 라벨
+
+          > input {
+            width: 80%; height: 46px;
+            border: 1px solid #8d8d8d;
+            border-radius: 10px;
+            padding-left: 1%;
+            
+            &::placeholder {
+              color: #8d8d8d;
+              font-size: 0.95rem;
+            } // placeholder  
+          } // input
+      } // 정보 박스
+
+      > .NMP_pw {
+          border-bottom: 1px solid #000;
+      }
+
+      > .NMP_info_wrap {
+        margin: 20px 0px;
+
+        > .NMP_terms_wrap,
+          .NMP_privacy_wrap {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 10px 0px;
+
+          > input {
+            width: 26px;
+            height: 26px;
+            cursor: pointer;        
+            accent-color: #E63238;
+          } // input
+
+          > label {
+            cursor: pointer;
+            font-size: 16px;
+          } // label
+
+          > span {
+            margin-left: auto;
+            cursor: pointer;
+          } // span
+        } // 체크박스영역
+      } // .NMP_info_wrap
+
+      > button {
+        width: 100%; height: 50px;
+        margin: 40px 0px 100px 0px;
+        border: none;
+        border-radius: 10px;
+        background: #E63238;
+        color: #fff;
+        font-size: 16px;
+        font-weight: bold;
+      } // button
+    } // form
+  } // .nonmemberPage_wrap
+}
+@media screen and (max-width: 767px) {
+  .nonmemberPage_wrap {
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+
+    > h1 {
+      font-size: 1.8rem;
+      font-weight: bold;
+      text-align: center;
+      margin: 100px 0px 50px 0px;
+    } // h1
+
+    > .NMP_backPage {
+      display: block;
+      background: #E63238;
+      padding: 10px 10px;
+      color: #fff;
+      border-radius: 5px;
+      border: none;
+      font-size: 1.3rem;
+      position: absolute;
+      top: 200px; left: 5%; 
+      cursor: pointer;
+    }
+
+    > form {
+      width: 70%;
+      margin: 0 auto;
+
+      > .NMP_name,
+        .NMP_birth,
+        .NMP_tel,
+        .NMP_pw {
+          width: 100%;
+          border-top: 1px solid #000;
+          padding: 20px 0px;
+          > .NMP_nameBox_label,
+            .NMP_birthBox_label,
+            .NMP_telBox_label,
+            .NMP_pwBox_label {
+              display: block;
+              width: 80%;
+              text-align: left;
+              margin-bottom: 20px;
+              text-indent: 12%;
+            } // 정보별 라벨
+
+          > input {
+            width: 80%; height: 46px;
+            border: 1px solid #8d8d8d;
+            border-radius: 10px;
+            padding-left: 1%;
+            
+            &::placeholder {
+              color: #8d8d8d;
+              font-size: 0.95rem;
+            } // placeholder  
+          } // input
+      } // 정보 박스
+
+      > .NMP_pw {
+          border-bottom: 1px solid #000;
+      }
+
+      > .NMP_info_wrap {
+        margin: 20px 0px;
+
+        > .NMP_terms_wrap,
+          .NMP_privacy_wrap {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 10px 0px;
+
+          > input {
+            width: 26px;
+            height: 26px;
+            cursor: pointer;        
+            accent-color: #E63238;
+          } // input
+
+          > label {
+            cursor: pointer;
+            font-size: 16px;
+          } // label
+
+          > span {
+            margin-left: auto;
+            cursor: pointer;
+          } // span
+        } // 체크박스영역
+      } // .NMP_info_wrap
+
+      > button {
+        width: 100%; height: 50px;
+        margin: 20px 0px 50px 0px;
+        border: none;
+        border-radius: 10px;
+        background: #E63238;
+        color: #fff;
+        font-size: 16px;
+        font-weight: bold;
+      } // button
+    } // form
+  } // .nonmemberPage_wrap
+}
+
+
