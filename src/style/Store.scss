@@ -57,3 +57,69 @@
       img{width: 100%;}}
   }//Store_inner
 }//Store
+
+@media screen and (min-width:768px) and (max-width:1024px) {
+  .M_MC_Store{
+    width: 100%;
+    padding: 150px 0;
+    background: #fff;
+    .M_MC_Store_inner{
+      width: 96%;
+      margin: 0 auto;
+      h2{
+        font-size: 50px;
+        font-weight: bold;
+        color: #191919;
+      }
+      ul{
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+        li{
+          width: 20%;
+          margin: 100px 2% 50px 0;
+          box-sizing: border-box;
+          a{
+          width:100%; height: 180px;
+          position: relative;
+          display: block;
+          background: #fafafa;
+          border-radius: 10%;
+          margin-bottom: 30px;
+          box-shadow: 4px 4px 8px #ccc;
+          img{width: 100%;}
+          span{
+            position: absolute; 
+            top: 0; left: 0;
+            background: rgb(233, 0, 0);
+            color: #fff;
+            padding: 5px;}
+          }//a
+          p:nth-child(2){color: #191919; font-size: 16px; font-weight: bold;}
+          p:nth-child(3){color: #919191; font-size: 14px; margin: 8px 0 30px 0;}
+          p:nth-child(4){color: #191919; font-weight: bold; font-size: 16px; }
+        }//li
+        li:last-child{margin: 100px 0 50px 0}
+      }//ul
+      button{
+      width: 100%; height: 60px;
+      background: #E63238;
+      border-radius: 10px;
+      border: 1px solid #E63238;
+      color: #fff;
+      font-size: 20px;
+      border: none;
+      transition: all 0.3s;
+      }//button
+      button:hover{background: #fff; border:1px solid #E63238; color: #E63238; cursor: pointer;}
+      .Store_banner{
+        display: block;
+        width:96% ; height: 200px; 
+        margin: 80px auto;
+        img{width: 100%;}}
+    }//Store_inner
+  }//Store
+}//태블릿 끝
+
+
+@media screen and (max-width: 767px) {}//모바일 끝

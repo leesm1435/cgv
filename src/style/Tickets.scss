@@ -2,7 +2,7 @@
 
 .Tickets{width: 100%;}
 .Tickets_inner{width: 1200px; margin: 0 auto; display: flex; margin-top: 50px; margin-bottom: 50px;}
-.Tickets_left{width: 70%;}
+.Tickets_left{width: 70%; margin-right: 2%; box-sizing: border-box;}
 h2{margin-bottom:10px; font-size: 18px; font-weight: 500;}
 
 .Tickets_movie ul{
@@ -112,5 +112,132 @@ h2{margin-bottom:10px; font-size: 18px; font-weight: 500;}
   display: block;
   margin: 10px auto;
   }
-  }
+  }//pc 끝
 
+
+@media screen and (min-width:768px) and (max-width:1024px) {
+  .Tickets{width: 100%;}
+  .Tickets_inner{width: 96%; margin: 0 auto; display: flex; margin-top: 50px; margin-bottom: 50px;}
+  .Tickets_left{width: 74%;}
+  h2{margin-bottom:10px; font-size: 16px; font-weight: 500;}
+
+  .Tickets_movie ul{
+  width: 100%;
+  display: flex; justify-content: space-between; margin-bottom: 40px;
+  button{background: none; border: none; font-size: 24px;}
+  li{
+    width: 20%; height: 193px;
+    margin-right: 1%;
+    box-sizing: border-box;
+    img{
+      width: 100%;}
+  }//li
+  li:nth-child(6){margin: 0;}
+  }//ul
+
+  .Tickets_region ul,.Tickets_theater ul, .Tickets_date ul{
+  width:100%; display: flex; margin-bottom: 40px;
+  li{
+    width: 12.5%; height: 43px;
+    box-sizing: border-box;
+    margin-right: 0.8%;
+    text-align: center;
+    line-height: 43px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid #bebebe;
+    color: #333;
+    font-size:13px;
+  }//li
+  li:last-child{margin: 0;}
+  }//ul
+
+  .Tickets_screen ul{
+  width:100%; display: flex; justify-content: space-between; margin-bottom: 40px;
+  li{
+    width: 14%; height: 40px;
+    margin-right: 0.8%;
+    box-sizing: border-box;
+    text-align: center;
+    line-height: 50px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid #bebebe;
+    color: #333;
+    font-size:14px;
+    background: #b1b1b1;
+    img{ width: 90px;}
+  }//li
+  li:last-child{margin: 0;}
+  li:nth-child(4) img,li:nth-child(5) img{
+    width: 70px; 
+  }
+  }//ul
+
+  .Tickets_time ul{
+  width:50%; display: flex; justify-content: space-between; margin-bottom: 40px;
+  li{
+    width: 90%; height: 50px;
+    margin-right: 2%;
+    text-align: center;
+    line-height: 43px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid #bebebe;
+    color: #333;
+    font-size:14px;
+  }//li
+  }//ul
+
+  .Tickets_people ul{
+  width: 400px;
+  display: flex;
+  text-align: center;
+  justify-content: space-between;
+  li{
+    width: 90px;
+    p{margin-bottom: 10px; font-size: 13px;}
+    div{
+      line-height: 30px;
+      background: #fff;
+      border-radius: 50px;
+      border: 1px solid #bebebe;
+      color: #333;
+      svg{font-size: 13px;}
+      span{
+        margin: 0 10px 0 10px;
+      }
+    }
+  }
+}
+  .Tickets_right{
+  margin-left: 0;
+  width: 26%;
+  figure{
+    width: 100%;
+    height: 82%;
+    background: #121212;
+  }
+  img{
+    width: 100%;
+  }
+  div{
+    width: 100%;
+    margin: 20px 0;}
+  p{
+    margin: 10px;
+    color: #fff;
+    font-weight: 300;
+  }
+  button{
+  background: #E63238;
+  color: #fff;
+  width: 90%; height: 45px;
+  font-size: 15px;
+  border-radius: 5px;
+  border: none;
+  display: block;
+  margin: 10px auto;
+  }
+}
+}//태블릿 끝
