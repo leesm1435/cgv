@@ -14,7 +14,7 @@ import Theaters from './components/Theaters';
 import TheatersAll from './components/TheatersAll';
 import TheatersSpecial from './components/TheatersSpecial';
 import Notice from './components/Notice';
-import Movies from './components/Movies'
+import Movies from './components/Movies';
 
 function App() {
   return (
@@ -32,7 +32,6 @@ function App() {
         <Route path='/tickets' element={<Tickets />} />
         <Route path='/ticketinfo' element={<TicketInfo />} />
         <Route path='/movies' element={<Movies />} />
-        
         <Route path='/theaters' element={<Theaters />}>
           <Route index element={<TheatersAll />} />
           <Route path='special' element={<TheatersSpecial />} />

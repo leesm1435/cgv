@@ -24,6 +24,12 @@
   text-align: center;
   list-style: none;
 }
+.stores_page > .storesPage_wrap > .storesPage_top > ul > li:first-child {
+  background: #E63238;
+}
+.stores_page > .storesPage_wrap > .storesPage_top > ul > li:first-child > a {
+  color: #fff;
+}
 .stores_page > .storesPage_wrap > .storesPage_top > ul > li > a {
   display: block;
   padding: 20px 0;
@@ -31,7 +37,7 @@
   font-weight: bold;
   color: #191919;
 }
-.stores_page > .storesPage_wrap > .storesPage_top > ul > li > a:hover {
+.stores_page > .storesPage_wrap > .storesPage_top > ul > li:not(:first-child):hover > a {
   color: #E63238;
 }
 .stores_page > .storesPage_wrap > .storesPage_top > a {

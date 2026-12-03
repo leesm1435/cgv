@@ -83,7 +83,7 @@ function Stores() {
             <ul>
               <li><Link to='/stores'>매점</Link></li>
               <li><Link to='/goods'>굿즈</Link></li>
-              <li><Link to='/giftcard'>영화관람궈</Link></li>
+              <li><Link to='/giftcard'>영화관람권</Link></li>
             </ul>
             <Link to='/'><img src='/images/StoreBanner.png' alt='스토어 배너' /></Link>
           </div>

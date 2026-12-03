@@ -1,159 +1,255 @@
 @charset "utf-8";
 
-
-
-@mixin testbox($c){
-  border: 1px solid #333;
-  background-color: $c;
-}
-
-header{
+// 헤더 서식
+header {
+  box-sizing: border-box;
   position: relative;
   display: flex;
-  height: 120px;
-        background-color: #333;
+  align-items: center;
   width: 100%;
-  >h1{
-    flex-shrink: 0; 
-    width: 180px;
-    height: 100%;
-    padding: 10px 20px;
-    box-sizing: border-box;
-    >a{
-      align-items: center;
-      >img{
+  height: 100px;
+  background-color: #000;
+  z-index: 1000;
+
+  // 서브메뉴 전체 배경
+  &:has(.gnb > ul > li:hover)::after {
+    content: "";
+    position: absolute;
+    top: 100px;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    background-color: #292929;
+    z-index: 1;
+  }
+
+  // 로고
+  > h1 {
+    width: 150px;
+    padding-left: 36px;
+
+    > a {
+      display: block;
+
+      > img {
         display: block;
-        width: 100%;
+        width: 90px;
       }
     }
-  }//h1
-  >.gnb{
-    width: 800px;
-    height: 100%;
-    >ul{
+  } // h1
+
+  // 메인 내비게이션
+  > .gnb {
+    position: relative;
+    height: 100px;
+    flex: 1;
+    z-index: 2;
+
+    > ul {
       display: flex;
-      height: 100%;
-      width: 100%;
-      >li{
-        padding: 0 20px;
+      align-items: center;
+      height: 100px; width: auto;
+
+      > li {
         position: relative;
-        height: 120px;
-        width: 120px;
+        height: 100px;
+        padding: 0 20px;
         text-align: center;
-        line-height: 120px;
-        justify-content: center;
-        &:hover a{
-          color: #f00;
+        line-height: 100px;
+
+        &:hover > a {
+          color: #e63238;
         }
-        >a{
+
+        > a {
+          display: block;
           color: #fff;
-          font-size: 26px;
-          
+          font-size: 22px;
+          transition: 0.3s;
         }
-        .sub{
+
+        // 서브메뉴
+        > .sub {
           position: absolute;
           display: flex;
-          top: 120px;
+          top: 100px;
           left: 50%;
-          align-items: center;
-          transform: translateX(-50%);
-          justify-content: center;
-          transition: 1s;
-          height: 0; ///////// transition heght 100%
-          overflow: hidden;
           width: max-content;
-          padding: 0 150vh;
-          background-color: #223;
-          >li{
-            text-align: center;
+          height: 0;
+          align-items: center;
+          justify-content: center;
+          transform: translateX(-50%);
+          overflow: hidden;
+          visibility: hidden;
+          background: transparent;
+          transition:
+            height 0.4s,
+            visibility 0.4s;
+          z-index: 3;
+          > li {
             padding: 0 20px;
-            a{
-              
+            text-align: center;
+            line-height: 50px;
+
+            > a {
+              display: block;
               color: #fff;
+              font-size: 16px;
+              white-space: nowrap;
+              transition: 0.3s;
+
+              &:hover {
+                color: #e63238;
+              }
             }
           }
         }
-        &:nth-child(1):hover > .sub{
-         height: 70% !important;
-       }
-        &:nth-child(2):hover > .sub{
-         height: 70% !important;
-       }
-        &:nth-child(3):hover > .sub{
-         height: 70% !important;
-       }
-        &:nth-child(4):hover > .sub{
-         height: 70% !important;
-       }
-        &:nth-child(5):hover > .sub{
-         height: 70% !important;
-       }
+
+        // 서브메뉴 호버
+        &:hover > .sub {
+          height: 50px;
+          visibility: visible;
+        }
       }
     }
-  }//gnb
-  >.iconBox{
-    width: 200px;
-    height: 100%;
-  }
-  >.lnb{
-    width: fit-content;
-    height: fit-content;
+  } // gnb
+
+  // 로그인 / 회원가입 / 고객센터
+  > .lnb {
     position: absolute;
+    display: flex;
     top: 10px;
     right: 10px;
-    display: flex;
     z-index: 10;
-    li{
-      &:not(:last-child)::after{
-        content: '|';
-        padding: 0 10px;
-        color: #999;
+    height: 18px;
+    align-items: center;
+
+    > li {
+      &:not(:last-child)::after {
+        content: "|";
+        padding: 0 5px;
+        color: #555;
+        font-size: 16px;
       }
-      a{
-        padding: 5px;
-        line-height: 24px;
-        color: #999;
+
+      > a {
+        color: #888;
+        font-size: 16px;
+        padding: 2px;
+        transition: 0.3s;
+
+        &:hover {
+          color: #fff;
+        }
       }
     }
-  }//lnb
-  .iconBox{
+  } // lnb
+
+  // 검색 / 마이페이지
+  > .iconBox {
     position: relative;
     display: flex;
-    margin-left: auto;
+    align-items: center;
+    top: 10px;
+    width: 90px;
+    height: 60px;
+    margin-right: 20px;
+    font-size: 22px;
 
-    font-size: 26px;
-    width: 400px;
-    .searchbox{
-      top: 20px;
-      width: 400px;
-      display: flex;
-      position: relative;
-      align-items: center;
-      >input[type=text]{
-        position: absolute;
-        right: -25px; top:52px;
-        margin: 0 20px;
-        width: 200px;//////transiton width: 200px
-        border-radius: 10px;
-        height: 30px;
-        background-color: #333;
-        border: none;//////transition border: 1px solid #fff
-      }
-      a{
-        padding: 0 px;
-        right: 0;
-        z-index: 10;
-        position: absolute;
-        color: #fff;
+    // 검색창
+    // 검색창
+.searchbox {
+  position: absolute;
+  top: 50%;
+  right: 40px;
+  display: flex;
+  align-items: center;
+  width: 30px;
+  height: 36px;
+  transform: translateY(-50%);
+  z-index: 10;
 
-      }
+  // 검색 input
+  > input[type="text"] {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    box-sizing: border-box;
+    width: 0;
+    height: 36px;
+    padding: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-50%);
+    border: none;
+    border-radius: 5px;
+    background-color: #292929;
+    color: #fff;
+    font-size: 16px;
+    transition: all 0.4s;
+    z-index: 1;
+    pointer-events: none;
+
+    &::placeholder {
+      color: #aaa;
     }
-    >a{
-      padding: 0 20px;
-      top: 75px;
-      position: relative;
-      right: 10px;
-      color: #fff;
+
+    &:focus {
+      outline: none;
     }
   }
-}///////////header
+
+  // 검색 버튼
+  > button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  // 검색창 활성화
+  &.active {
+    > input[type="text"] {
+      width: 220px;
+      padding: 0 40px 0 10px;
+      opacity: 1;
+      visibility: visible;
+      border: 1px solid #aaa;
+      pointer-events: auto;
+    }
+  }
+}
+    // 마이페이지
+    > a {
+      position: absolute;
+      top: 50%;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 36px;
+      transform: translateY(-50%);
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      transition: 0.3s;
+
+      &:hover {
+        color: #e63238;
+      }
+    }
+  } // iconBox
+} // header

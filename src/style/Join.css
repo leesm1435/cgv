@@ -173,4 +173,192 @@
   display: block;
   width: 50px;
   height: 50px;
+}
+
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+  .JP_wrap {
+    width: 80%;
+    margin: 0 auto;
+    font-size: 16px;
+  }
+  .JP_wrap > .JP_h1 {
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 100px 0px 50px 0px;
+  }
+  .JP_wrap > form {
+    width: 100%;
+  }
+  .JP_wrap > form > .JP_idBoxWrap,
+  .JP_wrap > form > .JP_pwBoxWrap,
+  .JP_wrap > form > .JP_pwReBoxWrap,
+  .JP_wrap > form > .JP_nameBoxWrap,
+  .JP_wrap > form > .JP_birthBoxWrap,
+  .JP_wrap > form > .JP_telBoxWrap {
+    width: 100%;
+    height: 100px;
+    display: block;
+    align-items: center;
+    border-bottom: 1px solid #333;
+    padding: 20px 4px;
+  }
+  .JP_wrap > form > .JP_idBoxWrap > label,
+  .JP_wrap > form > .JP_pwBoxWrap > label,
+  .JP_wrap > form > .JP_pwReBoxWrap > label,
+  .JP_wrap > form > .JP_nameBoxWrap > label,
+  .JP_wrap > form > .JP_birthBoxWrap > label,
+  .JP_wrap > form > .JP_telBoxWrap > label {
+    width: 100%;
+    margin-bottom: 20px;
+    display: block;
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+  }
+  .JP_wrap > form > .JP_idBoxWrap > input,
+  .JP_wrap > form > .JP_pwBoxWrap > input,
+  .JP_wrap > form > .JP_pwReBoxWrap > input,
+  .JP_wrap > form > .JP_nameBoxWrap > input,
+  .JP_wrap > form > .JP_birthBoxWrap > input,
+  .JP_wrap > form > .JP_telBoxWrap > input {
+    width: 90%;
+    display: inline-block;
+    height: 50px;
+    padding: 0 15px;
+    border: 1px solid #aaa;
+    border-radius: 7px;
+    font-size: 16px;
+    outline: none;
+  }
+  .JP_wrap > form > .JP_idBoxWrap > input::-moz-placeholder, .JP_wrap > form > .JP_pwBoxWrap > input::-moz-placeholder, .JP_wrap > form > .JP_pwReBoxWrap > input::-moz-placeholder, .JP_wrap > form > .JP_nameBoxWrap > input::-moz-placeholder, .JP_wrap > form > .JP_birthBoxWrap > input::-moz-placeholder, .JP_wrap > form > .JP_telBoxWrap > input::-moz-placeholder {
+    color: #999;
+    font-size: 16px;
+  }
+  .JP_wrap > form > .JP_idBoxWrap > input::placeholder,
+  .JP_wrap > form > .JP_pwBoxWrap > input::placeholder,
+  .JP_wrap > form > .JP_pwReBoxWrap > input::placeholder,
+  .JP_wrap > form > .JP_nameBoxWrap > input::placeholder,
+  .JP_wrap > form > .JP_birthBoxWrap > input::placeholder,
+  .JP_wrap > form > .JP_telBoxWrap > input::placeholder {
+    color: #999;
+    font-size: 16px;
+  }
+  .JP_wrap > form > .JP_idBoxWrap {
+    border-top: 2px solid #999;
+  }
+  .JP_wrap > form > .JP_idBoxWrap > input {
+    width: 70%;
+  }
+  .JP_wrap > form > .JP_idBoxWrap > .JP_checkid {
+    width: 17%;
+    height: 50px;
+    margin-left: 3%;
+    border: none;
+    display: inline-block;
+    border-radius: 7px;
+    background-color: #e9363d;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .JP_wrap > form > .JP_info_wrap {
+    width: 100%;
+    margin: 20px 0px;
+  }
+  .JP_wrap > form > .JP_info_wrap > .JP_marketing_wrap {
+    margin-bottom: 20px;
+  }
+  .JP_wrap > form > .JP_info_wrap > .JP_terms_wrap,
+  .JP_wrap > form > .JP_info_wrap > .JP_privacy_wrap,
+  .JP_wrap > form > .JP_info_wrap > .JP_thirdParty_wrap,
+  .JP_wrap > form > .JP_info_wrap > .JP_marketing_wrap,
+  .JP_wrap > form > .JP_info_wrap > .JP_acceptAll_wrap {
+    display: flex;
+    align-items: center;
+    line-height: 40px;
+    padding: 0px 10px;
+  }
+  .JP_wrap > form > .JP_info_wrap > .JP_terms_wrap > input[type=checkbox],
+  .JP_wrap > form > .JP_info_wrap > .JP_privacy_wrap > input[type=checkbox],
+  .JP_wrap > form > .JP_info_wrap > .JP_thirdParty_wrap > input[type=checkbox],
+  .JP_wrap > form > .JP_info_wrap > .JP_marketing_wrap > input[type=checkbox],
+  .JP_wrap > form > .JP_info_wrap > .JP_acceptAll_wrap > input[type=checkbox] {
+    width: 18px;
+    height: 18px;
+    margin-right: 10px;
+    accent-color: #E63238;
+    cursor: pointer;
+  }
+  .JP_wrap > form > .JP_info_wrap > .JP_terms_wrap > label,
+  .JP_wrap > form > .JP_info_wrap > .JP_privacy_wrap > label,
+  .JP_wrap > form > .JP_info_wrap > .JP_thirdParty_wrap > label,
+  .JP_wrap > form > .JP_info_wrap > .JP_marketing_wrap > label,
+  .JP_wrap > form > .JP_info_wrap > .JP_acceptAll_wrap > label {
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .JP_wrap > form > .JP_info_wrap > .JP_terms_wrap > span,
+  .JP_wrap > form > .JP_info_wrap > .JP_privacy_wrap > span,
+  .JP_wrap > form > .JP_info_wrap > .JP_thirdParty_wrap > span,
+  .JP_wrap > form > .JP_info_wrap > .JP_marketing_wrap > span,
+  .JP_wrap > form > .JP_info_wrap > .JP_acceptAll_wrap > span {
+    margin-left: auto;
+    color: #888;
+    cursor: pointer;
+  }
+  .JP_wrap > form > .JP_info_wrap > .JP_acceptAll_wrap {
+    border-top: 1px solid #ccc;
+    font-weight: bold;
+  }
+  .JP_wrap > form > .JP_info_wrap > .JP_joinBtn {
+    width: 100%;
+    height: 50px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 7px;
+    background-color: #E63238;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .JP_wrap > form > .JP_info_wrap > .JP_joinBtn:hover {
+    background-color: #cc171d;
+  }
+  .JP_wrap > form > .JP_easyTitle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 70px 0 30px;
+  }
+  .JP_wrap > form > .JP_easyTitle > span {
+    flex: 1;
+    height: 1px;
+    background-color: #ccc;
+  }
+  .JP_wrap > form > .JP_easyTitle > p {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+  }
+  .JP_wrap > form > .JP_easyList {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 50px;
+    gap: 25px;
+    list-style: none;
+  }
+  .JP_wrap > form > .JP_easyList > li > button {
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+  .JP_wrap > form > .JP_easyList > li > button > img {
+    display: block;
+    width: 50px;
+    height: 50px;
+  }
 }/*# sourceMappingURL=Join.css.map */
