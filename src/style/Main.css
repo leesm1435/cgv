@@ -1,13 +1,13 @@
 .specialWrap {
   padding: 50px 0;
-  background-color: #111;
   width: 100%;
   height: 700px;
 }
 .specialWrap h2 {
   padding: 50px;
-  color: #fff;
-  font-size: 50px;
+  font-size: 60px;
+  width: 1200px;
+  margin: 0 auto;
   font-weight: bold;
 }
 .specialWrap .movieWrap {
@@ -103,7 +103,6 @@
 
 .helpWrap {
   padding: 50px 0;
-  background-color: #111;
 }
 .helpWrap .helpInner {
   width: 1200px;
@@ -113,7 +112,7 @@
 }
 .helpWrap .helpInner > ul {
   display: flex;
-  justify-content: space-between;
+  justify-content: space-around;
 }
 .helpWrap .helpInner > ul > li {
   position: relative;
@@ -123,11 +122,10 @@
 }
 .helpWrap .helpInner > ul > li > img {
   justify-self: center;
-  width: 100%;
-  height: 100%;
+  width: 50%;
+  height: 50%;
 }
 .helpWrap .helpInner > ul > li > p {
   padding: 10px;
   font-size: 20px;
-  color: #fff;
 }/*# sourceMappingURL=Main.css.map */

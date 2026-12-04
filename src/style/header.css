@@ -167,6 +167,12 @@ header > .iconBox .searchbox > input[type=text]::placeholder {
 header > .iconBox .searchbox > input[type=text]:focus {
   outline: none;
 }
+header > .iconBox .searchbox .desktopSearchBar {
+  display: block;
+}
+header > .iconBox .searchbox .mobileSearchBar {
+  display: none;
+}
 header > .iconBox .searchbox > button {
   position: absolute;
   top: 0;
@@ -210,4 +216,13 @@ header > .iconBox > a {
 }
 header > .iconBox > a:hover {
   color: #e63238;
+}
+
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+  .mobileSearchBar {
+    display: block;
+  }
+  .desktopSearchBar {
+    display: none;
+  }
 }/*# sourceMappingURL=header.css.map */

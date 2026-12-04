@@ -69,14 +69,14 @@ const onCreate = ()=>{
   }
   return (
     <div className='Movies'>
-      {/* 전체영화페이지
-      <ul>
+      전체영화페이지
+      <ul className='MoviesTab'>
         <li><Link to=''>전체영화</Link></li>
         <li><Link to=''>ICECON</Link></li>
         <li><Link to=''>CGV ONLY</Link></li>
         <li><Link to=''>아트하우스</Link></li>
         <li><Link to=''>액티비티</Link></li>
-      </ul> */}
+      </ul>
       <button name='add' className='addButton' onClick={onToggle}>추가/닫기</button>
       <button name='edit' className='editButton' onClick={onToggle2}>삭제/닫기</button>
       <div className={`openInput ${ open ? 'wide' : ''}`}>

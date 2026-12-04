@@ -5,6 +5,41 @@
   background-color: $c;
   border: 3px dotted blueviolet;
 }
+
+
+
+
+
+
+.MoviesTab{
+  display: flex;
+  justify-content: space-around;
+  width: 1200px;
+  height: 50px;
+  margin: 0 auto;
+  @include testbox(red);
+  >li{
+    box-sizing: border-box;
+    @include testbox(gray);
+    text-align: center;    
+    width: 100%;
+  } 
+    a{
+      line-height: 30px;
+      color: #fff;
+      width: 20%;
+    }
+}
+
+
+
+
+
+
+
+
+
+
 .addButton, .editButton{
   margin: 20px 10px;
   width: 100px;

@@ -168,7 +168,6 @@ header {
   height: 36px;
   transform: translateY(-50%);
   z-index: 10;
-
   // 검색 input
   > input[type="text"] {
     position: absolute;
@@ -197,6 +196,12 @@ header {
     &:focus {
       outline: none;
     }
+  }
+  .desktopSearchBar{
+    display: block;
+  }
+  .mobileSearchBar{
+    display: none;
   }
 
   // 검색 버튼
@@ -253,3 +258,12 @@ header {
     }
   } // iconBox
 } // header
+
+@media screen and (min-width:768px) and (max-width:1024px) {
+  .mobileSearchBar{
+    display: block;
+  }
+  .desktopSearchBar{
+    display: none;
+  }
+}

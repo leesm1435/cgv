@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import '../style/Reset.css'
 import '../style/header.css'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faMagnifyingGlass, faUser, faXmark } from '@fortawesome/free-solid-svg-icons'
+import { faMagnifyingGlass, faUser, faXmark, faBars } from '@fortawesome/free-solid-svg-icons'
 import { Link } from 'react-router-dom';
 
 export default function Header() {
@@ -20,6 +20,17 @@ export default function Header() {
         </h1>
 
         <nav className="gnb">
+            <button
+              type="button"
+              className='mobileSearchBar'
+              onClick={() => setSearchOpen(!searchOpen)}
+              aria-label="검색창 열기 및 닫기"
+            >
+              <FontAwesomeIcon
+                icon={searchOpen ? faXmark : faMagnifyingGlass}
+              />
+            </button>
+            {/* 모바일/ 테블릿 검색 */}
           <ul>
             <li>
               <Link to="/movies">상영정보</Link>
@@ -84,6 +95,7 @@ export default function Header() {
 
             <button
               type="button"
+              className='desktopSearchBar'
               onClick={() => setSearchOpen(!searchOpen)}
               aria-label="검색창 열기 및 닫기"
             >
@@ -96,6 +108,7 @@ export default function Header() {
 
           <Link to="/ticketinfo">
             <FontAwesomeIcon icon={faUser} />
+            <FontAwesomeIcon icon={faBars} />
           </Link>
 
         </div>
