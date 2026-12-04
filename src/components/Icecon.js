@@ -26,7 +26,7 @@ function Icecon() {
             <p>트로피를 향한 최후의 승부,<br />마지막까지 뜨겁게 CGV에서 함께 응원하자!</p>
 
             <ul>
-              <li>
+              <li className='li01'>
                 <Link to='/'>
                   <span className='s01'>C</span>
                   <img src={`/images/Icecon02.png`} />

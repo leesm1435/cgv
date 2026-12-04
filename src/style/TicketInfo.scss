@@ -59,3 +59,65 @@
     }
   }
 }
+
+@media screen and (min-width:768px) and (max-width:1024px) {
+.ticketinfo{
+  width: 100%;
+  .ticketinfo_inner{
+    width: 80%;
+    margin: 100px auto;
+    padding: 30px 0 30px 30px;
+    background: #f6f6f6;
+    border-top: 20px solid #E63238;
+    border-bottom: 20px solid #E63238;
+    border-radius: 20px 20px 0 0;
+    img{width:15%; margin:0 30px 30px 0;}
+    .back{
+      float: right; 
+      margin-right:  20px;
+      font-size: 14px;
+      color: #2c2c2c;}
+    .box{
+      display: flex;
+      width: 100%;
+      img{
+        width: 35%; height: 500px;
+        border-radius: 10px;
+      }
+      div{
+        width: 60%;
+        margin-right: 30px;
+        h2{
+          font-size: 23px;
+          font-weight: 400;
+          margin: 0;
+          line-height: 5rem;
+          color: #2c2c2c;
+          border-bottom: 2px solid #afaeae;
+          }
+        p{
+          display: flex;
+          align-items: center;
+          font-size: 14px;
+          color: #2c2c2c;
+          border-bottom: 1px solid #afaeae;
+          line-height: 3.5rem;
+          .icon {
+            display: inline-flex;
+            align-items: center;
+            width: 220px; 
+            flex-shrink: 0;
+            svg{
+            width: 28px;
+            margin-right: 10px;
+            font-size: 25px;
+            color: #2c2c2c;
+            text-align: center;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+}//태블릿 끝
