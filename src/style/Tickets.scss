@@ -2,12 +2,12 @@
 
 .Tickets{width: 100%;}
 .Tickets_inner{width: 1200px; margin: 0 auto; display: flex; margin-top: 50px; margin-bottom: 50px;}
-.Tickets_left{width: 70%; margin-right: 2%; box-sizing: border-box;}
+.Tickets_left{width: 77%;box-sizing: border-box; margin-right: 20px;}
 h2{margin-bottom:10px; font-size: 18px; font-weight: 500;}
 
 .Tickets_movie ul{
   display: flex; justify-content: space-between; margin-bottom: 40px;
-  button{background: none; border: none; font-size: 24px;}
+  button{background: none; border: none; font-size: 24px; cursor: pointer; color: #868686;}
   li{
     width: 134px; height: 193px;
     img{
@@ -15,8 +15,28 @@ h2{margin-bottom:10px; font-size: 18px; font-weight: 500;}
   }//li
 }//ul
 
-.Tickets_region ul,.Tickets_theater ul, .Tickets_date ul{
-  width:850px; display: flex; justify-content: space-between; margin-bottom: 40px;
+.Tickets_region ul{
+  width:92%; display: flex; justify-content: space-between; margin-bottom: 40px; margin-left: 36px;
+  li{
+    width: 96px; height: 43px;
+    text-align: center;
+    line-height: 43px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid #bebebe;
+    color: #333;
+    font-size:14px;
+  }//li
+}//ul
+.Tickets_theater ul, .Tickets_date ul{
+  width:100%; display: flex; justify-content: space-between; margin-bottom: 40px;
+  button{
+    background: none;
+    border: none;
+    color: #868686;
+    cursor: pointer;
+    svg{font-size: 16px;}
+  }
   li{
     width: 96px; height: 43px;
     text-align: center;
@@ -30,9 +50,9 @@ h2{margin-bottom:10px; font-size: 18px; font-weight: 500;}
 }//ul
 
 .Tickets_screen ul{
-  width:850px; display: flex; justify-content: space-between; margin-bottom: 40px;
+  width:830px; display: flex; justify-content: space-between; margin-bottom: 40px;
   li{
-    width: 110px; height: 35px;
+    width: 110px; height: 38px;
     text-align: center;
     line-height: 50px;
     border-radius: 10px;
@@ -49,7 +69,7 @@ h2{margin-bottom:10px; font-size: 18px; font-weight: 500;}
 }//ul
 
 .Tickets_time ul{
-  width:450px; display: flex; justify-content: space-between; margin-bottom: 40px;
+  width:420px; display: flex; justify-content: space-between; margin-bottom: 40px;
   li{
     width: 96px; height: 50px;
     text-align: center;
@@ -85,10 +105,9 @@ h2{margin-bottom:10px; font-size: 18px; font-weight: 500;}
 
 
 .Tickets_right{
-  margin-left: 50px;
-  width: 30%;
+  width: 23%;
   figure{
-    height: 88%;
+    height: 83%;
     background: #121212;
   }
   img{
@@ -105,7 +124,7 @@ h2{margin-bottom:10px; font-size: 18px; font-weight: 500;}
   button{
   background: #E63238;
   color: #fff;
-  width: 268px; height: 45px;
+  width: 90%; height: 45px;
   font-size: 15px;
   border-radius: 5px;
   border: none;
@@ -118,7 +137,7 @@ h2{margin-bottom:10px; font-size: 18px; font-weight: 500;}
 @media screen and (min-width:768px) and (max-width:1024px) {
   .Tickets{width: 100%;}
   .Tickets_inner{width: 96%; margin: 0 auto; display: flex; margin-top: 50px; margin-bottom: 50px;}
-  .Tickets_left{width: 74%;}
+  .Tickets_left{width: 77%;box-sizing: border-box; margin-right: 20px;}
   h2{margin-bottom:10px; font-size: 16px; font-weight: 500;}
 
   .Tickets_movie ul{
@@ -135,10 +154,33 @@ h2{margin-bottom:10px; font-size: 18px; font-weight: 500;}
   li:nth-child(6){margin: 0;}
   }//ul
 
-  .Tickets_region ul,.Tickets_theater ul, .Tickets_date ul{
-  width:100%; display: flex; margin-bottom: 40px;
+  .Tickets_region ul{
+  width:90%; display: flex; justify-content: space-between; margin-bottom: 40px; margin-left: 34px;
   li{
-    width: 12.5%; height: 43px;
+    width: 12%; height: 43px;
+    text-align: center;
+    line-height: 43px;
+    margin-right: 0.8%;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid #bebebe;
+    color: #333;
+    font-size:12px;
+  }//li
+  li:nth-child(8){margin-right: 0px;}
+}//ul
+
+  .Tickets_theater ul, .Tickets_date ul{
+  width:100%; display: flex; margin-bottom: 40px;
+  button{
+    background: none;
+    border: none;
+    color: #868686;
+    cursor: pointer;
+    svg{font-size: 16px;}
+  }
+  li{
+    width: 12%; height: 43px;
     box-sizing: border-box;
     margin-right: 0.8%;
     text-align: center;
@@ -149,7 +191,7 @@ h2{margin-bottom:10px; font-size: 18px; font-weight: 500;}
     color: #333;
     font-size:13px;
   }//li
-  li:last-child{margin: 0;}
+  li:nth-child(9){margin-right: 0px;}
   }//ul
 
   .Tickets_screen ul{
@@ -164,7 +206,7 @@ h2{margin-bottom:10px; font-size: 18px; font-weight: 500;}
     background: #fff;
     border: 1px solid #bebebe;
     color: #333;
-    font-size:14px;
+    font-size:12px;
     background: #b1b1b1;
     img{ width: 90px;}
   }//li
@@ -185,7 +227,7 @@ h2{margin-bottom:10px; font-size: 18px; font-weight: 500;}
     background: #fff;
     border: 1px solid #bebebe;
     color: #333;
-    font-size:14px;
+    font-size:13px;
   }//li
   }//ul
 
@@ -212,7 +254,7 @@ h2{margin-bottom:10px; font-size: 18px; font-weight: 500;}
 }
   .Tickets_right{
   margin-left: 0;
-  width: 26%;
+  width: 23%;
   figure{
     width: 100%;
     height: 82%;
@@ -226,6 +268,7 @@ h2{margin-bottom:10px; font-size: 18px; font-weight: 500;}
     margin: 20px 0;}
   p{
     margin: 10px;
+    font-size: 14px;
     color: #fff;
     font-weight: 300;
   }
