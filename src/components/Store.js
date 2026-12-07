@@ -37,7 +37,7 @@ function Store() {
               <p>팝콘M2 + 음료M2</p>
               <p>13,000원</p>
             </li>
-            <li>
+            <li className='li_none'>
               <Link to='/'>
                 <img src={`/images/Store04.png`} />
               </Link>
@@ -45,7 +45,7 @@ function Store() {
               <p>팝콘L2 + 음료L2</p>
               <p>15,000원</p>
             </li>
-            <li>
+            <li className='li_none'>
               <Link to='/'>
                 <img src={`/images/Store05.png`} />
               </Link>
