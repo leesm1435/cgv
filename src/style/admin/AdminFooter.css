@@ -1,0 +1,10 @@
+.adminFooter {
+  width: 100%;
+  height: 50px;
+  background: #333;
+  text-align: center;
+}
+.adminFooter > address > p {
+  line-height: 50px;
+  color: #fff;
+}/*# sourceMappingURL=AdminFooter.css.map */

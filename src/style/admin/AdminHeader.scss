@@ -1,0 +1,45 @@
+@charset "utf-8";
+
+.adminHeader {
+  height: 100px;
+  position: relative;
+
+  > a {
+    > img {
+      width: 120px;
+    }
+  }
+
+  > .AdminUser {
+    position: absolute;
+    top: 50%;right: 50px;
+    transform: translateY(-50%);
+
+    > div {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      > span {
+        color: #fff;
+        line-height: 30px;
+
+        font: {
+          size: 20px;
+          weight: bold;
+        }
+      }
+
+      > .logoutBtn {
+        width: 120px;
+        height: 50px;
+        border-radius: 50px;
+        margin-left: 20px;
+        background: #e63238;
+        color: #fff;
+        font-size: 16px;
+        font-weight: bold;
+      }
+    }
+  }
+}

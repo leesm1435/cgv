@@ -1,187 +1,272 @@
+
 @charset "utf-8";
 
-.M_MC_Store{
+.M_MC_Store {
   width: 100%;
   padding: 150px 0;
   background: #fff;
-  .M_MC_Store_inner{
+
+  .M_MC_Store_inner {
     width: 1200px;
     margin: 0 auto;
-    h2{
+
+    h2 {
       font-size: 60px;
       font-weight: bold;
       color: #191919;
     }
-    ul{
-      width: 100%;
-      display: flex;
-      justify-content: space-around;
-      li{
-        margin: 100px 0 50px 0;
-        a{
-        width:200px; height: 200px;
-        position: relative;
-        display: block;
-        background: #fafafa;
-        border-radius: 10%;
-        margin-bottom: 30px;
-        box-shadow: 4px 4px 8px #ccc;
-        img{width: 100%;}
-        span{
-          position: absolute; 
-          top: 0; left: 0;
-          background: rgb(233, 0, 0);
-          color: #fff;
-          padding: 5px;}
-        }//a
-        p:nth-child(2){color: #191919; font-size: 16px; font-weight: bold;}
-        p:nth-child(3){color: #919191; font-size: 14px; margin: 8px 0 30px 0;}
-        p:nth-child(4){color: #191919; font-weight: bold; font-size: 16px; }
-      }//li
-    }//ul
-    button{
-    width: 100%; height: 60px;
-    background: #E63238;
-    border-radius: 10px;
-    border: 1px solid #E63238;
-    color: #fff;
-    font-size: 20px;
-    border: none;
-    transition: all 0.3s;
-    }//button
-    button:hover{background: #fff; border:1px solid #E63238; color: #E63238; cursor: pointer;}
-    .Store_banner{
-      display: block;
-      width:1000px ; height: 200px; 
-      margin: 80px auto;
-      img{width: 100%;}}
-  }//Store_inner
-}//Store
 
-@media screen and (min-width:768px) and (max-width:1024px) {
-  .M_MC_Store{
-    width: 100%;
-    padding: 150px 0;
-    background: #fff;
-    .M_MC_Store_inner{
-      width: 96%;
-      margin: 0 auto;
-      h2{
-        font-size: 50px;
-        font-weight: bold;
-        color: #191919;
-      }
-      ul{
-        width: 100%;
+    // 마퀴 영역
+    .Store_marquee {
+      width: 100%;
+      overflow: hidden;
+
+      .Store_track {
         display: flex;
-        justify-content: space-around;
-        li{
-          width: 20%;
-          margin: 100px 2% 50px 0;
+        width: max-content;
+        animation: storeMarquee 18s linear infinite;
+
+        .Store_group {
+          display: flex;
+          flex-shrink: 0;
+          gap: 30px;
+          padding-right: 30px;
+          margin: 100px 0 50px 0;
           box-sizing: border-box;
-          a{
-          width:100%; height: 180px;
-          position: relative;
-          display: block;
-          background: #fafafa;
-          border-radius: 10%;
-          margin-bottom: 30px;
-          box-shadow: 4px 4px 8px #ccc;
-          img{width: 100%;}
-          span{
-            position: absolute; 
-            top: 0; left: 0;
-            background: rgb(233, 0, 0);
-            color: #fff;
-            padding: 5px;}
-          }//a
-          p:nth-child(2){color: #191919; font-size: 16px; font-weight: bold;}
-          p:nth-child(3){color: #919191; font-size: 14px; margin: 8px 0 30px 0;}
-          p:nth-child(4){color: #191919; font-weight: bold; font-size: 16px; }
-        }//li
-        li:last-child{margin: 100px 0 50px 0}
-      }//ul
-      button{
-      width: 100%; height: 60px;
+
+          li {
+            width: 200px;
+            flex-shrink: 0;
+
+            a {
+              width: 200px;
+              height: 200px;
+              position: relative;
+              display: block;
+              background: #fafafa;
+              border-radius: 10%;
+              margin-bottom: 30px;
+              box-shadow: 4px 4px 8px #ccc;
+
+              img {
+                width: 100%;
+              }
+
+              span {
+                position: absolute;
+                top: 0;
+                left: 0;
+                background: rgb(233, 0, 0);
+                color: #fff;
+                padding: 5px;
+              }
+            }
+
+            p:nth-child(2) {
+              color: #191919;
+              font-size: 16px;
+              font-weight: bold;
+            }
+
+            p:nth-child(3) {
+              color: #919191;
+              font-size: 14px;
+              margin: 8px 0 30px 0;
+            }
+
+            p:nth-child(4) {
+              color: #191919;
+              font-weight: bold;
+              font-size: 16px;
+            }
+          }
+        }
+
+        // 상품 li에 마우스를 올렸을 때만 정지
+        &:has(.Store_group li:hover) {
+          animation-play-state: paused;
+        }
+
+        // 상품 li를 터치하거나 누르고 있을 때 정지
+        &:has(.Store_group li:active) {
+          animation-play-state: paused;
+        }
+      }
+    }
+
+    // 더보기 버튼
+    button {
+      width: 100%;
+      height: 60px;
       background: #E63238;
       border-radius: 10px;
-      border: 1px solid #E63238;
       color: #fff;
       font-size: 20px;
       border: none;
       transition: all 0.3s;
-      }//button
-      button:hover{background: #fff; border:1px solid #E63238; color: #E63238; cursor: pointer;}
-      .Store_banner{
-        display: block;
-        width:96% ; height: 200px; 
-        margin: 80px auto;
-        img{width: 100%;}}
-    }//Store_inner
-  }//Store
-}//태블릿 끝
+    }
+
+    button:hover {
+      background: #fff;
+      border: 1px solid #E63238;
+      color: #E63238;
+      cursor: pointer;
+    }
+
+    // 배너
+    .Store_banner {
+      display: block;
+      width: 1000px;
+      height: 200px;
+      margin: 80px auto;
+
+      img {
+        width: 100%;
+      }
+    }
+  }
+}
 
 
+// 마퀴 애니메이션
+@keyframes storeMarquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+
+// 태블릿
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+
+  .M_MC_Store {
+    padding: 150px 0;
+
+    .M_MC_Store_inner {
+      width: 96%;
+
+      h2 {
+        font-size: 50px;
+      }
+
+      .Store_marquee {
+        .Store_track {
+          .Store_group {
+            gap: 20px;
+            padding-right: 20px;
+
+            li {
+              width: 180px;
+
+              a {
+                width: 100%;
+                height: 180px;
+              }
+            }
+          }
+        }
+      }
+
+      .Store_banner {
+        width: 96%;
+        height: 200px;
+      }
+    }
+  }
+}
+
+
+// 모바일
 @media screen and (max-width: 767px) {
-  .M_MC_Store{
+
+  .M_MC_Store {
     width: 100%;
     padding: 50px 0;
-    background: #fff;
-    .M_MC_Store_inner{
+    overflow: hidden;
+
+    .M_MC_Store_inner {
       width: 96%;
-      margin: 0 auto;
-      h2{
+
+      h2 {
         font-size: 28px;
-        font-weight: bold;
-        color: #191919;
       }
-      ul{
+
+      .Store_marquee {
         width: 100%;
-        display: flex;
-        justify-content: space-around;
-        .li_none{display: none;}
-        li{
-          width: 30%;
-          margin: 100px 2% 50px 0;
-          box-sizing: border-box;
-          a{
-          width:100%; height: 110px;
-          position: relative;
-          display: block;
-          background: #fafafa;
-          border-radius: 10%;
-          margin-bottom: 30px;
-          box-shadow: 4px 4px 8px #ccc;
-          img{width: 100%;}
-          span{
-            position: absolute; 
-            top: 0; left: 0;
-            background: rgb(233, 0, 0);
-            color: #fff;
-            padding: 5px;}
-          }//a
-          p:nth-child(2){color: #191919; font-size: 16px; font-weight: bold;}
-          p:nth-child(3){color: #919191; font-size: 14px; margin: 8px 0 30px 0;}
-          p:nth-child(4){color: #191919; font-weight: bold; font-size: 16px; }
-        }//li
-        li:nth-child(3){margin: 100px 0 50px 0}
-      }//ul
-      button{
-      width: 100%; height: 40px;
-      background: #E63238;
-      border-radius: 10px;
-      border: 1px solid #E63238;
-      color: #fff;
-      font-size: 16px;
-      border: none;
-      transition: all 0.3s;
-      }//button
-      button:hover{background: #fff; border:1px solid #E63238; color: #E63238; cursor: pointer;}
-      .Store_banner{
-        display: block;
-        width:96% ; height: 58px; 
+        overflow: hidden;
+
+        .Store_track {
+          animation-duration: 18s;
+
+          .Store_group {
+            gap: 15px;
+            padding-right: 15px;
+            margin: 60px 0 40px 0;
+
+            li {
+              width: 30vw;
+              min-width: 110px;
+              max-width: 150px;
+
+              a {
+                width: 100%;
+                height: auto;
+                aspect-ratio: 1 / 1;
+                margin-bottom: 15px;
+
+                img {
+                  width: 100%;
+                  height: 100%;
+                  object-fit: contain;
+                }
+
+                span {
+                  font-size: 11px;
+                  padding: 4px;
+                }
+              }
+
+              p:nth-child(2) {
+                font-size: 13px;
+              }
+
+              p:nth-child(3) {
+                font-size: 11px;
+                margin: 6px 0 15px 0;
+              }
+
+              p:nth-child(4) {
+                font-size: 13px;
+              }
+            }
+
+            // 모바일에서도 4, 5번 상품 표시
+            .li_none {
+              display: block;
+            }
+          }
+        }
+      }
+
+      button {
+        width: 100%;
+        height: 40px;
+        font-size: 16px;
+      }
+
+      .Store_banner {
+        width: 96%;
+        height: auto;
         margin: 30px auto;
-        img{width: 100%;}}
-    }//Store_inner
-  }//Store
-}//모바일 끝
+
+        img {
+          width: 100%;
+        }
+      }
+    }
+  }
+}

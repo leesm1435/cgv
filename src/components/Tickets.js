@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react'
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
@@ -5,10 +6,9 @@ import { faChevronLeft, faChevronRight } from "@fortawesome/free-solid-svg-icons
 import { faPlus, faMinus } from "@fortawesome/free-solid-svg-icons";
 import '../style/Tickets.css'
 
-
-
 function Tickets() {
   const regions = ['서울', '경기', '강원', '대전/충청', '대구', '부산/울산', '경상', '광주/전라/제주'];
+
   const theatersByRegion = {
     '서울': [
       '강남', '강변', '고덕강일', '구로', '대학로', '동대문', '등촌', '명동',
@@ -25,7 +25,9 @@ function Tickets() {
     '경상': ['거제', '구미', '김해', '마산', '양산', '진주혁신', '창원', '포항'],
     '광주/전라/제주': ['광주상무', '광주첨단', '광주충장로', '광주터미널', '군산', '목포평화광장', '순천', '여수웅천', '전주고사', '제주']
   };
+
   const dates = ['11.02(월)', '11.03(화)', '11.04(수)', '11.05(목)', '11.06(금)', '11.07(토)', '11.08(일)', '11.09(월)'];
+
   const screens = [
     { img: '/images/screen01.png', name: 'Dolby Atmos' },
     { img: '/images/screen02.png', name: 'IMAX' },
@@ -35,6 +37,7 @@ function Tickets() {
     { img: '/images/screen06.png', name: 'CINE de CHEF' },
     { img: '/images/screen07.png', name: 'GOLD CLASS' },
   ];
+
   const times = ['14:20-16:20', '15:20-17:20', '18:20-20:20', '21:20-23:20'];
   const peopleTypes = ['성인', '청소년', '우대', '경로'];
 
@@ -82,22 +85,33 @@ function Tickets() {
           '--bg-img': `url(${process.env.PUBLIC_URL}${selectedMovie.img})`,
         }}
       >
-        <div className='Tickets_inner'> 
+        <div className='Tickets_inner'>
+
           <div className='Tickets_left'>
+
             <div className='Tickets_movie'>
               <h2>영화</h2>
               <ul>
-                <button type='button'aria-label="이전"><FontAwesomeIcon icon={faChevronLeft} /></button>
+                <button type='button' aria-label="이전">
+                  <FontAwesomeIcon icon={faChevronLeft} />
+                </button>
+
                 {movies.map((movie) => (
                   <li
                     key={movie.img}
                     className={selectedMovie.img === movie.img ? 'active' : ''}
                     onClick={() => setSelectedMovie(movie)}
                   >
-                    <img src={movie.img} alt={movie.title} />
+                    <img
+                      src={`${process.env.PUBLIC_URL}${movie.img}`}
+                      alt={movie.title}
+                    />
                   </li>
                 ))}
-                <button type='button'aria-label="다음"><FontAwesomeIcon icon={faChevronRight} /></button>
+
+                <button type='button' aria-label="다음">
+                  <FontAwesomeIcon icon={faChevronRight} />
+                </button>
               </ul>
             </div>{/*-------------영화------------*/}
 
@@ -119,7 +133,10 @@ function Tickets() {
             <div className='Tickets_theater'>
               <h2>극장</h2>
               <ul>
-                <button type='button'aria-label="이전"><FontAwesomeIcon icon={faChevronLeft} /></button>
+                <button type='button' aria-label="이전">
+                  <FontAwesomeIcon icon={faChevronLeft} />
+                </button>
+
                 {theaters.map((theater) => (
                   <li
                     key={theater}
@@ -129,34 +146,20 @@ function Tickets() {
                     {theater}
                   </li>
                 ))}
-                <button type='button'aria-label="다음"><FontAwesomeIcon icon={faChevronRight} /></button>
-                {/* <li>미아</li>
-                <li>방학</li>
-                <li>불광</li>
-                <li>상봉</li>
-                <li>성신여대입구</li>
-                <li>수유</li>
-                <li>신촌아트레온</li>
-                <li>씨네드쉐프 압구정</li>
-                <li>씨네드쉐프 용산</li>
-                <li>압구정</li>
-                <li>여의도</li>
-                <li>연남</li>
-                <li>영등포타임스퀘어</li>
-                <li>왕십리</li>
-                <li>용산아이파크몰</li>
-                <li>중계</li>
-                <li>천호</li>
-                <li>청담씨네시티</li>
-                <li>피카디리1958</li>
-                <li>홍대</li> */}
+
+                <button type='button' aria-label="다음">
+                  <FontAwesomeIcon icon={faChevronRight} />
+                </button>
               </ul>
             </div>{/*-------------극장------------*/}
 
             <div className='Tickets_date'>
               <h2>날짜</h2>
               <ul>
-                <button type='button'aria-label="이전"><FontAwesomeIcon icon={faChevronLeft} /></button>
+                <button type='button' aria-label="이전">
+                  <FontAwesomeIcon icon={faChevronLeft} />
+                </button>
+
                 {dates.map((date) => (
                   <li
                     key={date}
@@ -166,11 +169,14 @@ function Tickets() {
                     {date}
                   </li>
                 ))}
-                <button type='button'aria-label="다음"><FontAwesomeIcon icon={faChevronRight} /></button>
+
+                <button type='button' aria-label="다음">
+                  <FontAwesomeIcon icon={faChevronRight} />
+                </button>
               </ul>
             </div>{/*-------------날짜------------*/}
 
-            <div className='Tickets_screen'> 
+            <div className='Tickets_screen'>
               <h2>상영관</h2>
               <ul>
                 {screens.map((screen) => (
@@ -179,7 +185,10 @@ function Tickets() {
                     className={selectedScreen === screen.name ? 'active' : ''}
                     onClick={() => setSelectedScreen(screen.name)}
                   >
-                    <img src={screen.img} alt={screen.name} />
+                    <img
+                      src={`${process.env.PUBLIC_URL}${screen.img}`}
+                      alt={screen.name}
+                    />
                   </li>
                 ))}
               </ul>
@@ -220,13 +229,16 @@ function Tickets() {
                 ))}
               </ul>
             </div>{/*-------------인원------------*/}
+
           </div>{/*왼쪽박스*/}
-
-
 
           <div className='Tickets_right'>
             <figure>
-              <img src={selectedMovie.img} alt={selectedMovie.title} />
+              <img
+                src={`${process.env.PUBLIC_URL}${selectedMovie.img}`}
+                alt={selectedMovie.title}
+              />
+
               <div>
                 <p>영화&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{selectedMovie.title}</p>
                 <p>지역&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{selectedRegion}</p>
@@ -236,10 +248,12 @@ function Tickets() {
                 <p>시간&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{selectedTime.replace('-', ' ~ ')}</p>
                 <p>인원&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{peopleText}</p>
               </div>
+
               <button type='button'>자리선택</button>
               <button type='button'>예매하기</button>
             </figure>
           </div>{/*오른쪽박스*/}
+
         </div>{/*이너박스*/}
       </section>
     </>

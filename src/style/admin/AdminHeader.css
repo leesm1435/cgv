@@ -1,0 +1,34 @@
+.adminHeader {
+  height: 100px;
+  position: relative;
+}
+.adminHeader > a > img {
+  width: 120px;
+}
+.adminHeader > .AdminUser {
+  position: absolute;
+  top: 50%;
+  right: 50px;
+  transform: translateY(-50%);
+}
+.adminHeader > .AdminUser > div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.adminHeader > .AdminUser > div > span {
+  color: #fff;
+  line-height: 30px;
+  font-size: 20px;
+  font-weight: bold;
+}
+.adminHeader > .AdminUser > div > .logoutBtn {
+  width: 120px;
+  height: 50px;
+  border-radius: 50px;
+  margin-left: 20px;
+  background: #e63238;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+}/*# sourceMappingURL=AdminHeader.css.map */
