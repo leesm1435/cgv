@@ -55,8 +55,8 @@ h2 {
   text-align: center;
   line-height: 43px;
   border-radius: 10px;
-  background: #fff;
   border: 1px solid #bebebe;
+  background: #fff;
   color: #333;
   font-size: 14px;
 }
@@ -81,9 +81,9 @@ h2 {
   height: 43px;
   text-align: center;
   line-height: 43px;
+  border: 1px solid #bebebe;
   border-radius: 10px;
   background: #fff;
-  border: 1px solid #bebebe;
   color: #333;
   font-size: 14px;
 }
@@ -101,7 +101,7 @@ h2 {
   line-height: 50px;
   border-radius: 10px;
   background: #fff;
-  border: 1px solid #bebebe;
+  border: none;
   color: #333;
   font-size: 14px;
   background: #b1b1b1;
@@ -125,8 +125,8 @@ h2 {
   text-align: center;
   line-height: 43px;
   border-radius: 10px;
-  background: #fff;
   border: 1px solid #bebebe;
+  background: #fff;
   color: #333;
   font-size: 14px;
 }
@@ -386,5 +386,206 @@ h2 {
     border: none;
     display: block;
     margin: 10px auto;
+  }
+}
+@media screen and (max-width: 767px) {
+  .Tickets {
+    width: 100%;
+    padding: 20px 0 40px;
+    background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), var(--bg-img) center/cover no-repeat;
+  }
+  .Tickets_inner {
+    width: 92%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .Tickets_left {
+    width: 100%;
+    margin-right: 0;
+    box-sizing: border-box;
+  }
+  h2 {
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+  }
+  .Tickets_movie h2 {
+    display: none;
+  }
+  .Tickets_movie ul {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    gap: 8px;
+    margin-bottom: 24px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    touch-action: pan-x;
+    scrollbar-width: none;
+  }
+  .Tickets_movie ul::-webkit-scrollbar {
+    display: none;
+  }
+  .Tickets_movie ul button {
+    display: none;
+  }
+  .Tickets_movie ul li {
+    flex: 0 0 32%;
+    width: 32%;
+    height: auto;
+    margin-right: 0;
+  }
+  .Tickets_movie ul li img {
+    width: 100%;
+    display: block;
+    border-radius: 4px;
+  }
+  .Tickets_region ul,
+  .Tickets_theater ul,
+  .Tickets_date ul,
+  .Tickets_screen ul,
+  .Tickets_time ul {
+    width: 100%;
+    margin-left: 0;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    touch-action: pan-x;
+    scrollbar-width: none;
+  }
+  .Tickets_region ul::-webkit-scrollbar,
+  .Tickets_theater ul::-webkit-scrollbar,
+  .Tickets_date ul::-webkit-scrollbar,
+  .Tickets_screen ul::-webkit-scrollbar,
+  .Tickets_time ul::-webkit-scrollbar {
+    display: none;
+  }
+  .Tickets_region ul button,
+  .Tickets_theater ul button,
+  .Tickets_date ul button,
+  .Tickets_screen ul button,
+  .Tickets_time ul button {
+    display: none;
+  }
+  .Tickets_region ul li,
+  .Tickets_theater ul li,
+  .Tickets_date ul li,
+  .Tickets_screen ul li,
+  .Tickets_time ul li {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 64px;
+    height: 34px;
+    padding: 0 14px;
+    margin: 0;
+    border-radius: 6px;
+    background: #696969;
+    color: #fff;
+    font-size: 12px;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    box-sizing: border-box;
+  }
+  .Tickets_region ul li.active,
+  .Tickets_theater ul li.active,
+  .Tickets_date ul li.active,
+  .Tickets_screen ul li.active,
+  .Tickets_time ul li.active {
+    background: #fff;
+    color: #000;
+    font-weight: 600;
+  }
+  .Tickets_region ul li.active img,
+  .Tickets_theater ul li.active img,
+  .Tickets_date ul li.active img,
+  .Tickets_screen ul li.active img,
+  .Tickets_time ul li.active img {
+    filter: contrast(0);
+  }
+  .Tickets_screen ul li img {
+    height: 16px;
+    width: auto;
+    display: block;
+  }
+  .Tickets_people {
+    margin-bottom: 24px;
+  }
+  .Tickets_people ul {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .Tickets_people ul li {
+    flex: 1;
+    text-align: center;
+  }
+  .Tickets_people ul li p {
+    font-size: 12px;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .Tickets_people ul li div {
+    height: 28px;
+    background: #fff;
+    color: #000;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .Tickets_right {
+    width: 100%;
+    margin-left: 0;
+  }
+  .Tickets_right figure {
+    width: 100%;
+    height: auto;
+    background: rgba(18, 18, 18, 0.9);
+    border-radius: 12px;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  .Tickets_right img {
+    display: none;
+  }
+  .Tickets_right div {
+    width: 100%;
+    margin: 0 0 16px 0;
+  }
+  .Tickets_right p {
+    margin: 6px 0;
+    font-size: 13px;
+    color: #fff;
+    font-weight: 300;
+  }
+  .Tickets_right button {
+    background: #E63238;
+    color: #fff;
+    width: 100%;
+    height: 42px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 6px;
+    border: none;
+    display: block;
+    margin: 8px 0 0;
+  }
+}
+@media screen and (min-width: 768px) {
+  .Tickets_theater ul li:nth-of-type(n+9) {
+    display: none;
   }
 }/*# sourceMappingURL=Tickets.css.map */
