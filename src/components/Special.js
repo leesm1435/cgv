@@ -8,10 +8,10 @@ function Special() {
         <h2>Premium Theater</h2>
         <ul className='movieWrap'>
           <li>
-            <img src="/images/PremiumTheaters/Special_dolby.png" alt="" />
+            <img src={`${process.env.PUBLIC_URL}/images/PremiumTheaters/Special_dolby.png`} alt="" />
             <Link to="/">
               <div className="textWrap">
-              <img src="/images/PremiumTheaters/Pmain_dolbyatmos.jpg" alt="" />
+              <img src={`${process.env.PUBLIC_URL}/images/PremiumTheaters/Pmain_dolbyatmos.jpg`} alt="" />
 
               <span className='sSmallTitle'>
                 위에 소제목제목
@@ -24,10 +24,10 @@ function Special() {
             </Link>
           </li>
           <li>
-            <img src="/images/PremiumTheaters/Special_imax.png" alt="" />
+            <img src={`${process.env.PUBLIC_URL}/images/PremiumTheaters/Special_imax.png`} alt="" />
             <Link to="/">
               <div className="textWrap">
-                <img src="/images/PremiumTheaters/Pmain_imax.jpg" alt="" />
+                <img src={`${process.env.PUBLIC_URL}/images/PremiumTheaters/Pmain_imax.jpg`} alt="" />
                 <span className='sSmallTitle'>
                   위에 소제목제목
                   <span className='sBigTitle'>
@@ -39,10 +39,10 @@ function Special() {
             </Link>
           </li>
           <li>
-            <img src="/images/PremiumTheaters/Special_4dx.png" alt="" />
+            <img src={`${process.env.PUBLIC_URL}/images/PremiumTheaters/Special_4dx.png`} alt="" />
             <Link to="/">
               <div className="textWrap">
-                <img src="/images/PremiumTheaters/Pmain_4dx.jpg" alt="" />
+                <img src={`${process.env.PUBLIC_URL}/images/PremiumTheaters/Pmain_4dx.jpg`} alt="" />
                 <span className='sSmallTitle'>
                   위에 소제목제목
                   <span className='sBigTitle'>
@@ -54,10 +54,10 @@ function Special() {
             </Link>
           </li>
           <li>
-            <img src="/images/PremiumTheaters/Special_screenx.png" alt="" />
+            <img src={`${process.env.PUBLIC_URL}/images/PremiumTheaters/Special_screenx.png`} alt="" />
             <Link to="/">
               <div className="textWrap">
-                <img src="/images/PremiumTheaters/Pmain_screenx.png" alt="" />
+                <img src={`${process.env.PUBLIC_URL}/images/PremiumTheaters/Pmain_screenx.png`} alt="" />
                 <span className='sSmallTitle'>
                   위에 소제목제목
                   <span className='sBigTitle'>
@@ -69,10 +69,10 @@ function Special() {
             </Link>
           </li>
           <li>
-            <img src="/images/PremiumTheaters/Special_suite.png" alt="" />
+            <img src={`${process.env.PUBLIC_URL}/images/PremiumTheaters/Special_suite.png`} alt="" />
             <Link to="/">
               <div className="textWrap">
-                <img src="/images/PremiumTheaters/Pmain_suitecinema.jpg" alt="" />
+                <img src={`${process.env.PUBLIC_URL}/images/PremiumTheaters/Pmain_suitecinema.jpg`} alt="" />
                 <span className='sSmallTitle'>
                   위에 소제목제목
                   <span className='sBigTitle'>
@@ -84,10 +84,10 @@ function Special() {
             </Link>
           </li>
           <li>
-            <img src="/images/PremiumTheaters/Special_goldclass.png" alt="" />
+            <img src={`${process.env.PUBLIC_URL}/images/PremiumTheaters/Special_goldclass.png`} alt="" />
             <Link to="/">
               <div className="textWrap">
-                <img src="/images/PremiumTheaters/Pmain_goldclass.jpg" alt="" />
+                <img src={`${process.env.PUBLIC_URL}/images/PremiumTheaters/Pmain_goldclass.jpg`} alt="" />
                 <span className='sSmallTitle'>
                   위에 소제목제목
                   <span className='sBigTitle'>
@@ -99,10 +99,10 @@ function Special() {
             </Link>
           </li>
           <li>
-            <img src="/images/PremiumTheaters/Special_premium.png" alt="" />
+            <img src={`${process.env.PUBLIC_URL}/images/PremiumTheaters/Special_premium.png`} alt="" />
             <Link to="/">
               <div className="textWrap">
-                <img src="/images/PremiumTheaters/Pmain_premium.png" alt="" />
+                <img src={`${process.env.PUBLIC_URL}/images/PremiumTheaters/Pmain_premium.png`} alt="" />
                 <span className='sSmallTitle'>
                   위에 소제목제목
                   <span className='sBigTitle'>

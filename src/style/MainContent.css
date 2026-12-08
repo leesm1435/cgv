@@ -1,103 +1,279 @@
 .MainContent {
   width: 100%;
-  height: 650px;
-  background: url("../../public/images/MaincontentBg.png");
-  background-repeat: no-repeat;
+  min-height: 650px;
+  padding-bottom: 30px;
+  font-size: 16px;
+  background: url("../../public/images/MaincontentBg.png") no-repeat center bottom;
   background-size: cover;
-  background-position: bottom;
+  overflow: hidden;
 }
-.MainContent > h2 {
+.MainContent h2 {
   display: none;
 }
-.MainContent > .M_MC_blind {
+.MainContent .M_MC_blind {
   width: 100%;
   height: 40px;
   background: #000;
 }
-.MainContent > .M_MC_MovieList {
-  width: 1200px;
+.MainContent .M_MC_MovieFrame {
+  width: 90%;
+  max-width: 1200px;
   margin: 0 auto;
-  padding-top: 40px;
-  display: flex;
-  justify-content: space-between;
+  padding: 30px 4%;
+  box-sizing: border-box;
 }
-.MainContent > .M_MC_MovieList > li {
-  width: 250px;
-}
-.MainContent > .M_MC_MovieList > li > .movieImg {
+.MainContent .M_MC_Swiper {
   width: 100%;
+  margin: 0 auto;
+}
+.MainContent .M_MC_Swiper .swiper {
+  width: 100%;
+  overflow: hidden;
+  padding-bottom: 0;
+}
+.MainContent .M_MC_Swiper .swiper-wrapper {
+  display: flex;
+  flex-wrap: nowrap !important;
+}
+.MainContent .M_MC_Swiper .swiper-slide {
+  flex-shrink: 0;
+  height: auto;
+  box-sizing: border-box;
+}
+.MainContent .M_MC_Swiper .swiper-slide .movieImg {
+  width: 100%;
+  aspect-ratio: 2/3;
   position: relative;
   overflow: hidden;
-  border-radius: 5px;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
 }
-.MainContent > .M_MC_MovieList > li > .movieImg > img {
-  width: 100%;
+.MainContent .M_MC_Swiper .swiper-slide .movieImg img {
   display: block;
-  border-radius: 5px;
-}
-.MainContent > .M_MC_MovieList > li > .movieImg > .movieOverlay {
-  position: absolute;
-  top: 0;
-  left: 0;
   width: 100%;
   height: 100%;
-  padding: 20px 15px;
-  box-sizing: border-box;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.MainContent .M_MC_Swiper .swiper-slide .movieImg .movieOverlay {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.8);
-  color: #fff;
-  text-align: center;
+  padding: 15px;
+  box-sizing: border-box;
   opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
 }
-.MainContent > .M_MC_MovieList > li > .movieImg > .movieOverlay > p {
-  font-size: 14px;
-  line-height: 1.8;
-  word-break: keep-all;
-  font-weight: 500;
+.MainContent .M_MC_Swiper .swiper-slide .movieImg .movieOverlay p {
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: center;
 }
-.MainContent > .M_MC_MovieList > li > .movieImg:hover > .movieOverlay {
+.MainContent .M_MC_Swiper .swiper-slide .movieImg:hover .movieOverlay {
   opacity: 1;
+  visibility: visible;
 }
-.MainContent > .M_MC_MovieList > li > button {
-  margin-top: 10px;
-  width: 250px;
+.MainContent .M_MC_Swiper .swiper-slide .movieImg.active .movieOverlay {
+  opacity: 1;
+  visibility: visible;
+}
+.MainContent .M_MC_Swiper .swiper-slide button {
+  width: 100%;
   height: 40px;
-  border: none;
+  margin-top: 8px;
+  border: 0;
   border-radius: 5px;
-  background: #E63238;
+  background: #e71a0f;
   color: #fff;
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
 }
-.MainContent > .M_MC_MovieList > li > button:hover {
-  background: #bb282d;
+.MainContent .M_MC_Swiper .swiper-button-prev,
+.MainContent .M_MC_Swiper .swiper-button-next,
+.MainContent .M_MC_Swiper .swiper-pagination {
+  display: none;
 }
-.MainContent > .M_MC_QuickBtn {
-  width: 1200px;
+.MainContent .M_MC_QuickBtn {
+  width: 82%;
+  max-width: 1100px;
   height: 50px;
-  margin: 70px auto 0;
+  margin: 15px auto 0;
   display: flex;
+  align-items: center;
   border: 1px solid #fff;
-  border-radius: 5px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.7);
 }
-.MainContent > .M_MC_QuickBtn > li {
+.MainContent .M_MC_QuickBtn li {
   width: 50%;
+  height: 30px;
   text-align: center;
 }
-.MainContent > .M_MC_QuickBtn > li:first-child {
-  border-right: 1px solid #fff;
+.MainContent .M_MC_QuickBtn li:first-child {
+  border-right: 1px solid #777;
 }
-.MainContent > .M_MC_QuickBtn > li > a {
-  display: block;
+.MainContent .M_MC_QuickBtn li a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   width: 100%;
-  line-height: 50px;
+  height: 100%;
   color: #fff;
+  font-size: 16px;
   text-decoration: none;
-  font-size: 18px;
-  font-weight: bold;
+}
+.MainContent .M_MC_QuickBtn li a span {
+  font-size: 16px;
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .MainContent {
+    min-height: 0;
+    padding-bottom: 20px;
+    font-size: 1rem;
+    background-size: 100% auto;
+    background-position: center bottom;
+    background-color: #000;
+  }
+  .MainContent h2 {
+    font-size: 1rem;
+  }
+  .MainContent .M_MC_MovieFrame {
+    width: 94%;
+    padding: 25px 3%;
+  }
+  .MainContent .M_MC_Swiper {
+    width: 100%;
+  }
+  .MainContent .M_MC_Swiper .swiper-slide .movieImg {
+    aspect-ratio: 2/3;
+  }
+  .MainContent .M_MC_Swiper .swiper-slide .movieImg:hover .movieOverlay {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .MainContent .M_MC_Swiper .swiper-slide .movieImg.active .movieOverlay {
+    opacity: 1;
+    visibility: visible;
+  }
+  .MainContent .M_MC_Swiper .swiper-slide .movieImg .movieOverlay p {
+    font-size: 1rem;
+  }
+  .MainContent .M_MC_Swiper .swiper-slide button {
+    height: 40px;
+    font-size: 1rem;
+  }
+  .MainContent .M_MC_QuickBtn {
+    width: 88%;
+  }
+  .MainContent .M_MC_QuickBtn li a {
+    font-size: 1rem;
+  }
+  .MainContent .M_MC_QuickBtn li a span {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 767px) {
+  .MainContent {
+    min-height: 600px;
+    padding-bottom: 30px;
+    font-size: 1rem;
+    background-size: cover;
+    background-position: center bottom;
+  }
+  .MainContent h2 {
+    font-size: 1rem;
+  }
+  .MainContent .M_MC_MovieFrame {
+    width: 92%;
+    padding: 20px 10px;
+    border-width: 6px;
+  }
+  .MainContent .M_MC_Swiper {
+    width: 100%;
+  }
+  .MainContent .M_MC_Swiper .swiper {
+    width: 100%;
+    overflow: hidden;
+    padding-bottom: 35px;
+  }
+  .MainContent .M_MC_Swiper .swiper-slide {
+    width: 100%;
+    padding: 0 10%;
+    box-sizing: border-box;
+  }
+  .MainContent .M_MC_Swiper .swiper-slide .movieImg {
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto;
+  }
+  .MainContent .M_MC_Swiper .swiper-slide .movieImg:hover .movieOverlay {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .MainContent .M_MC_Swiper .swiper-slide .movieImg.active .movieOverlay {
+    opacity: 1;
+    visibility: visible;
+  }
+  .MainContent .M_MC_Swiper .swiper-slide .movieImg .movieOverlay p {
+    font-size: 1rem;
+  }
+  .MainContent .M_MC_Swiper .swiper-slide button {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    height: 40px;
+    margin: 8px auto 0;
+    font-size: 1rem;
+  }
+  .MainContent .M_MC_Swiper .swiper-button-prev,
+  .MainContent .M_MC_Swiper .swiper-button-next {
+    display: none;
+  }
+  .MainContent .M_MC_Swiper .swiper-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    bottom: 5px;
+  }
+  .MainContent .M_MC_Swiper .swiper-pagination-bullet {
+    width: 25px;
+    height: 6px;
+    margin: 0 !important;
+    border-radius: 10px;
+    background: #fff;
+    opacity: 0.6;
+    transition: all 0.3s ease;
+  }
+  .MainContent .M_MC_Swiper .swiper-pagination-bullet-active {
+    width: 45px;
+    background: #e71a0f;
+    opacity: 1;
+  }
+  .MainContent .M_MC_QuickBtn {
+    width: 92%;
+    height: 45px;
+    margin-top: 15px;
+  }
+  .MainContent .M_MC_QuickBtn li {
+    height: 28px;
+  }
+  .MainContent .M_MC_QuickBtn li a {
+    font-size: 1rem;
+  }
+  .MainContent .M_MC_QuickBtn li a span {
+    font-size: 1rem;
+  }
 }/*# sourceMappingURL=MainContent.css.map */

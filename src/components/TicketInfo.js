@@ -20,9 +20,9 @@ function TicketInfo() {
       <section className='ticketinfo'>
         <div className='ticketinfo_inner'>
           <Link to="/"><p className='back'><FontAwesomeIcon icon={faChevronLeft} />메인으로</p></Link>
-          <img src={`/images/Logo.png`} alt='' />
+          <img src={`${process.env.PUBLIC_URL}/images/Logo.png`} alt='' />
           <div className='box'>
-            <img src={`/images/TicketInfo.png`} alt='' />
+            <img src={`${process.env.PUBLIC_URL}/images/TicketInfo.png`} alt='' />
             <div>
               <h2>예매정보 확인<FontAwesomeIcon icon={faCircleCheck} /></h2>
               <p>

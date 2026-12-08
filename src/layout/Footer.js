@@ -28,7 +28,7 @@ export default function Footer() {
       <div className="f_info_wrap">
       {/* 로고 이미지 */}
         <Link to="index.html"  className="logo">
-          <img src={`/images/Logo.png`} alt='' />
+          <img src={`${process.env.PUBLIC_URL}/images/Logo.png`} alt='' />
         </Link>
       {/* 주소 */}
       <address>

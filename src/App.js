@@ -25,6 +25,7 @@ function App() {
         <Routes>
         <Route path='/' element={<Main />} />
         <Route path='/cgv/' element={<Main />} />
+        <Route path='/cgvbuild/' element={<Main />} />
         <Route path='/login' element={<Login />} />
         <Route path='/nonmember' element={<NonMember />} />
         <Route path='/join' element={<Join />} />

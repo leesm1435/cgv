@@ -40,12 +40,21 @@
 .stores_page > .storesPage_wrap > .storesPage_top > ul > li:not(:first-child):hover > a {
   color: #E63238;
 }
-.stores_page > .storesPage_wrap > .storesPage_top > a {
+.stores_page > .storesPage_wrap > .storesPage_top > .storesPage_banner {
   display: block;
   width: 100%;
   margin: 40px 0;
 }
-.stores_page > .storesPage_wrap > .storesPage_top > a > img {
+.stores_page > .storesPage_wrap > .storesPage_top > .storesPage_banner > img {
+  width: 100%;
+  display: block;
+}
+.stores_page > .storesPage_wrap > .storesPage_top > .storesPage_mbanner {
+  display: none;
+  width: 100%;
+  margin: 40px 0;
+}
+.stores_page > .storesPage_wrap > .storesPage_top > .storesPage_mbanner > img {
   width: 100%;
   display: block;
 }
@@ -67,4 +76,58 @@
   font-size: 20px;
   border: none;
   cursor: pointer;
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .stores_page {
+    padding: 70px 0;
+  }
+  .stores_page > .storesPage_wrap {
+    width: 94%;
+  }
+  .stores_page > .storesPage_wrap > .storesPage_top > ul > li > a {
+    font-size: 1rem;
+    padding: 18px 0;
+  }
+  .stores_page > .storesPage_wrap > .storesPage_top > .storesPage_banner {
+    margin: 30px 0;
+  }
+  .stores_page > .storesPage_wrap > .storesPage_list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px 15px;
+  }
+  .stores_page > .storesPage_wrap > button {
+    height: 55px;
+    margin-top: 40px;
+    font-size: 1rem;
+  }
+}
+@media (max-width: 767px) {
+  .stores_page {
+    padding: 40px 0;
+  }
+  .stores_page > .storesPage_wrap {
+    width: 92%;
+  }
+  .stores_page > .storesPage_wrap > .storesPage_top > ul > li > a {
+    padding: 15px 0;
+    font-size: 0.875rem;
+  }
+  .stores_page > .storesPage_wrap > .storesPage_top > .storesPage_banner {
+    display: none;
+  }
+  .stores_page > .storesPage_wrap > .storesPage_top > .storesPage_mbanner {
+    display: block;
+    margin: 20px 0;
+  }
+  .stores_page > .storesPage_wrap > .storesPage_list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 10px;
+  }
+  .stores_page > .storesPage_wrap > button {
+    height: 45px;
+    margin-top: 30px;
+    font-size: 1rem;
+    border-radius: 6px;
+  }
 }/*# sourceMappingURL=Stores.css.map */

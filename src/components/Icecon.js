@@ -13,7 +13,7 @@ function Icecon() {
             <figure>
               <Link to='/'>
                 <span>S</span>
-                <img src={`/images/Icecon01.png`} />
+                <img src={`${process.env.PUBLIC_URL}/images/Icecon01.png`} />
               </Link>
             </figure>
           </div>
@@ -29,25 +29,25 @@ function Icecon() {
               <li className='li01'>
                 <Link to='/'>
                   <span className='s01'>C</span>
-                  <img src={`/images/Icecon02.png`} />
+                  <img src={`${process.env.PUBLIC_URL}/images/Icecon02.png`} />
                 </Link>
               </li>
               <li>
                 <Link to='/'>
                   <span className='s01'>C</span>
-                  <img src={`/images/Icecon03.png`} />
+                  <img src={`${process.env.PUBLIC_URL}/images/Icecon03.png`} />
                 </Link>
               </li>
               <li>
                 <Link to='/'>
                   <span className='s02'>M</span>
-                  <img src={`/images/Icecon04.png`} />
+                  <img src={`${process.env.PUBLIC_URL}/images/Icecon04.png`} />
                 </Link>
               </li>
               <li>
                 <Link to='/'>
                   <span className='s02'>M</span>
-                  <img src={`/images/Icecon05.png`} />
+                  <img src={`${process.env.PUBLIC_URL}/images/Icecon05.png`} />
                 </Link>
               </li>
             </ul>
