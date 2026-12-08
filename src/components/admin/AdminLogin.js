@@ -20,7 +20,7 @@ function AdminLogin() {
             <label htmlFor='eNumSave'>사원번호 저장</label>
           </div>
 
-          <Link to={"/cgvbuild/admin/reqeust"}>관리자 권한요청</Link>
+          <Link to={"/admin/reqeust"}>관리자 권한요청</Link>
           <button type='submit'>인증하기</button>
         </form>
       </main>

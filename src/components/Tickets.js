@@ -180,7 +180,7 @@ function Tickets() {
                         className={selectedMovie.img === movie.img ? 'active' : ''}
                         onClick={() => setSelectedMovie(movie)}
                       >
-                        <img src={movie.img} alt={movie.title} />
+                        <img src={`${process.env.PUBLIC_URL}${movie.img}`} alt={movie.title} />
                       </li>
                     ))}
                   </div>

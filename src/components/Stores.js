@@ -100,7 +100,7 @@ function Stores() {
             {/* 모바일 전용 배너 */}
             <Link to='/' className='storesPage_mbanner'>
               <img
-                src={`${process.env.PUBLIC_URL}/images/Mbanner.png`}
+                src={`${process.env.PUBLIC_URL}/images/mbanner.png`}
                 alt='모바일 스토어 배너'
               />
             </Link>

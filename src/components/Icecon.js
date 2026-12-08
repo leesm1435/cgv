@@ -91,7 +91,7 @@ function Icecon() {
                 >
                   {mainItem.badge}
                 </span>
-                <img src={mainItem.img} alt={mainItem.title} />
+                <img src={`${process.env.PUBLIC_URL}${mainItem.img}`} alt={mainItem.title} />
               </Link>
             </figure>
           </div>
@@ -130,7 +130,7 @@ function Icecon() {
                     onClick={(e) => handleSelectPoster(e, item)}
                   >
                     <span className={item.badgeType}>{item.badge}</span>
-                    <img src={item.img} alt={item.title} />
+                    <img src={`${process.env.PUBLIC_URL}${item.img}`} alt={item.title} />
                   </Link>
                 </li>
               ))}

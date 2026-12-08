@@ -57,12 +57,12 @@ function AdminLayout() {
 function App() {
   return (
     <>
-      <BrowserRouter>
+      {/* 이미지 경로 추가를 위한 basename 경로 */}
+      <BrowserRouter basename={process.env.PUBLIC_URL}>
         <Routes>
 
           {/* 사용자 페이지 */}
           <Route element={<UserLayout />}>
-            <Route path='/' element={<Main />} />
             <Route path='/cgvbuild/' element={<Main />} />
             <Route path='/login' element={<Login />} />
             <Route path='/nonmember' element={<NonMember />} />
@@ -80,7 +80,7 @@ function App() {
 
           {/* 관리자 페이지 */}
           <Route element={<AdminLayout />}>
-            <Route path='/cgvbuild/admin' element={<AdminLogin />} />
+            <Route path='/admin' element={<AdminLogin />} />
           </Route>
 
         </Routes>
