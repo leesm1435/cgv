@@ -4,13 +4,15 @@
   background-color: $c;
   border: 3px dotted blue;
 }
+
+  
+
 ///////프리미엄 영화 서식 시작
 .specialWrap{
-  padding: 50px 0;
   width: 100%;
   height: 700px;
   h2{
-    padding: 50px;
+    padding: 50px 0;
     font-size: 60px;
     width: 1200px;
     margin: 0 auto;
@@ -114,18 +116,22 @@
 /////고객지원 서식
 .helpWrap{
   padding: 50px 0;
+  width: 100%;
   .helpInner{
+    // @include testbox(purple);
+    border-top: 2px solid #333;
     width: 1200px;
     height: 200px;
     padding: 30px 0;
-    margin: 0 auto;
+    margin: 80px auto 0 auto;
     >ul{
     display: flex;
+    flex-wrap: nowrap;
     justify-content: space-around;
     >li{
       position: relative;
-      width: 150px;
-      height: 150px;
+      width: 100px;
+      height: 100px;
       text-align: center;
       >img{
         justify-self: center;
@@ -140,4 +146,114 @@
     
   }
 }
+}
+@media screen and (max-width:1024px){
+  .specialWrap{
+    width: 96%;
+    margin: 0 auto;
+    h2{
+      margin: 0;
+      padding: 0 0 10px 0;
+      width: 100%;
+      font-size: 50px;
+      text-align: left;
+    }
+    // @include testbox(red);
+    .movieWrap{
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      >li{
+        width: 13.9%;
+        height: 60px;
+        z-index: 100;
+        background-color: #333;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+        border-radius: 5px;
+        cursor: pointer;
+        &:hover{
+          background-color: #111;
+        }
+        >a{
+          width: 100%;
+          >.textWrap{
+            width: 100%;
+            top: -5px;
+            >img{
+              width: 100% !important;
+          }
+          .sSmallTitle{
+            bottom: 120px;
+          }
+          p{
+            left: 40px;
+          }
+        }
+      }
+      &:nth-child(1) img{
+        width: 90% ;
+        height: auto;
+      }
+      &:nth-child(2) img{
+        width: 90% ;
+        height: auto;
+      }
+      &:nth-child(3) img{
+        width: 80% ;
+        height: auto;
+      }
+      &:nth-child(4) img{
+        width: 90% ;
+        height: auto;
+      }
+      &:nth-child(5) img{
+        width: 85% ;
+        height: auto;
+      }
+      &:nth-child(6) img{
+        width: 90% ;
+        height: auto;
+      }
+      &:nth-child(7) img{
+        width: 90% ;
+        height: auto;
+      }
+    }
+  }
+}
+.helpWrap{
+  width: 96%;
+  .helpInner{
+    width: 80%;
+    height: auto;
+    ul{
+      width: 100%;
+      height: 300px;
+      justify-self: center;
+      flex-wrap: wrap;
+      li{
+        width: 33.3%;
+
+      }
+    }
+  }
+}
+}
+
+
+@media screen and (max-width:767px){
+
+  .specialWrap{
+    .movieWrap{
+      justify-content: space-around;
+      >li{
+        height: 60px;
+        width: 60px;
+        border-radius: 100%;
+      }
+    }
+  }
 }

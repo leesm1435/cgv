@@ -15,7 +15,8 @@
   background: #000;
 }
 .MainContent > .M_MC_MovieList {
-  width: 1200px;
+  width: 100%;
+  max-width: 1200px;
   margin: 0 auto;
   padding-top: 40px;
   display: flex;
@@ -78,7 +79,9 @@
   background: #bb282d;
 }
 .MainContent > .M_MC_QuickBtn {
-  width: 1200px;
+  width: 100%;
+  max-width: 1200px;
+  box-sizing: border-box;
   height: 50px;
   margin: 70px auto 0;
   display: flex;
@@ -100,4 +103,6 @@
   text-decoration: none;
   font-size: 18px;
   font-weight: bold;
-}/*# sourceMappingURL=MainContent.css.map */
+}
+
+/*# sourceMappingURL=MainContent.css.map */

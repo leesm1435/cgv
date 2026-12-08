@@ -19,7 +19,8 @@
 
   // 영화 이미지 목록
   > .M_MC_MovieList {
-    width: 1200px;
+    width: 100%;
+    max-width: 1200px;
     margin: 0 auto;
     padding-top: 40px;
     display: flex;
@@ -96,7 +97,9 @@
 
   // 영화 더보기, 빠른 예매 버튼
   > .M_MC_QuickBtn {
-    width: 1200px;
+    width: 100%;
+    max-width: 1200px;
+    box-sizing: border-box; // 테두리 때문에 가로 스크롤이 생기지 않도록
     height: 50px;
     margin: 70px auto 0;
     display: flex;
