@@ -1,8 +1,7 @@
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "../style/Login.css";
-import { faAngleLeft } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+
 
 function Login() {
   const navigate = useNavigate();
@@ -12,10 +11,6 @@ function Login() {
       <main>
         <section className="LP_wrap">
           <h1 className="LP_h1">로그인페이지</h1>
-          <button className="LP_backPage" onClick={() => navigate(-1)}>
-            <FontAwesomeIcon icon={faAngleLeft} />
-        </button>
-
           <form>
             <h2 className="LP_h2">로그인</h2>
 
@@ -61,15 +56,15 @@ function Login() {
 
             <ul className="LP_easyList">
               <li>
-                <button type="button" className="LP_naver"><img src={`/images/naver_btn.png`} /></button>
+                <button type="button" className="LP_naver"><img src={`${process.env.PUBLIC_URL}/images/naver_btn.png`} alt="네이버 로그인" /></button>
               </li>
 
               <li>
-                <button type="button" className="LP_kakao"><img src={`/images/kakao_btn.png`} /></button>
+                <button type="button" className="LP_kakao"><img src={`${process.env.PUBLIC_URL}/images/kakao_btn.png`} alt="카카오 로그인" /></button>
               </li>
 
               <li>
-                <button type="button" className="LP_google"><img src={`/images/google_btn.png`} /></button>
+                <button type="button" className="LP_google"><img src={`${process.env.PUBLIC_URL}/images/google_btn.png`} alt="구글 로그인" /></button>
               </li>
             </ul>
           </form>

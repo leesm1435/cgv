@@ -1,3 +1,30 @@
+figure span {
+  position: absolute;
+  top: -10px;
+  left: 16px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 57px;
+  height: 75px;
+  padding-bottom: 12px;
+  color: #fff;
+  font-size: 36px;
+  font-weight: 700;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 50% 76%, 0% 100%);
+  background-color: #148821;
+}
+figure span.badge_s {
+  background-color: #148821;
+}
+figure span.badge_c {
+  background-color: #E63238;
+}
+figure span.badge_m {
+  background-color: #252D61;
+}
+
 .M_MC_Icecon {
   width: 100%;
   background: #fff;
@@ -41,7 +68,6 @@
   font-size: 36px;
   font-weight: 700;
   clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 50% 76%, 0% 100%);
-  background-color: #148821;
 }
 .M_MC_Icecon .M_MC_Icecon_inner figure a img {
   display: block;
@@ -133,6 +159,32 @@
 }
 
 @media screen and (min-width: 768px) and (max-width: 1024px) {
+  figure span {
+    position: absolute;
+    top: -10px;
+    left: 16px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 57px;
+    height: 75px;
+    padding-bottom: 12px;
+    color: #fff;
+    font-size: 36px;
+    font-weight: 700;
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 50% 76%, 0% 100%);
+    background-color: #148821;
+  }
+  figure span.badge_s {
+    background-color: #148821;
+  }
+  figure span.badge_c {
+    background-color: #E63238;
+  }
+  figure span.badge_m {
+    background-color: #252D61;
+  }
   .li01 {
     display: none !important;
   }
@@ -278,6 +330,32 @@
   }
 }
 @media screen and (max-width: 767px) {
+  figure span {
+    position: absolute;
+    top: -10px;
+    left: 16px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 57px;
+    height: 75px;
+    padding-bottom: 12px;
+    color: #fff;
+    font-size: 36px;
+    font-weight: 700;
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 50% 76%, 0% 100%);
+    background-color: #148821;
+  }
+  figure span.badge_s {
+    background-color: #148821;
+  }
+  figure span.badge_c {
+    background-color: #E63238;
+  }
+  figure span.badge_m {
+    background-color: #252D61;
+  }
   .p01,
   .p_hide,
   .br_hide,

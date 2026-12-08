@@ -2,7 +2,7 @@ import React from 'react'
 import '../style/NonMember.css'
 import { Link, useNavigate } from "react-router-dom";
 import { faAngleRight } from "@fortawesome/free-solid-svg-icons";
-import { faAngleLeft } from '@fortawesome/free-solid-svg-icons';
+
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 function NonMember() {
@@ -12,9 +12,6 @@ function NonMember() {
       <main>
         <section className='nonmemberPage_wrap'>
           <h1>비회원 예매</h1>
-          <button className="NMP_backPage" onClick={() => navigate(-1)}>
-            <FontAwesomeIcon icon={faAngleLeft} />
-          </button>
           <form>
             <div className='NMP_name'>
               <label htmlFor='NMP_nameBox' className='NMP_nameBox_label'>이름</label>

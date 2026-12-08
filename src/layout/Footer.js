@@ -30,7 +30,7 @@ export default function Footer() {
             {/* 로고 이미지 + 모바일 사업자정보 토글 버튼 */}
             <div className="f_logo_box">
               <Link to="/" className="logo">
-                <img src="/images/Logo.png" alt="CGV" />
+                <img src={`${process.env.PUBLIC_URL}/images/Logo.png`} alt="CGV" />
               </Link>
               <button
                 type="button"
