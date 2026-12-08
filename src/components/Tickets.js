@@ -25,9 +25,11 @@ function Tickets() {
     '경상': ['거제', '구미', '김해', '마산', '양산', '진주혁신', '창원', '포항'],
     '광주/전라/제주': ['광주상무', '광주첨단', '광주충장로', '광주터미널', '군산', '목포평화광장', '순천', '여수웅천', '전주고사', '제주']
   };
-
-  const dates = ['11.02(월)', '11.03(화)', '11.04(수)', '11.05(목)', '11.06(금)', '11.07(토)', '11.08(일)', '11.09(월)'];
-
+  const dates = [
+    '11.02(월)', '11.03(화)', '11.04(수)', '11.05(목)',
+    '11.06(금)', '11.07(토)', '11.08(일)', '11.09(월)',
+    '11.10(화)', '11.11(수)', '11.12(목)', '11.13(금)'
+  ];
   const screens = [
     { img: '/images/screen01.png', name: 'Dolby Atmos' },
     { img: '/images/screen02.png', name: 'IMAX' },
@@ -37,8 +39,15 @@ function Tickets() {
     { img: '/images/screen06.png', name: 'CINE de CHEF' },
     { img: '/images/screen07.png', name: 'GOLD CLASS' },
   ];
-
-  const times = ['14:20-16:20', '15:20-17:20', '18:20-20:20', '21:20-23:20'];
+  const timesByScreen = {
+    'Dolby Atmos': ['10:10-12:10', '13:00-15:00', '16:10-18:10', '19:20-21:20'],
+    'IMAX': ['09:30-11:30', '12:20-14:20', '15:20-17:20', '18:30-20:30', '21:40-23:40'],
+    'SCREENX': ['11:00-13:00', '14:20-16:20', '17:40-19:40', '20:50-22:50'],
+    '4DX': ['10:40-12:40', '13:50-15:50', '17:00-19:00', '20:10-22:10'],
+    'SUITE CINEMA': ['12:00-14:00', '15:30-17:30', '19:00-21:00'],
+    'CINE de CHEF': ['11:30-13:30', '15:00-17:00', '18:30-20:30', '21:30-23:30'],
+    'GOLD CLASS': ['10:00-12:00', '13:30-15:30', '17:10-19:10', '20:40-22:40'],
+  };
   const peopleTypes = ['성인', '청소년', '우대', '경로'];
 
   const movies = [
@@ -47,6 +56,9 @@ function Tickets() {
     { img: '/images/Movies03.png', title: '하트 오브 더 비스트' },
     { img: '/images/Movies04.png', title: '듄:파트3' },
     { img: '/images/Movies05.png', title: '전원 사형' },
+    { img: '/images/2.jpg', title: '추천 영화 2' },
+    { img: '/images/3.jpg', title: '추천 영화 3' },
+    { img: '/images/4.jpg', title: '추천 영화 4' },
   ];
 
   const [selectedMovie, setSelectedMovie] = useState(movies[3]);
@@ -54,15 +66,72 @@ function Tickets() {
   const [selectedTheater, setSelectedTheater] = useState('강남');
   const [selectedDate, setSelectedDate] = useState('11.02(월)');
   const [selectedScreen, setSelectedScreen] = useState('Dolby Atmos');
-  const [selectedTime, setSelectedTime] = useState('14:20-16:20');
+  const [selectedTime, setSelectedTime] = useState(timesByScreen['Dolby Atmos'][0]);
   const [people, setPeople] = useState({ 성인: 1, 청소년: 0, 우대: 0, 경로: 0 });
+
+  const [isSeatModalOpen, setIsSeatModalOpen] = useState(false);
+  const [selectedSeats, setSelectedSeats] = useState([]);
+  const [tempSeats, setTempSeats] = useState([]);
+
+  const seatRows = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+  const seatCols = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+  const disabledSeats = [
+    'A3', 'A4', 'A5', 'A6', 'A7',
+    'B4', 'B5', 'B6', 'B7',
+    'C4', 'C5', 'C6', 'C7',
+    'D3', 'D4', 'D5', 'D6', 'D7',
+    'E3', 'E4', 'E5', 'E6', 'E7',
+    'F3', 'F4', 'F5', 'F6', 'F7',
+    'G3', 'G4', 'G5', 'G6', 'G7',
+    'H3', 'H4', 'H5', 'H6', 'H7',
+  ];
+
+  const handleOpenSeatModal = () => {
+    setTempSeats(selectedSeats);
+    setIsSeatModalOpen(true);
+  };
+
+  const handleToggleSeat = (seatId) => {
+    if (disabledSeats.includes(seatId)) return;
+    setTempSeats((prev) => {
+      if (prev.includes(seatId)) {
+        return prev.filter((s) => s !== seatId);
+      }
+      if (prev.length >= 8) {
+        alert('최대 8좌석까지 선택 가능합니다.');
+        return prev;
+      }
+      return [...prev, seatId];
+    });
+  };
+
+  const handleConfirmSeats = () => {
+    setSelectedSeats(tempSeats);
+    setIsSeatModalOpen(false);
+  };
+
+  const [movieStartIndex, setMovieStartIndex] = useState(0);
+  const [theaterStartIndex, setTheaterStartIndex] = useState(0);
+  const [dateStartIndex, setDateStartIndex] = useState(0);
 
   const handleRegionClick = (region) => {
     setSelectedRegion(region);
     setSelectedTheater(theatersByRegion[region][0]);
+    setTheaterStartIndex(0);
   };
 
   const theaters = theatersByRegion[selectedRegion] || [];
+  const visibleMovies = movies.slice(movieStartIndex, movieStartIndex + 5);
+  const visibleTheaters = theaters.slice(theaterStartIndex, theaterStartIndex + 8);
+  const times = timesByScreen[selectedScreen] || [];
+
+  const handleScreenClick = (screenName) => {
+    setSelectedScreen(screenName);
+    const nextTimes = timesByScreen[screenName] || [];
+    if (nextTimes.length > 0) {
+      setSelectedTime(nextTimes[0]);
+    }
+  };
 
   const handlePeopleChange = (type, delta) => {
     setPeople((prev) => ({
@@ -92,24 +161,36 @@ function Tickets() {
             <div className='Tickets_movie'>
               <h2>영화</h2>
               <ul>
-                <button type='button' aria-label="이전">
+                <button
+                  type='button'
+                  aria-label="이전"
+                  className={movieStartIndex === 0 ? 'disabled' : ''}
+                  onClick={() => setMovieStartIndex((prev) => Math.max(0, prev - 1))}
+                >
                   <FontAwesomeIcon icon={faChevronLeft} />
                 </button>
-
-                {movies.map((movie) => (
-                  <li
-                    key={movie.img}
-                    className={selectedMovie.img === movie.img ? 'active' : ''}
-                    onClick={() => setSelectedMovie(movie)}
+                <div className='slider_window'>
+                  <div
+                    className='slider_track'
+                    style={{ transform: `translateX(-${movieStartIndex * 20}%)` }}
                   >
-                    <img
-                      src={`${process.env.PUBLIC_URL}${movie.img}`}
-                      alt={movie.title}
-                    />
-                  </li>
-                ))}
-
-                <button type='button' aria-label="다음">
+                    {movies.map((movie) => (
+                      <li
+                        key={movie.img}
+                        className={selectedMovie.img === movie.img ? 'active' : ''}
+                        onClick={() => setSelectedMovie(movie)}
+                      >
+                        <img src={movie.img} alt={movie.title} />
+                      </li>
+                    ))}
+                  </div>
+                </div>
+                <button
+                  type='button'
+                  aria-label="다음"
+                  className={movieStartIndex + 5 >= movies.length ? 'disabled' : ''}
+                  onClick={() => setMovieStartIndex((prev) => (prev + 5 < movies.length ? prev + 1 : prev))}
+                >
                   <FontAwesomeIcon icon={faChevronRight} />
                 </button>
               </ul>
@@ -133,44 +214,94 @@ function Tickets() {
             <div className='Tickets_theater'>
               <h2>극장</h2>
               <ul>
-                <button type='button' aria-label="이전">
+                <button
+                  type='button'
+                  aria-label="이전"
+                  className={theaterStartIndex === 0 ? 'disabled' : ''}
+                  onClick={() => setTheaterStartIndex((prev) => Math.max(0, prev - 1))}
+                >
                   <FontAwesomeIcon icon={faChevronLeft} />
                 </button>
-
-                {theaters.map((theater) => (
-                  <li
-                    key={theater}
-                    className={selectedTheater === theater ? 'active' : ''}
-                    onClick={() => setSelectedTheater(theater)}
+                <div className='slider_window'>
+                  <div
+                    className='slider_track'
+                    style={{ transform: `translateX(-${theaterStartIndex * 12.5}%)` }}
                   >
-                    {theater}
-                  </li>
-                ))}
-
-                <button type='button' aria-label="다음">
+                    {theaters.map((theater) => (
+                      <li
+                        key={theater}
+                        className={selectedTheater === theater ? 'active' : ''}
+                        onClick={() => setSelectedTheater(theater)}
+                      >
+                        {theater}
+                      </li>
+                    ))}
+                  </div>
+                </div>
+                <button
+                  type='button'
+                  aria-label="다음"
+                  className={theaterStartIndex + 8 >= theaters.length ? 'disabled' : ''}
+                  onClick={() => setTheaterStartIndex((prev) => (prev + 8 < theaters.length ? prev + 1 : prev))}
+                >
                   <FontAwesomeIcon icon={faChevronRight} />
                 </button>
+                {/* <li>미아</li>
+                <li>방학</li>
+                <li>불광</li>
+                <li>상봉</li>
+                <li>성신여대입구</li>
+                <li>수유</li>
+                <li>신촌아트레온</li>
+                <li>씨네드쉐프 압구정</li>
+                <li>씨네드쉐프 용산</li>
+                <li>압구정</li>
+                <li>여의도</li>
+                <li>연남</li>
+                <li>영등포타임스퀘어</li>
+                <li>왕십리</li>
+                <li>용산아이파크몰</li>
+                <li>중계</li>
+                <li>천호</li>
+                <li>청담씨네시티</li>
+                <li>피카디리1958</li>
+                <li>홍대</li> */}
               </ul>
             </div>{/*-------------극장------------*/}
 
             <div className='Tickets_date'>
               <h2>날짜</h2>
               <ul>
-                <button type='button' aria-label="이전">
+                <button
+                  type='button'
+                  aria-label="이전"
+                  className={dateStartIndex === 0 ? 'disabled' : ''}
+                  onClick={() => setDateStartIndex((prev) => Math.max(0, prev - 1))}
+                >
                   <FontAwesomeIcon icon={faChevronLeft} />
                 </button>
-
-                {dates.map((date) => (
-                  <li
-                    key={date}
-                    className={selectedDate === date ? 'active' : ''}
-                    onClick={() => setSelectedDate(date)}
+                <div className='slider_window'>
+                  <div
+                    className='slider_track'
+                    style={{ transform: `translateX(-${dateStartIndex * 12.5}%)` }}
                   >
-                    {date}
-                  </li>
-                ))}
-
-                <button type='button' aria-label="다음">
+                    {dates.map((date) => (
+                      <li
+                        key={date}
+                        className={selectedDate === date ? 'active' : ''}
+                        onClick={() => setSelectedDate(date)}
+                      >
+                        {date}
+                      </li>
+                    ))}
+                  </div>
+                </div>
+                <button
+                  type='button'
+                  aria-label="다음"
+                  className={dateStartIndex + 8 >= dates.length ? 'disabled' : ''}
+                  onClick={() => setDateStartIndex((prev) => (prev + 8 < dates.length ? prev + 1 : prev))}
+                >
                   <FontAwesomeIcon icon={faChevronRight} />
                 </button>
               </ul>
@@ -183,7 +314,7 @@ function Tickets() {
                   <li
                     key={screen.name}
                     className={selectedScreen === screen.name ? 'active' : ''}
-                    onClick={() => setSelectedScreen(screen.name)}
+                    onClick={() => handleScreenClick(screen.name)}
                   >
                     <img
                       src={`${process.env.PUBLIC_URL}${screen.img}`}
@@ -247,15 +378,54 @@ function Tickets() {
                 <p>상영관&nbsp;&nbsp;&nbsp;{selectedScreen}</p>
                 <p>시간&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{selectedTime.replace('-', ' ~ ')}</p>
                 <p>인원&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{peopleText}</p>
+                <p>좌석&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{selectedSeats.length > 0 ? selectedSeats.join(', ') : '미선택'}</p>
               </div>
-
-              <button type='button'>자리선택</button>
+              <button type='button' onClick={handleOpenSeatModal}>자리선택</button>
               <button type='button'>예매하기</button>
             </figure>
           </div>{/*오른쪽박스*/}
 
         </div>{/*이너박스*/}
       </section>
+
+      {isSeatModalOpen && (
+        <div className='seat_modal_overlay' onClick={() => setIsSeatModalOpen(false)}>
+          <div className='seat_modal' onClick={(e) => e.stopPropagation()}>
+            <div className='seat_screen'>
+              <div className='screen_line'></div>
+              <span>SCREEN</span>
+            </div>
+            <div className='seat_grid'>
+              {seatRows.map((row) =>
+                seatCols.map((col) => {
+                  const seatId = `${row}${col}`;
+                  const isDisabled = disabledSeats.includes(seatId);
+                  const isSelected = tempSeats.includes(seatId);
+                  return (
+                    <button
+                      key={seatId}
+                      type='button'
+                      disabled={isDisabled}
+                      className={`seat_btn ${isDisabled ? 'disabled' : ''} ${isSelected ? 'selected' : ''}`}
+                      onClick={() => handleToggleSeat(seatId)}
+                    >
+                      {isDisabled ? '✕' : seatId}
+                    </button>
+                  );
+                })
+              )}
+            </div>
+            <div className='seat_actions'>
+              <button type='button' className='btn_close' onClick={() => setIsSeatModalOpen(false)}>
+                닫기
+              </button>
+              <button type='button' className='btn_confirm' onClick={handleConfirmSeats}>
+                선택하기
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   )
 }

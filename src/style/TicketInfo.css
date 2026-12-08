@@ -128,4 +128,78 @@
     color: #2c2c2c;
     text-align: center;
   }
+}
+@media screen and (max-width: 767px) {
+  .ticketinfo {
+    width: 100%;
+  }
+  .ticketinfo .ticketinfo_inner {
+    width: 90%;
+    margin: 20px auto;
+    padding: 20px;
+    box-sizing: border-box;
+    background: #f6f6f6;
+    border: 1px solid #2c2c2c;
+    border-radius: 10px;
+  }
+  .ticketinfo .ticketinfo_inner > img {
+    display: none;
+  }
+  .ticketinfo .ticketinfo_inner .back {
+    display: block;
+    float: none;
+    text-align: right;
+    margin: 0 0 12px 0;
+    font-size: 13px;
+    color: #2c2c2c;
+  }
+  .ticketinfo .ticketinfo_inner .box {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  .ticketinfo .ticketinfo_inner .box img {
+    width: 100%;
+    height: auto;
+    max-height: 320px;
+    -o-object-fit: cover;
+       object-fit: cover;
+    border-radius: 10px;
+    margin: 0 0 20px 0;
+  }
+  .ticketinfo .ticketinfo_inner .box div {
+    width: 100%;
+    margin-right: 0;
+  }
+  .ticketinfo .ticketinfo_inner .box div h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 16px 0;
+    line-height: 1.4;
+    color: #2c2c2c;
+    border-bottom: none;
+  }
+  .ticketinfo .ticketinfo_inner .box div p {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: #2c2c2c;
+    border-bottom: none;
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  .ticketinfo .ticketinfo_inner .box div p .icon {
+    display: inline-flex;
+    align-items: center;
+    width: auto;
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+  .ticketinfo .ticketinfo_inner .box div p .icon svg {
+    width: 24px;
+    margin-right: 10px;
+    font-size: 20px;
+    color: #2c2c2c;
+    text-align: center;
+  }
 }/*# sourceMappingURL=TicketInfo.css.map */

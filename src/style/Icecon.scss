@@ -34,6 +34,21 @@
   clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 50% 76%, 0% 100%); // 왼쪽 위/오른쪽 위/오른쪽 아래/가운데 꼭짓점/왼쪽 아래
 }
 
+figure span {
+  @include span_big;
+  background-color: #148821;
+
+  &.badge_s {
+    background-color: #148821;
+  }
+  &.badge_c {
+    background-color: #E63238;
+  }
+  &.badge_m {
+    background-color: #252D61;
+  }
+}
+
 .M_MC_Icecon{
   width: 100%;
   background: #fff;
@@ -59,7 +74,7 @@
         box-shadow: 5px 5px 10px #ccc;
         span{
           @include span_big;
-          background-color: #148821; 
+          // background-color: #148821; 
           
         }
         img{
@@ -124,6 +139,21 @@
 }//pc 끝
 
 @media screen and (min-width:768px) and (max-width:1024px) {
+
+  figure span {
+  @include span_big;
+  background-color: #148821;
+
+  &.badge_s {
+    background-color: #148821;
+  }
+  &.badge_c {
+    background-color: #E63238;
+  }
+  &.badge_m {
+    background-color: #252D61;
+  }
+}
 
   // display:none 항목
   .li01{display: none !important;}
@@ -255,6 +285,22 @@
 }//태블릿 끝
 
 @media screen and (max-width: 767px) {
+
+  figure span {
+  @include span_big;
+  background-color: #148821;
+
+  &.badge_s {
+    background-color: #148821;
+  }
+  &.badge_c {
+    background-color: #E63238;
+  }
+  &.badge_m {
+    background-color: #252D61;
+  }
+}
+
   .p01,
   .p_hide,
   .br_hide,
