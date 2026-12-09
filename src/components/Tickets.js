@@ -1,30 +1,23 @@
-
 import React, { useState } from 'react'
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faChevronLeft, faChevronRight } from "@fortawesome/free-solid-svg-icons";
 import { faPlus, faMinus } from "@fortawesome/free-solid-svg-icons";
 import '../style/Tickets.css'
+import theaterData from '../data/Region.json';
 
 function Tickets() {
-  const regions = ['서울', '경기', '강원', '대전/충청', '대구', '부산/울산', '경상', '광주/전라/제주'];
+  const regionList = theaterData.regions || [];
 
-  const theatersByRegion = {
-    '서울': [
-      '강남', '강변', '고덕강일', '구로', '대학로', '동대문', '등촌', '명동',
-      '미아', '방학', '불광', '상봉', '성신여대입구', '수유', '신촌아트레온',
-      '씨네드쉐프 압구정', '씨네드쉐프 용산', '압구정', '여의도', '연남',
-      '영등포타임스퀘어', '왕십리', '용산아이파크몰', '중계', '천호',
-      '청담씨네시티', '피카디리1958', '홍대'
-    ],
-    '경기': ['경기광주', '고양백석', '고양행신', '광교', '구리', '기흥', '김포', '동탄', '부천', '분당', '수원', '안산', '의정부', '일산', '판교', '평택'],
-    '강원': ['강릉', '원주', '인제', '춘천'],
-    '대전/충청': ['대전', '대전탄방', '대전터미널', '세종', '천안', '천안터미널', '청주(서문)', '청주지웰시티', '충주교현'],
-    '대구': ['대구', '대구스타디움', '대구아카데미', '대구월성', '대구한일', '대구현대'],
-    '부산/울산': ['대연', '동래', '부산명지', '서면', '센텀시티', '아시아드', '울산삼산', '울산진장', '화명'],
-    '경상': ['거제', '구미', '김해', '마산', '양산', '진주혁신', '창원', '포항'],
-    '광주/전라/제주': ['광주상무', '광주첨단', '광주충장로', '광주터미널', '군산', '목포평화광장', '순천', '여수웅천', '전주고사', '제주']
-  };
+  // ['서울', '경기', '인천', ...]
+  const regions = regionList.map((item) => item.region);
+
+  // { '서울': ['강남', ...], '경기': ['경기광주', ...] }
+  const theatersByRegion = regionList.reduce((acc, item) => {
+    acc[item.region] = item.theaters;
+    return acc;
+  }, {});
+
   const dates = [
     '11.02(월)', '11.03(화)', '11.04(수)', '11.05(목)',
     '11.06(금)', '11.07(토)', '11.08(일)', '11.09(월)',
@@ -111,18 +104,17 @@ function Tickets() {
   };
 
   const [movieStartIndex, setMovieStartIndex] = useState(0);
+  const [regionStartIndex, setRegionStartIndex] = useState(0); // 👈 지역 슬라이드 인덱스 추가
   const [theaterStartIndex, setTheaterStartIndex] = useState(0);
   const [dateStartIndex, setDateStartIndex] = useState(0);
 
   const handleRegionClick = (region) => {
     setSelectedRegion(region);
-    setSelectedTheater(theatersByRegion[region][0]);
+    setSelectedTheater(theatersByRegion[region]?.[0] || '');
     setTheaterStartIndex(0);
   };
 
   const theaters = theatersByRegion[selectedRegion] || [];
-  const visibleMovies = movies.slice(movieStartIndex, movieStartIndex + 5);
-  const visibleTheaters = theaters.slice(theaterStartIndex, theaterStartIndex + 8);
   const times = timesByScreen[selectedScreen] || [];
 
   const handleScreenClick = (screenName) => {
@@ -199,15 +191,38 @@ function Tickets() {
             <div className='Tickets_region'>
               <h2>지역</h2>
               <ul>
-                {regions.map((region) => (
-                  <li
-                    key={region}
-                    className={selectedRegion === region ? 'active' : ''}
-                    onClick={() => handleRegionClick(region)}
+                <button
+                  type='button'
+                  aria-label="이전"
+                  className={regionStartIndex === 0 ? 'disabled' : ''}
+                  onClick={() => setRegionStartIndex((prev) => Math.max(0, prev - 1))}
+                >
+                  <FontAwesomeIcon icon={faChevronLeft} />
+                </button>
+                <div className='slider_window'>
+                  <div
+                    className='slider_track'
+                    style={{ transform: `translateX(-${regionStartIndex * 12.5}%)` }}
                   >
-                    {region}
-                  </li>
-                ))}
+                    {regions.map((region) => (
+                      <li
+                        key={region}
+                        className={selectedRegion === region ? 'active' : ''}
+                        onClick={() => handleRegionClick(region)}
+                      >
+                        {region}
+                      </li>
+                    ))}
+                  </div>
+                </div>
+                <button
+                  type='button'
+                  aria-label="다음"
+                  className={regionStartIndex + 8 >= regions.length ? 'disabled' : ''}
+                  onClick={() => setRegionStartIndex((prev) => (prev + 8 < regions.length ? prev + 1 : prev))}
+                >
+                  <FontAwesomeIcon icon={faChevronRight} />
+                </button>
               </ul>
             </div>{/*-------------지역------------*/}
 
@@ -246,26 +261,6 @@ function Tickets() {
                 >
                   <FontAwesomeIcon icon={faChevronRight} />
                 </button>
-                {/* <li>미아</li>
-                <li>방학</li>
-                <li>불광</li>
-                <li>상봉</li>
-                <li>성신여대입구</li>
-                <li>수유</li>
-                <li>신촌아트레온</li>
-                <li>씨네드쉐프 압구정</li>
-                <li>씨네드쉐프 용산</li>
-                <li>압구정</li>
-                <li>여의도</li>
-                <li>연남</li>
-                <li>영등포타임스퀘어</li>
-                <li>왕십리</li>
-                <li>용산아이파크몰</li>
-                <li>중계</li>
-                <li>천호</li>
-                <li>청담씨네시티</li>
-                <li>피카디리1958</li>
-                <li>홍대</li> */}
               </ul>
             </div>{/*-------------극장------------*/}
 
