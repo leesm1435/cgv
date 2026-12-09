@@ -72,9 +72,12 @@ function App() {
             <Route path='/tickets' element={<Tickets />} />
             <Route path='/ticketinfo' element={<TicketInfo />} />
             <Route path='/movies' element={<Movies />} />
-            <Route path='/theaters' element={<Theaters />} />
-            <Route path='/theaters/all' element={<TheatersAll />} />
-            <Route path='/special' element={<TheatersSpecial />} />
+            {/* 극장: 탭(Theaters) 안의 Outlet 에 하위 페이지가 나옵니다 */}
+            <Route path='/theaters' element={<Theaters />}>
+              <Route index element={<TheatersAll />} />
+              <Route path='all' element={<TheatersAll />} />
+              <Route path='special' element={<TheatersSpecial />} />
+            </Route>
             <Route path='/notice' element={<Notice />} />
           </Route>
 
