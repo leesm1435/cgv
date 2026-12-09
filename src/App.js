@@ -58,7 +58,7 @@ function App() {
   return (
     <>
       {/* 이미지 경로 추가를 위한 basename 경로 */}
-      <BrowserRouter basename={process.env.PUBLIC_URL}>
+      <BrowserRouter basename="/cgvbuild">
         <Routes>
 
           {/* 사용자 페이지 */}
