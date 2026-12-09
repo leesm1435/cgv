@@ -42,41 +42,22 @@ h2 {
   width: 100%;
 }
 
-.Tickets_region ul {
-  width: 92%;
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 40px;
-  margin-left: 36px;
-}
-.Tickets_region ul li {
-  width: 96px;
-  height: 43px;
-  text-align: center;
-  line-height: 43px;
-  border-radius: 10px;
-  border: 1px solid #bebebe;
-  background: #fff;
-  color: #333;
-  font-size: 14px;
-}
-
-.Tickets_theater ul, .Tickets_date ul {
+.Tickets_region ul, .Tickets_theater ul, .Tickets_date ul {
   width: 100%;
   display: flex;
   justify-content: space-between;
   margin-bottom: 40px;
 }
-.Tickets_theater ul button, .Tickets_date ul button {
+.Tickets_region ul button, .Tickets_theater ul button, .Tickets_date ul button {
   background: none;
   border: none;
   color: #868686;
   cursor: pointer;
 }
-.Tickets_theater ul button svg, .Tickets_date ul button svg {
+.Tickets_region ul button svg, .Tickets_theater ul button svg, .Tickets_date ul button svg {
   font-size: 16px;
 }
-.Tickets_theater ul li, .Tickets_date ul li {
+.Tickets_region ul li, .Tickets_theater ul li, .Tickets_date ul li {
   width: 96px;
   height: 43px;
   text-align: center;
@@ -229,57 +210,33 @@ h2 {
   .Tickets_movie ul li:nth-child(6) {
     margin: 0;
   }
-  .Tickets_region ul {
-    width: 90%;
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 40px;
-    margin-left: 34px;
-  }
-  .Tickets_region ul li {
-    width: 12%;
-    height: 43px;
-    text-align: center;
-    line-height: 43px;
-    margin-right: 0.8%;
-    border-radius: 10px;
-    background: #fff;
-    border: 1px solid #bebebe;
-    color: #333;
-    font-size: 12px;
-  }
-  .Tickets_region ul li:nth-child(8) {
-    margin-right: 0px;
-  }
-  .Tickets_theater ul, .Tickets_date ul {
+  .Tickets_region ul, .Tickets_theater ul, .Tickets_date ul {
     width: 100%;
     display: flex;
     margin-bottom: 40px;
   }
-  .Tickets_theater ul button, .Tickets_date ul button {
+  .Tickets_region ul button, .Tickets_theater ul button, .Tickets_date ul button {
     background: none;
     border: none;
     color: #868686;
     cursor: pointer;
   }
-  .Tickets_theater ul button svg, .Tickets_date ul button svg {
+  .Tickets_region ul button svg, .Tickets_theater ul button svg, .Tickets_date ul button svg {
     font-size: 16px;
   }
-  .Tickets_theater ul li, .Tickets_date ul li {
-    width: 12%;
+  .Tickets_region ul li, .Tickets_theater ul li, .Tickets_date ul li {
     height: 43px;
     box-sizing: border-box;
-    margin-right: 0.8%;
     text-align: center;
     line-height: 43px;
     border-radius: 10px;
     background: #fff;
     border: 1px solid #bebebe;
     color: #333;
-    font-size: 13px;
-  }
-  .Tickets_theater ul li:nth-child(9), .Tickets_date ul li:nth-child(9) {
-    margin-right: 0px;
+    font-size: 11.5px;
+    letter-spacing: -0.7px;
+    padding: 0 2px;
+    white-space: nowrap;
   }
   .Tickets_screen ul {
     width: 100%;
@@ -604,6 +561,23 @@ h2 {
   }
 }
 @media screen and (min-width: 768px) {
+  .Tickets_region ul,
+  .Tickets_theater ul,
+  .Tickets_date ul {
+    width: 100%;
+    display: flex;
+    margin-bottom: 40px;
+  }
+  .Tickets_region ul li,
+  .Tickets_theater ul li,
+  .Tickets_date ul li {
+    height: 43px;
+    box-sizing: border-box;
+    padding: 0 4px;
+    font-size: 12px;
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+  }
   .Tickets li,
   .Tickets button {
     cursor: pointer;
@@ -625,10 +599,11 @@ h2 {
     box-sizing: border-box;
     height: auto;
   }
+  .Tickets_region .slider_track li,
   .Tickets_theater .slider_track li,
   .Tickets_date .slider_track li {
-    flex: 0 0 calc(12.5% - 8px);
-    margin: 0 4px;
+    flex: 0 0 calc(12.5% - 6px);
+    margin: 0 3px;
     box-sizing: border-box;
   }
   .Tickets_theater ul,
@@ -654,103 +629,102 @@ h2 {
   .Tickets_screen ul li.active {
     background: #121212;
   }
+  .Tickets_region ul button.disabled,
   .Tickets_movie ul button.disabled,
   .Tickets_theater ul button.disabled,
   .Tickets_date ul button.disabled {
     color: #d9d9d9;
     cursor: default;
   }
+  .seat_modal_overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 16px;
+  }
+  .seat_modal {
+    background: #d3d3d3;
+    border-radius: 12px;
+    padding: 24px 20px;
+    width: 100%;
+    max-width: 460px;
+    box-sizing: border-box;
+  }
+  .seat_modal .seat_screen {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .seat_modal .seat_screen .screen_line {
+    width: 60%;
+    height: 4px;
+    margin: 0 auto 4px;
+    border-top: 2px solid #777;
+    border-radius: 50% 50% 0 0;
+  }
+  .seat_modal .seat_screen span {
+    font-size: 11px;
+    color: #444;
+    letter-spacing: 1px;
+  }
+  .seat_modal .seat_grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 6px;
+    margin-bottom: 22px;
+  }
+  .seat_modal .seat_grid .seat_btn {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    aspect-ratio: 1/1;
+    border: none;
+    border-radius: 6px;
+    background: #fff;
+    color: #000;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .seat_modal .seat_grid .seat_btn.disabled {
+    background: #7d7d7d;
+    color: #111;
+    cursor: not-allowed;
+    font-size: 14px;
+  }
+  .seat_modal .seat_grid .seat_btn.selected {
+    background: #E63238;
+    color: #fff;
+  }
+  .seat_modal .seat_actions {
+    display: flex;
+    gap: 12px;
+  }
+  .seat_modal .seat_actions button {
+    flex: 1;
+    height: 40px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .seat_modal .seat_actions .btn_close {
+    background: #fff;
+    color: #222;
+    border: 1px solid #888;
+  }
+  .seat_modal .seat_actions .btn_confirm {
+    background: #E63238;
+    color: #fff;
+    border: none;
+  }
 }
-.seat_modal_overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.7);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  padding: 16px;
-}
-
-.seat_modal {
-  background: #d3d3d3;
-  border-radius: 12px;
-  padding: 24px 20px;
-  width: 100%;
-  max-width: 460px;
-  box-sizing: border-box;
-}
-.seat_modal .seat_screen {
-  text-align: center;
-  margin-bottom: 20px;
-}
-.seat_modal .seat_screen .screen_line {
-  width: 60%;
-  height: 4px;
-  margin: 0 auto 4px;
-  border-top: 2px solid #777;
-  border-radius: 50% 50% 0 0;
-}
-.seat_modal .seat_screen span {
-  font-size: 11px;
-  color: #444;
-  letter-spacing: 1px;
-}
-.seat_modal .seat_grid {
-  display: grid;
-  grid-template-columns: repeat(9, 1fr);
-  gap: 6px;
-  margin-bottom: 22px;
-}
-.seat_modal .seat_grid .seat_btn {
-  width: 100%;
-  min-width: 0;
-  padding: 0;
-  aspect-ratio: 1/1;
-  border: none;
-  border-radius: 6px;
-  background: #fff;
-  color: #000;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.seat_modal .seat_grid .seat_btn.disabled {
-  background: #7d7d7d;
-  color: #111;
-  cursor: not-allowed;
-  font-size: 14px;
-}
-.seat_modal .seat_grid .seat_btn.selected {
-  background: #E63238;
-  color: #fff;
-}
-.seat_modal .seat_actions {
-  display: flex;
-  gap: 12px;
-}
-.seat_modal .seat_actions button {
-  flex: 1;
-  height: 40px;
-  border-radius: 6px;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-}
-.seat_modal .seat_actions .btn_close {
-  background: #fff;
-  color: #222;
-  border: 1px solid #888;
-}
-.seat_modal .seat_actions .btn_confirm {
-  background: #E63238;
-  color: #fff;
-  border: none;
-}
-
 @media screen and (max-width: 480px) {
   .seat_modal {
     padding: 18px 12px;
