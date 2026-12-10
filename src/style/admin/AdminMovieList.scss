@@ -1,0 +1,53 @@
+@charset "utf-8";
+
+section{
+  margin-left: 10%;
+  padding: 70px 40px;
+  .wrap{width: 100%; display: flex; justify-content: space-between;}
+  .search_wrap{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    border-bottom: 1px solid #333;
+    line-height: 50px;
+    width: 300px;
+    margin-bottom: 30px;
+    .movie_search{
+      border: none;
+      outline: none;
+      font-size: 16px;
+      &::-webkit-search-cancel-button {
+        -webkit-appearance: none;
+        appearance: none;
+      }
+    }
+    .search_button{
+      border: none; 
+      background: none; 
+      font-size: 18px;
+      cursor: pointer;}
+  }
+  .plus_Movie{
+    display: inline-block;
+    text-align: center;
+    line-height: 50px;
+    width: 200px; height: 50px;
+    text-decoration: none; 
+    font-size: 20px;
+    color: #fff; background: #E63238; 
+    border-radius: 5px;}
+  .admin-movie-list{ //ul
+    width: 244px; height: 430px;
+    background: #d9d9d9;
+    .movie-card{ //li
+      text-align: center;
+      line-height: 40px;
+      img{
+          width: 100%;
+        }
+      .btn-edit{background: #1f1f1f; border: none; color: #fff; width: 87px; height: 52px; margin-right: 20px; font-size: 16px; cursor: pointer;}
+      .btn-delete{background: #E63238; border: none; color: #fff;  width: 87px; height: 52px; font-size: 16px; cursor: pointer;}
+      }
+    }
+  }

@@ -1,11 +1,12 @@
 import React from 'react';
 import {Link} from 'react-router-dom';
-import '../../style/admin/nav.css';
+import '../../style/admin/AdminNav.css'
+
+
 
 function Nav() {
   return (
     <>
-      liio.lo.;lo.
       <nav className='sideNav'>
         <ul>
           <li><Link to="/">영화관리</Link></li>
