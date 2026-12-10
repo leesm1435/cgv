@@ -5,7 +5,7 @@ function Special() {
   return (
     <div>
       <section className='specialWrap'>
-        <h2>Premium Theater</h2>
+        <h2>PREMIUM THEATER</h2>
         <ul className='movieWrap'>
           <li>
             <img src={`${process.env.PUBLIC_URL}/images/PremiumTheaters/Special_dolby.png`} alt="" />
