@@ -1,0 +1,12 @@
+.sideNav {
+  background: #fff;
+  width: 10%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+}
+.sideNav a {
+  color: #000;
+  font-size: 18px;
+}/*# sourceMappingURL=nav.css.map */

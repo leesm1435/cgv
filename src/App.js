@@ -50,6 +50,7 @@ function AdminLayout() {
   return (
     <>
       <AdminHeader />
+      <Nav />
       <Outlet />
       <AdminFooter />
     </>
