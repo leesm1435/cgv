@@ -1,0 +1,44 @@
+.AdminTheaters {
+  width: 100%;
+  position: relative;
+}
+.AdminTheaters table, .AdminTheaters tr, .AdminTheaters th, .AdminTheaters td {
+  border: 1px solid gray;
+}
+.AdminTheaters table {
+  position: relative;
+  width: 1200px;
+  margin: 100px auto;
+}
+.AdminTheaters table thead {
+  height: 30px;
+  line-height: 30px;
+  background-color: #999;
+  font-weight: bold;
+  font-size: 20px;
+}
+.AdminTheaters table tbody tr th:nth-child(2),
+.AdminTheaters table tbody tr th:nth-child(3) {
+  text-indent: 10px;
+  text-align: left;
+}
+.AdminTheaters table tbody tr th:last-child {
+  width: -moz-fit-content;
+  width: fit-content;
+}
+.AdminTheaters table tbody .ATbuttons {
+  margin: 10px auto;
+  border: none;
+  display: flex;
+  justify-content: space-around;
+}
+.AdminTheaters table tbody .ATbuttons button {
+  height: 30px;
+  width: 50px;
+  border-radius: 3px;
+}
+.AdminTheaters table tbody .ATbuttons button:nth-child(2) {
+  background-color: rgb(177, 68, 68);
+  color: #fff;
+  margin-left: 10px;
+}/*# sourceMappingURL=AdminTheaters.css.map */

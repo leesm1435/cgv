@@ -1,0 +1,56 @@
+@charset "utf-8";
+
+@mixin testbox($c){
+  background-color: $c;
+  border: 1px dotted #333;
+}
+
+.AdminTheaters{
+  width: 100%;
+  position: relative;
+  table, tr, th, td{
+    border: 1px solid gray;;
+  }
+  table{
+    position: relative;
+    width: 1200px;
+    margin: 100px auto;
+    thead{
+      height: 30px;
+      line-height: 30px;
+      background-color: #999;
+      font-weight: bold;
+      font-size: 20px;
+    }
+    tbody{
+      tr{
+        th:nth-child(2)
+        ,th:nth-child(3)
+        {
+          text-indent: 10px;
+          text-align: left;
+        }
+        th:last-child{
+          width: fit-content;
+        }
+      }
+      .ATbuttons{
+        margin: 10px auto;
+        border: none;
+        display: flex;
+        // @include testbox(gray);
+        justify-content: space-around;
+        button{
+          height: 30px;
+          width: 50px;
+          border-radius: 3px;
+          &:nth-child(2){
+            background-color: rgb(177, 68, 68);
+            color: #fff;
+            margin-left: 10px ;
+          }
+        }
+      }
+    }
+  }
+}
