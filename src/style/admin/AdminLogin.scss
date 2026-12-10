@@ -1,0 +1,65 @@
+@charset "utf-8";
+
+.adminLoginPage {
+  width: 1000px;
+  margin: 0 auto;
+  > h1 {
+    text-align: center;
+    margin: 50px 0px 50px 0px;
+    font : {
+      size: 50px;
+      weight: bold;
+    }
+  } // h1
+
+  > form {
+    width: 100%;
+    margin: 100px 0px 100px 0px;
+    > .adminNum,
+    > .adminPassword {
+      text-align: center;
+      margin: 10px 0px;
+      > label {
+        text-align: left;
+        display: block;
+        margin: 10px 0px;
+      } // label
+
+      > input {
+        width: 100%; height: 50px;
+        box-sizing: border-box;
+      } // input
+    } // .adminNum
+
+    > .adminENumSave {
+      display: flex;
+      align-items: center;
+      > input {
+        width: 30px;
+        height: 30px;  
+      } // input
+
+      > label {
+        margin-left: 10px;
+      } // label
+    } // .adminENumSave
+
+    > button {
+      display: block;
+      width: 100%; height: 50px;
+      margin: 20px 0px;
+      background: #e63238;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 20px;
+      font-weight: bold;
+    } // button
+
+    > a {
+      display: table;
+      margin: 0 auto;
+      color: #818181;
+    } // a
+  } // form
+} // .adminLoginPage

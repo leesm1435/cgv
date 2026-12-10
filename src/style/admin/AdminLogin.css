@@ -1,0 +1,59 @@
+.adminLoginPage {
+  width: 1000px;
+  margin: 0 auto;
+}
+.adminLoginPage > h1 {
+  text-align: center;
+  margin: 50px 0px 50px 0px;
+  font-size: 50px;
+  font-weight: bold;
+}
+.adminLoginPage > form {
+  width: 100%;
+  margin: 100px 0px 100px 0px;
+}
+.adminLoginPage > form > .adminNum,
+.adminLoginPage > form > .adminPassword {
+  text-align: center;
+  margin: 10px 0px;
+}
+.adminLoginPage > form > .adminNum > label,
+.adminLoginPage > form > .adminPassword > label {
+  text-align: left;
+  display: block;
+  margin: 10px 0px;
+}
+.adminLoginPage > form > .adminNum > input,
+.adminLoginPage > form > .adminPassword > input {
+  width: 100%;
+  height: 50px;
+  box-sizing: border-box;
+}
+.adminLoginPage > form > .adminENumSave {
+  display: flex;
+  align-items: center;
+}
+.adminLoginPage > form > .adminENumSave > input {
+  width: 30px;
+  height: 30px;
+}
+.adminLoginPage > form > .adminENumSave > label {
+  margin-left: 10px;
+}
+.adminLoginPage > form > button {
+  display: block;
+  width: 100%;
+  height: 50px;
+  margin: 20px 0px;
+  background: #e63238;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 20px;
+  font-weight: bold;
+}
+.adminLoginPage > form > a {
+  display: table;
+  margin: 0 auto;
+  color: #818181;
+}/*# sourceMappingURL=AdminLogin.css.map */

@@ -1,0 +1,19 @@
+.mainWrap {
+  display: flex;
+}
+.mainWrap > .sideNav {
+  background: #ccc;
+  width: 200px;
+  height: 50vh;
+}
+.mainWrap > .sideNav > ul > li {
+  text-align: center;
+  padding: 20px 0px;
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: bold;
+}
+.mainWrap .movieMangeSection {
+  width: calc(100% - 200px);
+  padding: 50px 50px;
+}/*# sourceMappingURL=AdminManage.css.map */

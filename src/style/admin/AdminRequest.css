@@ -1,0 +1,40 @@
+.adminRequestPage {
+  width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+.adminRequestPage > h1 {
+  margin: 50px 0px 50px 0px;
+  font-size: 50px;
+  font-weight: bold;
+}
+.adminRequestPage > form {
+  width: 100%;
+  margin: 100px 0px 100px 0px;
+}
+.adminRequestPage > form > .AR_name > label,
+.adminRequestPage > form > .AR_eNum > label,
+.adminRequestPage > form > .AR_pw > label {
+  text-align: left;
+  display: block;
+  margin: 10px 0px;
+}
+.adminRequestPage > form > .AR_name > input,
+.adminRequestPage > form > .AR_eNum > input,
+.adminRequestPage > form > .AR_pw > input {
+  width: 100%;
+  height: 50px;
+  box-sizing: border-box;
+}
+.adminRequestPage > form > button {
+  display: block;
+  width: 100%;
+  height: 50px;
+  margin: 30px 0px;
+  background: #e63238;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 20px;
+  font-weight: bold;
+}/*# sourceMappingURL=AdminRequest.css.map */
