@@ -15,20 +15,7 @@ h2{margin-bottom:10px; font-size: 18px; font-weight: 500;}
   }//li
 }//ul
 
-.Tickets_region ul{
-  width:92%; display: flex; justify-content: space-between; margin-bottom: 40px; margin-left: 36px;
-  li{
-    width: 96px; height: 43px;
-    text-align: center;
-    line-height: 43px;
-    border-radius: 10px;
-    border: 1px solid #bebebe;
-    background: #fff;
-    color: #333;
-    font-size:14px;
-  }//li
-}//ul
-.Tickets_theater ul, .Tickets_date ul{
+.Tickets_region ul, .Tickets_theater ul, .Tickets_date ul{
   width:100%; display: flex; justify-content: space-between; margin-bottom: 40px;
   button{
     background: none;
@@ -154,23 +141,7 @@ h2{margin-bottom:10px; font-size: 18px; font-weight: 500;}
   li:nth-child(6){margin: 0;}
   }//ul
 
-  .Tickets_region ul{
-  width:90%; display: flex; justify-content: space-between; margin-bottom: 40px; margin-left: 34px;
-  li{
-    width: 12%; height: 43px;
-    text-align: center;
-    line-height: 43px;
-    margin-right: 0.8%;
-    border-radius: 10px;
-    background: #fff;
-    border: 1px solid #bebebe;
-    color: #333;
-    font-size:12px;
-  }//li
-  li:nth-child(8){margin-right: 0px;}
-}//ul
-
-  .Tickets_theater ul, .Tickets_date ul{
+  .Tickets_region ul, .Tickets_theater ul, .Tickets_date ul{
   width:100%; display: flex; margin-bottom: 40px;
   button{
     background: none;
@@ -180,18 +151,19 @@ h2{margin-bottom:10px; font-size: 18px; font-weight: 500;}
     svg{font-size: 16px;}
   }
   li{
-    width: 12%; height: 43px;
+    height: 43px;
     box-sizing: border-box;
-    margin-right: 0.8%;
     text-align: center;
     line-height: 43px;
     border-radius: 10px;
     background: #fff;
     border: 1px solid #bebebe;
     color: #333;
-    font-size:13px;
+    font-size: 11.5px;
+    letter-spacing: -0.7px;
+    padding: 0 2px;
+    white-space: nowrap;
   }//li
-  li:nth-child(9){margin-right: 0px;}
   }//ul
 
   .Tickets_screen ul{
@@ -490,6 +462,25 @@ h2{margin-bottom:10px; font-size: 18px; font-weight: 500;}
 }//모바일 끝
 
 @media screen and (min-width: 768px) {
+  .Tickets_region ul,
+  .Tickets_theater ul,
+  .Tickets_date ul {
+    width: 100%;
+    display: flex;
+    margin-bottom: 40px;
+  }
+
+  .Tickets_region ul li,
+  .Tickets_theater ul li,
+  .Tickets_date ul li {
+    height: 43px;
+    box-sizing: border-box;
+    padding: 0 4px;  
+    font-size: 12px; 
+    letter-spacing: -0.5px; 
+    white-space: nowrap; 
+  }
+
   .Tickets li,
   .Tickets button {
     cursor: pointer;
@@ -511,10 +502,11 @@ h2{margin-bottom:10px; font-size: 18px; font-weight: 500;}
     box-sizing: border-box;
     height: auto;
   }
+  .Tickets_region .slider_track li,
   .Tickets_theater .slider_track li,
   .Tickets_date .slider_track li {
-    flex: 0 0 calc(12.5% - 8px);
-    margin: 0 4px;
+    flex: 0 0 calc(12.5% - 6px);
+    margin: 0 3px;
     box-sizing: border-box;
   }
   .Tickets_theater ul,
@@ -540,13 +532,14 @@ h2{margin-bottom:10px; font-size: 18px; font-weight: 500;}
   .Tickets_screen ul li.active {
     background: #121212;
   }
+  .Tickets_region ul button.disabled,
   .Tickets_movie ul button.disabled,
   .Tickets_theater ul button.disabled,
   .Tickets_date ul button.disabled {
     color: #d9d9d9;
     cursor: default;
   }
-}
+
 
 .seat_modal_overlay {
   position: fixed;
@@ -636,6 +629,7 @@ h2{margin-bottom:10px; font-size: 18px; font-weight: 500;}
       border: none;
     }
   }
+}
 }
 
 @media screen and (max-width: 480px) {

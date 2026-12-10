@@ -7,14 +7,17 @@
 }
 .MoviesTab > li {
   box-sizing: border-box;
-  background-color: gray;
+  background-color: rgb(243, 237, 237);
   border: 3px dotted blueviolet;
   text-align: center;
+  border: 1px solid #333;
+  align-items: center;
   width: 100%;
+  display: block;
 }
 .MoviesTab a {
-  line-height: 30px;
-  color: #fff;
+  line-height: 10px;
+  color: #333;
   width: 20%;
 }
 
@@ -38,8 +41,6 @@
 }
 .Movies .MoviesUl .movieBlock {
   text-align: left;
-  background-color: brown;
-  border: 3px dotted blueviolet;
   position: relative;
   width: 250px;
   padding: 10px;
@@ -140,8 +141,10 @@
     text-align: center;
   }
   .Movies .MoviesTab {
-    width: 100%;
+    width: 80vw;
     height: 40px;
+    background-color: red;
+    border: 3px dotted blueviolet;
     display: flex;
     justify-content: flex-start;
   }
@@ -155,6 +158,8 @@
     line-height: 30px;
   }
   .Movies .MoviesUl {
+    background-color: red;
+    border: 3px dotted blueviolet;
     display: grid;
     grid-template-columns: repeat(3, 250px);
     width: 100%;
@@ -217,7 +222,7 @@
     height: auto;
     margin: 0 auto;
     justify-content: center;
-    gap: 20px;
+    gap: 10px;
     box-sizing: border-box;
   }
 }/*# sourceMappingURL=Movies.css.map */
