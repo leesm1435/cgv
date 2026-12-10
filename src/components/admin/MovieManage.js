@@ -1,22 +1,15 @@
 import React from 'react'
 import '../../style/admin/AdminManage.css'
+import Nav from './Nav';
+import MovieList from './MovieList'
 
 function MovieManage() {
   return (
     <>
       <main>
         <div className='mainWrap'>
-          <nav className='sideNav'>
-            <ul>
-              <li>영화관리</li>
-              <li>극장관리</li>
-              <li>공지사항</li>
-            </ul>
-          </nav>
-          
-          <section className='movieMangeSection'>
-            asd
-          </section>
+        <Nav />
+        <MovieList />
         </div>
       </main>
     </>

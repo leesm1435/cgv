@@ -30,6 +30,7 @@ import Movies from './components/Movies';
 import AdminLogin from './components/admin/AdminLogin';
 import AdminRequest from './components/admin/AdminRequest';
 import MovieManage from './components/admin/MovieManage';
+import Nav from './components/admin/Nav';
 
 
 // 사용자 레이아웃
@@ -49,6 +50,7 @@ function AdminLayout() {
   return (
     <>
       <AdminHeader />
+      <Nav />
       <Outlet />
       <AdminFooter />
     </>
