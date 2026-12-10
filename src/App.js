@@ -28,6 +28,8 @@ import Movies from './components/Movies';
 
 // 관리자 페이지
 import AdminLogin from './components/admin/AdminLogin';
+import AdminRequest from './components/admin/AdminRequest';
+import MovieManage from './components/admin/MovieManage';
 
 
 // 사용자 레이아웃
@@ -85,6 +87,8 @@ function App() {
           {/* 관리자 페이지 */}
           <Route element={<AdminLayout />}>
             <Route path='/admin' element={<AdminLogin />} />
+            <Route path='/admin/request' element={<AdminRequest />} />
+            <Route path='/admin/moviemanage' element={<MovieManage />} />
           </Route>
 
         </Routes>
