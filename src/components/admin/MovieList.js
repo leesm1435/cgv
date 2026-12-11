@@ -22,8 +22,8 @@ function MovieList() {
           {dummy.map((movie) => (
             <li key={movie.id} className="movie-card">
                 <img src={`${process.env.PUBLIC_URL}/images/${movie.poster}`} alt={movie.title} />
-                <button type="button" className="btn-edit">수정</button>
-                <button type="button" className="btn-delete">삭제</button>
+                <Link to="/admin" className="btn-edit">수정</Link>
+                <Link to="/admin" className="btn-delete">삭제</Link>
             </li>
           ))}
         </ul>

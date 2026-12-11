@@ -91,7 +91,7 @@ function App() {
           <Route element={<AdminLayout />}>
             <Route path='/admin' element={<AdminLogin />} />
             <Route path='/admin/request' element={<AdminRequest />} />
-            <Route path='/moviemanage' element={<MovieManage />} />
+            <Route path='/admin/moviemanage' element={<MovieManage />} />
             <Route path='/admin/theatermanage' element={<TheaterManage />} />
           </Route>
 
