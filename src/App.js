@@ -30,6 +30,7 @@ import Movies from './components/Movies';
 import AdminLogin from './components/admin/AdminLogin';
 import AdminRequest from './components/admin/AdminRequest';
 import MovieManage from './components/admin/MovieManage';
+import TheaterManage from './components/admin/TheaterManage';
 
 
 // 사용자 레이아웃
@@ -49,6 +50,7 @@ function AdminLayout() {
   return (
     <>
       <AdminHeader />
+      <Nav />
       <Outlet />
       <AdminFooter />
     </>
@@ -88,7 +90,8 @@ function App() {
           <Route element={<AdminLayout />}>
             <Route path='/admin' element={<AdminLogin />} />
             <Route path='/admin/request' element={<AdminRequest />} />
-            <Route path='/admin/moviemanage' element={<MovieManage />} />
+            <Route path='/moviemanage' element={<MovieManage />} />
+            <Route path='/admin/theatermanage' element={<TheaterManage />} />
           </Route>
 
         </Routes>

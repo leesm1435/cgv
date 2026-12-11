@@ -17,7 +17,7 @@ export default function MainContent() {
 
   // 태블릿 및 모바일 포스터 클릭 상태
   const [activeMovie, setActiveMovie] = useState('');
-
+  
   useEffect(() => {
     const handleResize = () => {
       setIsMobile(window.innerWidth <= 767);
