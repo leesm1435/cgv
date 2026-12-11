@@ -14,7 +14,7 @@ function MovieManage() {
             </ul>
           </nav>
           
-          <section className='movieMangeSection'>
+          <section className='movieManageSection'>
             asd
           </section>
         </div>
