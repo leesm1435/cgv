@@ -47,11 +47,12 @@
 .movie_list .admin-movie-list {
   width: 244px;
   height: 430px;
-  background: #d9d9d9;
+  background: #fff;
+  box-shadow: 3px 3px 10px #ccc;
 }
 .movie_list .admin-movie-list .movie-card {
   text-align: center;
-  line-height: 40px;
+  line-height: 45px;
 }
 .movie_list .admin-movie-list .movie-card img {
   width: 100%;
@@ -59,23 +60,23 @@
 .movie_list .admin-movie-list .movie-card .btn-edit {
   background: #1f1f1f;
   color: #fff;
-  width: 87px;
-  height: 52px;
+  width: 80px;
+  height: 40px;
   font-size: 16px;
   cursor: pointer;
   text-decoration: none;
   display: inline-block;
-  line-height: 52px;
+  line-height: 40px;
   margin-right: 20px;
 }
 .movie_list .admin-movie-list .movie-card .btn-delete {
   background: #E63238;
   color: #fff;
-  width: 87px;
-  height: 52px;
+  width: 80px;
+  height: 40px;
   font-size: 16px;
   cursor: pointer;
   text-decoration: none;
   display: inline-block;
-  line-height: 52px;
+  line-height: 40px;
 }/*# sourceMappingURL=AdminMovieList.css.map */

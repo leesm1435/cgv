@@ -16,7 +16,7 @@ function MovieList() {
             <input type="search" placeholder='영화제목' className='movie_search'/>
             <button type='button' className='search_button'><FontAwesomeIcon icon={faMagnifyingGlass} /></button>
           </div>
-          <Link to="/" className='plus_Movie'>신규 작품 등록</Link>
+          <Link to="/admin/adminmovieadd" className='plus_Movie'>신규 작품 등록</Link>
         </div>
         <ul className="admin-movie-list">
           {dummy.map((movie) => (
