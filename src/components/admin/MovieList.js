@@ -10,7 +10,7 @@ function MovieList() {
   ];
   return (
     <>
-      <section>
+      <section className='movie_list'>
         <div className='wrap'>
           <div className='search_wrap'>
             <input type="search" placeholder='영화제목' className='movie_search'/>

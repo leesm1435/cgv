@@ -1,13 +1,13 @@
-section {
+.movie_list {
   margin-left: 10%;
   padding: 70px 40px;
 }
-section .wrap {
+.movie_list .wrap {
   width: 100%;
   display: flex;
   justify-content: space-between;
 }
-section .search_wrap {
+.movie_list .search_wrap {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -17,22 +17,22 @@ section .search_wrap {
   width: 300px;
   margin-bottom: 30px;
 }
-section .search_wrap .movie_search {
+.movie_list .search_wrap .movie_search {
   border: none;
   outline: none;
   font-size: 16px;
 }
-section .search_wrap .movie_search::-webkit-search-cancel-button {
+.movie_list .search_wrap .movie_search::-webkit-search-cancel-button {
   -webkit-appearance: none;
   appearance: none;
 }
-section .search_wrap .search_button {
+.movie_list .search_wrap .search_button {
   border: none;
   background: none;
   font-size: 18px;
   cursor: pointer;
 }
-section .plus_Movie {
+.movie_list .plus_Movie {
   display: inline-block;
   text-align: center;
   line-height: 50px;
@@ -44,19 +44,19 @@ section .plus_Movie {
   background: #E63238;
   border-radius: 5px;
 }
-section .admin-movie-list {
+.movie_list .admin-movie-list {
   width: 244px;
   height: 430px;
   background: #d9d9d9;
 }
-section .admin-movie-list .movie-card {
+.movie_list .admin-movie-list .movie-card {
   text-align: center;
   line-height: 40px;
 }
-section .admin-movie-list .movie-card img {
+.movie_list .admin-movie-list .movie-card img {
   width: 100%;
 }
-section .admin-movie-list .movie-card .btn-edit {
+.movie_list .admin-movie-list .movie-card .btn-edit {
   background: #1f1f1f;
   border: none;
   color: #fff;
@@ -66,7 +66,7 @@ section .admin-movie-list .movie-card .btn-edit {
   font-size: 16px;
   cursor: pointer;
 }
-section .admin-movie-list .movie-card .btn-delete {
+.movie_list .admin-movie-list .movie-card .btn-delete {
   background: #E63238;
   border: none;
   color: #fff;
