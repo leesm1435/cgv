@@ -1,14 +1,42 @@
 .AdminTheaters {
   width: 100%;
   position: relative;
+  padding-top: 40px;
+}
+.AdminTheaters .wrap {
+  width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.AdminTheaters .wrap .search {
+  width: 300px;
+  height: 30px;
+}
+.AdminTheaters .wrap .search input {
+  width: 100%;
+  height: 100%;
+}
+.AdminTheaters .wrap .newTheater {
+  display: inline-block;
+  text-align: center;
+  line-height: 50px;
+  width: 200px;
+  height: 50px;
+  text-decoration: none;
+  font-size: 20px;
+  color: #fff;
+  background: #E63238;
+  border-radius: 5px;
 }
 .AdminTheaters table, .AdminTheaters tr, .AdminTheaters th, .AdminTheaters td {
-  border: 1px solid gray;
+  border: 1px solid rgb(2, 1, 1);
 }
 .AdminTheaters table {
   position: relative;
   width: 1200px;
-  margin: 100px auto;
+  margin: 10px auto;
 }
 .AdminTheaters table thead {
   height: 30px;
@@ -17,7 +45,7 @@
   font-weight: bold;
   font-size: 20px;
 }
-.AdminTheaters table tbody tr th:nth-child(2),
+.AdminTheaters table tbody tr th:nth-child(4),
 .AdminTheaters table tbody tr th:nth-child(3) {
   text-indent: 10px;
   text-align: left;
@@ -36,9 +64,14 @@
   height: 30px;
   width: 50px;
   border-radius: 3px;
+  cursor: pointer;
 }
 .AdminTheaters table tbody .ATbuttons button:nth-child(2) {
   background-color: rgb(177, 68, 68);
   color: #fff;
   margin-left: 10px;
+}
+
+.TheaterInput {
+  padding-left: 10%;
 }/*# sourceMappingURL=AdminTheaters.css.map */

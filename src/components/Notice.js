@@ -1,11 +1,28 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
+import { Link, useNavigate } from 'react-router';
 import '../style/Notice.css'
+import axios from 'axios';
 function Notice() {
+  const [data, setData] = useState([]);
+  const navigate = useNavigate();
+  const loadData = () => {
+    axios
+    .get('http://localhost:9070/notice')
+    .then((res) => {
+      setData(res.data);
+    })
+    .catch((err) => console.log(err));
+  }
+
+  useEffect(() => {
+    loadData();
+  });
   return (
     <div>
       <main>
         <div className="noticeWrap">
         <h2>공지사항</h2>
+        <input type='search' placeholder='검색어를 입력하세요.' />
           <table className='noticeTable'>
             <thead className='noticeTableHead'>
               <tr>
@@ -15,67 +32,22 @@ function Notice() {
                 <th>날짜</th>
               </tr>
             </thead>
-            <tbody className='noticeTableBody'>
-              <tr>
-                <th>1</th>
-                <th>제목제목제목제목제목</th>
-                <th>글쓴이</th>
-                <th>2020-02-20</th>
-              </tr>
-              <tr>
-                <th>1</th>
-                <th>제목제목제목제목제목</th>
-                <th>글쓴이</th>
-                <th>2020-02-20</th>
-              </tr>
-              <tr>
-                <th>1</th>
-                <th>제목제목제목제목제목</th>
-                <th>글쓴이</th>
-                <th>2020-02-20</th>
-              </tr>
-              <tr>
-                <th>1</th>
-                <th>제목제목제목제목제목</th>
-                <th>글쓴이</th>
-                <th>2020-02-20</th>
-              </tr>
-              <tr>
-                <th>1</th>
-                <th>제목제목제목제목제목</th>
-                <th>글쓴이</th>
-                <th>2020-02-20</th>
-              </tr>
-              <tr>
-                <th>1</th>
-                <th>제목제목제목제목제목</th>
-                <th>글쓴이</th>
-                <th>2020-02-20</th>
-              </tr>
-              <tr>
-                <th>1</th>
-                <th>제목제목제목제목제목</th>
-                <th>글쓴이</th>
-                <th>2020-02-20</th>
-              </tr>
-              <tr>
-                <th>1</th>
-                <th>제목제목제목제목제목</th>
-                <th>글쓴이</th>
-                <th>2020-02-20</th>
-              </tr>
-              <tr>
-                <th>1</th>
-                <th>제목제목제목제목제목</th>
-                <th>글쓴이</th>
-                <th>2020-02-20</th>
-              </tr>
-              <tr>
-                <th>1</th>
-                <th>제목제목제목제목제목</th>
-                <th>글쓴이</th>
-                <th>2020-02-20</th>
-              </tr>
+
+            <tbody>
+              {
+                data.map((notice) => (
+                  <tr key={notice.n_no}>
+                    <td>{notice.n_no}</td>
+                    <td>
+                      <Link to='/'>
+                        {notice.n_title}
+                      </Link>
+                    </td>
+                    <td>{notice.n_writer}</td>
+                    <td>{notice.n_date.substring(0, 10)}</td>
+                  </tr>
+                ))
+              }
             </tbody>
           </table>
           {/* <nav>

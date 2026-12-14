@@ -1,0 +1,97 @@
+.Admin_NoticePage_Wrap {
+  padding-left: 10%;
+  width: 90%;
+  text-align: center;
+  margin: 50px 0px 20px 0px;
+}
+.Admin_NoticePage_Wrap > h1 {
+  font-size: 40px;
+  font-weight: bold;
+}
+.Admin_NoticePage_Wrap > .table_top {
+  width: 80%;
+  margin: 10px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.Admin_NoticePage_Wrap > .table_top > input {
+  width: 300px;
+  height: 40px;
+}
+.Admin_NoticePage_Wrap > .table_top > button {
+  width: 200px;
+  height: 50px;
+  font-size: 20px;
+  font-weight: bold;
+  background: #E63238;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.Admin_NoticePage_Wrap > table {
+  width: 80%;
+  margin: 50px auto 50px auto;
+}
+.Admin_NoticePage_Wrap > table > caption {
+  display: none;
+}
+.Admin_NoticePage_Wrap > table > thead {
+  border: 1px solid #333;
+}
+.Admin_NoticePage_Wrap > table > thead > tr > th {
+  height: 40px;
+  line-height: 40px;
+  background: #333;
+  color: #fff;
+  border-left: 1px solid #fff;
+  box-sizing: border-box;
+}
+.Admin_NoticePage_Wrap > table > thead > tr > th:first-child {
+  width: 5%;
+  border-left: 1px solid #333;
+}
+.Admin_NoticePage_Wrap > table > thead > tr > th:nth-of-type(2) {
+  width: 10%;
+}
+.Admin_NoticePage_Wrap > table > thead > tr > th:nth-of-type(3) {
+  width: 60%;
+}
+.Admin_NoticePage_Wrap > table > thead > tr > th:nth-of-type(4) {
+  width: 15%;
+}
+.Admin_NoticePage_Wrap > table > thead > tr > th:last-of-type {
+  width: 10%;
+  border-right: 1px solid #333;
+}
+.Admin_NoticePage_Wrap > table > tbody {
+  border: 1px solid #333;
+  box-sizing: border-box;
+}
+.Admin_NoticePage_Wrap > table > tbody > tr > td {
+  height: 40px;
+  line-height: 40px;
+  border: 1px solid #000;
+}
+.Admin_NoticePage_Wrap > table > tbody > tr > td > .btn {
+  height: 30px;
+  line-height: 30px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.notice_update_btn {
+  background: #333;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.notice_delete_btn {
+  background-color: #E63238;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+}/*# sourceMappingURL=AdminNotice.css.map */

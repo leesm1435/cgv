@@ -9,10 +9,16 @@
   text-align: center;
 }
 .sideNav > ul > li > a {
+  display: block;
   color: #fff;
   text-decoration: none;
   line-height: 50px;
+  transition: 0.3s;
 }
-.sideNav > ul li:first-child {
+.sideNav > ul > li > a:hover {
+  background: #333;
+}
+.sideNav > ul > li > a.active {
   background: #E63238;
+  font-weight: bold;
 }/*# sourceMappingURL=AdminNav.css.map */

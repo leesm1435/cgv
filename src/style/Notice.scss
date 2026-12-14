@@ -1,67 +1,187 @@
+
 @charset "utf-8";
 
+.noticeWrap {
+  width: 1200px;
+  margin: 0 auto;
+  padding: 100px 0px 50px 0px;
 
-@mixin testbox($c){
-  border: 3px dotted black;
-  background-color: $c;
-}
-.noticeWrap{
-  width: 100%;
-  padding: 20px 0 100px 0;
-  h2{
-    width: 1200px;
-    margin: 0 auto;
-    font-size: 30px;
+  > h2 {
+    font-size: 2.5rem;
     font-weight: bold;
-    line-height: 90px
-  }
-  .noticeTable{
-    margin: 0 auto;
-    width: 1200px;
-    table-layout: fixed;
-    border-collapse: collapse;
-    position: relative;    
-    th:nth-child(1) {
-      border: 1px;
-      width: 50px;
-    } 
-    th:nth-child(2) {
-      text-indent: 50px;
-      width: auto; 
-    }
-    th:nth-child(3) {
-      width: 150px;
-    }
-    th:nth-child(4) {
-      width: 150px;
-    }
-    .noticeTableHead{
+    display: inline-block;
+  } //h2
 
-      tr:first-child{
-        background-color: #333;
-        line-height: 60px;
-        height: 60px;
-      }
-    }
-    .noticeTableBody{
-      tr{
-        border: 1px solid #3333335b;
-        height: 60px;
-        line-height: 60px;
-        font-weight: 400;
-        th:nth-child(2){
-          text-align: left;
-          font-weight: 500;
-        }
-        &:nth-child(2n){
-          background-color: #999;
-        }
-        &:nth-child(2n+1){
-          background-color: #999999ab;
-        }
-      }
-    }
+  > input[type=search] {
+    float: right;
+    width: 300px;
+    height: 50px;
+  } //input
 
-  }/////////테이블 서식
-  
-}////////묶음서식
+  > .noticeTable {
+    margin-top: 20px;
+    width: 100%;
+    text-align: center;
+
+    > thead {
+      background: #333;
+      color: #fff;
+      height: 40px;
+      line-height: 40px;
+      font-size: 1.25rem;
+      font-weight: 500;
+
+      > tr {
+        > th {
+          border-left: 1px solid #fff;
+
+          &:first-of-type {
+            border-left: 1px solid #333;
+          } //first-of-type
+
+          &:last-of-type {
+            border-right: 1px solid #333;
+          } //last-of-type
+        } //th
+      } //tr
+    } //thead
+
+    > tbody {
+      > tr {
+        height: 35px;
+        line-height: 35px;
+        border: 1px solid #333;
+
+        > td {
+          border: 1px solid #333;
+
+          > a {
+            display: block;
+            text-decoration: none;
+            color: #333;
+          } //a
+        } //td
+      } //tr
+    } //tbody
+  } //noticeTable
+} //noticeWrap
+
+
+/* 태블릿 1024px ~ 768px */
+@media screen and (max-width: 1024px) and (min-width: 768px) {
+  .noticeWrap {
+    width: 90%;
+    padding: 80px 0 40px;
+
+    > h2 {
+      font-size: 2rem;
+    } //h2
+
+    > input[type=search] {
+      width: 250px;
+      height: 45px;
+    } //input
+
+    > .noticeTable {
+      margin-top: 20px;
+      font-size: 0.875rem;
+
+      > thead {
+        font-size: 1.0625rem;
+        height: 40px;
+        line-height: 40px;
+      } //thead
+
+      > tbody {
+        > tr {
+          height: 40px;
+          line-height: 40px;
+        } //tr
+      } //tbody
+    } //noticeTable
+  } //noticeWrap
+} //tablet
+
+
+/* 모바일 767px 이하 */
+@media screen and (max-width: 767px) {
+  .noticeWrap {
+    width: 92%;
+    padding: 10px 0 30px;
+
+    > h2 {
+      font-size: 1.375rem;
+      font-weight: bold;
+      display: block;
+      text-align: center;
+      margin-bottom: 15px;
+    } //h2
+
+    > input[type=search] {
+      display: none;
+    } //input
+
+    > .noticeTable {
+      margin-top: 0;
+      width: 100%;
+      text-align: left;
+      border-collapse: collapse;
+
+      > thead {
+        display: none;
+      } //thead
+
+      > tbody {
+        > tr {
+          display: block;
+          height: auto;
+          line-height: normal;
+          border: none;
+          border-bottom: 1px solid #ddd;
+          padding: 13px 0 12px;
+
+          > td {
+            display: none;
+            border: none;
+            padding: 0;
+
+            // 공지사항 제목
+            &:nth-child(2) {
+              display: block;
+              width: 100%;
+              font-size: 0.75rem;
+              font-weight: bold;
+              line-height: 1.5rem;
+              white-space: nowrap;
+              overflow: hidden;
+              text-overflow: ellipsis;
+
+              > a {
+                display: block;
+                color: #222;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+              } //a
+            } //nth-child(2)
+
+            // 작성자 숨기기
+            &:nth-child(3) {
+              display: none;
+            } //nth-child(3)
+
+            // 작성일 표시
+            &:nth-child(4) {
+              display: block;
+              width: 100%;
+              font-size: 0.625rem;
+              color: #888;
+              line-height: 1rem;
+              margin-top: 2px;
+            } //nth-child(4)
+          } //td
+        } //tr
+      } //tbody
+    } //noticeTable
+  } //noticeWrap
+} //mobile

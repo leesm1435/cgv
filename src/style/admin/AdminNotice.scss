@@ -1,0 +1,109 @@
+@charset "utf-8";
+
+.Admin_NoticePage_Wrap{
+  padding-left: 10%;
+  width: 90%;
+  text-align: center;
+  margin: 50px 0px 20px 0px;
+  > h1 {
+    font-size: 40px;
+    font-weight: bold;
+  } // h1
+
+  > .table_top {
+    width: 80%;
+    margin: 10px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    > input {
+      width: 300px; height: 40px;
+    } // input
+
+    > button {
+      width: 200px; height: 50px;
+      font-size: 20px;
+      font-weight: bold;
+      background: #E63238;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    } //button
+  } //table_top
+
+  > table {
+    width: 80%;
+    margin: 50px auto 50px auto;
+    > caption {display: none;} //caption
+    > thead {
+      border: 1px solid #333;
+      > tr {
+
+        > th {
+          height: 40px;
+          line-height: 40px;
+          background: #333;
+          color: #fff;
+          border-left: 1px solid #fff; 
+          box-sizing: border-box;
+          &:first-child {
+            width: 5%;
+            border-left: 1px solid #333;
+          } //first-child
+
+          &:nth-of-type(2) {
+            width: 10%;
+          } //nth-of-type(2)
+
+          &:nth-of-type(3) {
+            width: 60%;
+          } // nth-of-type(3)
+          &:nth-of-type(4) {
+            width: 15%;
+          } // nth-of-type(4)
+
+          &:last-of-type {
+            width: 10%;
+            border-right: 1px solid #333;
+          }
+        } //th
+      } //tr
+    } // thead
+
+    > tbody {
+      border: 1px solid #333;
+      box-sizing: border-box;
+      > tr {
+
+        > td {
+          height: 40px;
+          line-height: 40px;
+          border: 1px solid #000;
+
+          > .btn {
+            height: 30px;
+            line-height: 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+          }
+        } // td
+      } //tr
+    } //tbody
+  } // table
+} // Admin_NoticePage_Wrap
+
+.notice_update_btn {
+  background: #333;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+}
+.notice_delete_btn {
+  background-color: #E63238;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+}
