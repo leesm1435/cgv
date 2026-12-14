@@ -16,14 +16,14 @@ function MovieList() {
             <input type="search" placeholder='영화제목' className='movie_search'/>
             <button type='button' className='search_button'><FontAwesomeIcon icon={faMagnifyingGlass} /></button>
           </div>
-          <Link to="/" className='plus_Movie'>신규 작품 등록</Link>
+          <Link to="/admin/adminmovieadd" className='plus_Movie'>신규 작품 등록</Link>
         </div>
         <ul className="admin-movie-list">
           {dummy.map((movie) => (
             <li key={movie.id} className="movie-card">
                 <img src={`${process.env.PUBLIC_URL}/images/${movie.poster}`} alt={movie.title} />
-                <button type="button" className="btn-edit">수정</button>
-                <button type="button" className="btn-delete">삭제</button>
+                <Link to="/admin" className="btn-edit">수정</Link>
+                <Link to="/admin" className="btn-delete">삭제</Link>
             </li>
           ))}
         </ul>
