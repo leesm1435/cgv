@@ -1,53 +1,146 @@
+@charset "UTF-8";
 .noticeWrap {
-  width: 100%;
-  padding: 20px 0 100px 0;
-}
-.noticeWrap h2 {
   width: 1200px;
   margin: 0 auto;
-  font-size: 30px;
+  padding: 100px 0px 50px 0px;
+}
+.noticeWrap > h2 {
+  font-size: 2.5rem;
   font-weight: bold;
-  line-height: 90px;
+  display: inline-block;
 }
-.noticeWrap .noticeTable {
-  margin: 0 auto;
-  width: 1200px;
-  table-layout: fixed;
-  border-collapse: collapse;
-  position: relative;
+.noticeWrap > input[type=search] {
+  float: right;
+  width: 300px;
+  height: 50px;
 }
-.noticeWrap .noticeTable th:nth-child(1) {
-  border: 1px;
-  width: 50px;
+.noticeWrap > .noticeTable {
+  margin-top: 20px;
+  width: 100%;
+  text-align: center;
 }
-.noticeWrap .noticeTable th:nth-child(2) {
-  text-indent: 50px;
-  width: auto;
-}
-.noticeWrap .noticeTable th:nth-child(3) {
-  width: 150px;
-}
-.noticeWrap .noticeTable th:nth-child(4) {
-  width: 150px;
-}
-.noticeWrap .noticeTable .noticeTableHead tr:first-child {
-  background-color: #333;
-  line-height: 60px;
-  height: 60px;
-}
-.noticeWrap .noticeTable .noticeTableBody tr {
-  border: 1px solid rgba(51, 51, 51, 0.3568627451);
-  height: 60px;
-  line-height: 60px;
-  font-weight: 400;
-}
-.noticeWrap .noticeTable .noticeTableBody tr th:nth-child(2) {
-  text-align: left;
+.noticeWrap > .noticeTable > thead {
+  background: #333;
+  color: #fff;
+  height: 40px;
+  line-height: 40px;
+  font-size: 1.25rem;
   font-weight: 500;
 }
-.noticeWrap .noticeTable .noticeTableBody tr:nth-child(2n) {
-  background-color: #999;
+.noticeWrap > .noticeTable > thead > tr > th {
+  border-left: 1px solid #fff;
 }
-.noticeWrap .noticeTable .noticeTableBody tr:nth-child(2n+1) {
-  background-color: rgba(153, 153, 153, 0.6705882353);
+.noticeWrap > .noticeTable > thead > tr > th:first-of-type {
+  border-left: 1px solid #333;
+}
+.noticeWrap > .noticeTable > thead > tr > th:last-of-type {
+  border-right: 1px solid #333;
+}
+.noticeWrap > .noticeTable > tbody > tr {
+  height: 35px;
+  line-height: 35px;
+  border: 1px solid #333;
+}
+.noticeWrap > .noticeTable > tbody > tr > td {
+  border: 1px solid #333;
+}
+.noticeWrap > .noticeTable > tbody > tr > td > a {
+  display: block;
+  text-decoration: none;
+  color: #333;
+}
+
+/* 태블릿 1024px ~ 768px */
+@media screen and (max-width: 1024px) and (min-width: 768px) {
+  .noticeWrap {
+    width: 90%;
+    padding: 80px 0 40px;
+  }
+  .noticeWrap > h2 {
+    font-size: 2rem;
+  }
+  .noticeWrap > input[type=search] {
+    width: 250px;
+    height: 45px;
+  }
+  .noticeWrap > .noticeTable {
+    margin-top: 20px;
+    font-size: 0.875rem;
+  }
+  .noticeWrap > .noticeTable > thead {
+    font-size: 1.0625rem;
+    height: 40px;
+    line-height: 40px;
+  }
+  .noticeWrap > .noticeTable > tbody > tr {
+    height: 40px;
+    line-height: 40px;
+  }
+}
+/* 모바일 767px 이하 */
+@media screen and (max-width: 767px) {
+  .noticeWrap {
+    width: 92%;
+    padding: 10px 0 30px;
+  }
+  .noticeWrap > h2 {
+    font-size: 1.375rem;
+    font-weight: bold;
+    display: block;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+  .noticeWrap > input[type=search] {
+    display: none;
+  }
+  .noticeWrap > .noticeTable {
+    margin-top: 0;
+    width: 100%;
+    text-align: left;
+    border-collapse: collapse;
+  }
+  .noticeWrap > .noticeTable > thead {
+    display: none;
+  }
+  .noticeWrap > .noticeTable > tbody > tr {
+    display: block;
+    height: auto;
+    line-height: normal;
+    border: none;
+    border-bottom: 1px solid #ddd;
+    padding: 13px 0 12px;
+  }
+  .noticeWrap > .noticeTable > tbody > tr > td {
+    display: none;
+    border: none;
+    padding: 0;
+  }
+  .noticeWrap > .noticeTable > tbody > tr > td:nth-child(2) {
+    display: block;
+    width: 100%;
+    font-size: 0.75rem;
+    font-weight: bold;
+    line-height: 1.5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .noticeWrap > .noticeTable > tbody > tr > td:nth-child(2) > a {
+    display: block;
+    color: #222;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .noticeWrap > .noticeTable > tbody > tr > td:nth-child(3) {
+    display: none;
+  }
+  .noticeWrap > .noticeTable > tbody > tr > td:nth-child(4) {
+    display: block;
+    width: 100%;
+    font-size: 0.625rem;
+    color: #888;
+    line-height: 1rem;
+    margin-top: 2px;
+  }
 }/*# sourceMappingURL=Notice.css.map */
