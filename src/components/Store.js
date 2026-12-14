@@ -50,6 +50,7 @@ function Store() {
     }
   ];
 
+  
   // 상품 목록 출력 함수
   const renderStores = (isDuplicate = false) => (
     stores.map((item) => (

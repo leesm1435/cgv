@@ -31,6 +31,7 @@ import AdminLogin from './components/admin/AdminLogin';
 import AdminRequest from './components/admin/AdminRequest';
 import MovieManage from './components/admin/MovieManage';
 import TheaterManage from './components/admin/TheaterManage';
+import Nav from './components/admin/Nav';
 
 
 // 사용자 레이아웃
