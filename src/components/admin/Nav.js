@@ -10,8 +10,8 @@ function Nav() {
       <nav className='sideNav'>
         <ul>
           <li><Link to="/">영화관리</Link></li>
-          <li><Link to="/theatersManage">극장관리</Link></li>
-          <li><Link to="/noticeManage">공지사항</Link></li>
+          <li><Link to="/admin/theaterManage">극장관리</Link></li>
+          <li><Link to="/admin/noticeManage">공지사항</Link></li>
         </ul>
       </nav>
     </>
