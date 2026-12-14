@@ -129,7 +129,7 @@
         border: 0;
         border-radius: 5px;
 
-        background: #e71a0f;
+        background: var(--main-color);
         color: #fff;
 
         font-size: 16px;
@@ -149,8 +149,8 @@
 
   // 하단 바로가기 버튼
   .M_MC_QuickBtn {
-    width: 82%;
-    max-width: 1100px;
+    box-sizing: border-box;
+    width: calc(min(90%, 1200px) - 8%);
     height: 50px;
 
     margin: 15px auto 0;
@@ -254,7 +254,7 @@
     }
 
     .M_MC_QuickBtn {
-      width: 88%;
+      width: calc(min(94%, 1200px) - 6%);
 
       li {
         a {
@@ -380,14 +380,14 @@
       // 현재 선택된 페이지
       .swiper-pagination-bullet-active {
         width: 45px;
-        background: #e71a0f;
+        background: var(--main-color);
         opacity: 1;
       }
     }
 
     // 하단 바로가기 버튼
     .M_MC_QuickBtn {
-      width: 92%;
+      width: min(350px, calc(73.6% - 16px));
       height: 45px;
       margin-top: 15px;
 

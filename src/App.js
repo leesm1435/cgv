@@ -1,6 +1,7 @@
 
 import './App.css';
 import './style/Reset.css';
+import './style/common.css';
 
 import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom';
 

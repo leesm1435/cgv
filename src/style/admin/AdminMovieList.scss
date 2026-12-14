@@ -45,7 +45,7 @@
     width: 200px; height: 50px;
     text-decoration: none; 
     font-size: 20px;
-    color: #fff; background: #E63238; 
+    color: #fff; background: var(--main-color); 
     border-radius: 5px;}
   .admin-movie-list{ //ul
     width: 244px; height: 430px;
@@ -58,7 +58,7 @@
           width: 100%;
         }
       .btn-edit{background: #1f1f1f; @include btn; margin-right: 20px;}
-      .btn-delete{background: #E63238;  @include btn;}
+      .btn-delete{background: var(--main-color);  @include btn;}
       }
     }
   }

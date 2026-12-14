@@ -11,7 +11,7 @@ function TheaterManage() {
 
   const loadData=()=>{
     axios
-    .get('http://localhost:9070/theater')
+    .get('http://localhost:1234/theater')
     
     .then(res=>{setTData(res.data)})
     .catch(err=>console.log(err))
@@ -20,13 +20,25 @@ function TheaterManage() {
     loadData()
   },[])
 
+
+  const delData=(id)=>{
+    if(window.confirm('정말로 삭제하시겠습니까?')){
+      axios.delete(`http://localhost:1234/theater/${id}`)
+      .then(()=>{
+        alert('삭제가 성공적으로 되었습니다.')
+        loadData()
+      })
+      .catch((err)=>{console.log(err)})
+    }
+
+  }
   return (
     <div className='AdminTheaters'>
       <div className="wrap">
         <div className="search">
           <input type="search" />
         </div>
-        <Link to='' className="newTheater">
+        <Link to='/admin/theaterinput' className="newTheater">
           신규 극장 추가하기
         
         </Link>
@@ -46,7 +58,7 @@ function TheaterManage() {
           </tr>
         </thead>
         <tbody>
-          {tData.slice(0,25).map((item)=>(
+          {tData.slice(0,100).map((item)=>(
             <tr key={item.THEATER_ID}>
               <th>{item.THEATER_NO}</th>
               <th>{item.region}</th>
@@ -57,7 +69,7 @@ function TheaterManage() {
               <th>{item.TOTAL_HALLS}</th>
               <th className='ATbuttons'>
                 <button>수정</button>
-                <button>삭제</button>
+                <button onClick={()=>delData(item.THEATER_ID)}>삭제</button>
               </th>
             </tr>
           ))}

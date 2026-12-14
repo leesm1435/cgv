@@ -3,22 +3,53 @@
   justify-content: space-around;
   width: 1200px;
   height: 50px;
-  margin: 50px auto;
+  margin: var(--tab-space-top) auto var(--tab-space-bottom);
 }
 .MoviesTab > li {
   box-sizing: border-box;
   background-color: rgb(243, 237, 237);
   border: 3px dotted blueviolet;
   text-align: center;
-  border: 1px solid #333;
+  border: 1px solid transparent;
   align-items: center;
   width: 100%;
   display: block;
 }
 .MoviesTab a {
-  line-height: 10px;
+  display: block;
+  line-height: 48px;
   color: #333;
-  width: 20%;
+  width: 100%;
+}
+
+.MoviesTab > li:first-child {
+  box-shadow: inset 0 0 0 1px var(--tab-border-color);
+}
+
+@media screen and (min-width: 1025px) {
+  .MoviesTab {
+    justify-content: center;
+    border-bottom: 1px solid #ccc;
+  }
+  .MoviesTab > li {
+    border: none;
+    background: none;
+  }
+  .MoviesTab > li:first-child {
+    background: var(--main-color);
+  }
+  .MoviesTab > li:first-child > a {
+    color: #fff;
+  }
+  .MoviesTab > li > a {
+    line-height: 50px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #191919;
+  }
+  .MoviesTab > li:not(:first-child):hover > a {
+    color: var(--main-color);
+  }
 }
 
 .seeMore {
@@ -112,15 +143,20 @@
   text-align: center;
   font-size: 14px;
   font-weight: bold;
-  color: #E63238;
-  border: 1px solid #E63238;
+  color: var(--main-color);
+  background-color: #fff;
+  border: 1px solid var(--main-color);
 }
 .Movies .MoviesUl .movieBlock .movieButtonWrap .Reservebutton {
-  border-radius: 3px;
+  border-radius: 5px;
   width: 70%;
   height: 30px;
   border: none;
-  background-color: #E63238;
+  background-color: var(--main-color);
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
 }
 .Movies .MoviesUl .movieBlock .del_btn {
   visibility: hidden;
@@ -142,24 +178,20 @@
   }
   .Movies .MoviesTab {
     width: 80vw;
-    height: 40px;
-    background-color: red;
-    border: 3px dotted blueviolet;
+    height: 50px;
     display: flex;
     justify-content: flex-start;
   }
   .Movies .MoviesTab > li {
     margin-right: 10px;
     width: 100px;
-    height: 40px;
+    height: 50px;
     border-radius: 25px;
   }
   .Movies .MoviesTab > li > a {
-    line-height: 30px;
+    line-height: 48px;
   }
   .Movies .MoviesUl {
-    background-color: red;
-    border: 3px dotted blueviolet;
     display: grid;
     grid-template-columns: repeat(3, 250px);
     width: 100%;
@@ -202,18 +234,18 @@
   .Movies .MoviesTab {
     margin-left: 0;
     width: 500px;
-    height: 40px;
+    height: 50px;
     display: flex;
     justify-content: flex-start;
   }
   .Movies .MoviesTab > li {
     margin-right: 10px;
     width: 100px;
-    height: 40px;
+    height: 50px;
     border-radius: 25px;
   }
   .Movies .MoviesTab > li > a {
-    line-height: 30px;
+    line-height: 48px;
   }
   .Movies .MoviesUl {
     display: grid;

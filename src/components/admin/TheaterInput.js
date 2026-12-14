@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from 'react'
 import '../../style/admin/AdminTheaters.css'
 import axios from 'axios'
+import { Link } from 'react-router-dom'
 
 function TheaterInput() {
   const [regions, setRegions] = useState([])
   const uniqueRegions = [...new Set(regions.map((r)=> r.region))]
   const loadData = ()=>{
     axios
-    .get('http://localhost:9070/theater')
+    .get('http://localhost:1234/theater')
     .then(res=>{setRegions(res.data)})
     .catch(err=>{console.log(err)})
   }
@@ -16,7 +17,9 @@ function TheaterInput() {
   },[])
   const [item, setItem] = useState('')
   return (
-    <div className='TheaterInput'>
+    <form method='post' className='TheaterInput'>
+      <Link to={'/admin/theatermanage'}>뒤로가기</Link>
+      <legend>신규 극장 등록</legend>
       <div className="inputHolder">
         <label htmlFor="regions">지역</label>
         <select name="region" id="regions">
@@ -40,7 +43,8 @@ function TheaterInput() {
         <label htmlFor="theaterPNum">전화번호</label>
         <input type="text" id='theaterPNum' />
       </div>
-    </div>
+      <button type='submit'>등록</button>
+    </form>
   )
 }
 

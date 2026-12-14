@@ -33,7 +33,7 @@
     width: 200px; height: 50px;
     text-decoration: none; 
     font-size: 20px;
-    color: #fff; background: #E63238; 
+    color: #fff; background: var(--main-color); 
     border-radius: 5px;}
   }
   table, tr, th, td{
@@ -88,5 +88,61 @@
 
 ///////////////// 입력 서식 start
 .TheaterInput{
-  padding-left: 10%;
+  margin-left: 10%;
+  height: 100vh;
+  >a{
+    display: block;
+    padding-top: 30px;
+    width: 600px;
+    margin: 0 auto;
+    // @include testbox(orange);
+  }
+  .inputHolder{
+    margin: 10px auto;
+    width:600px;
+    label{
+      width: 20%;
+      height: 30px;
+    }
+    input, select{
+      text-indent: 10px;
+      width: 600px;
+      height: 30px;
+      padding: 0;
+      border: 1px solid #999;
+      margin: 5px 0;
+    }
+    select{
+      text-indent: 0;
+      text-align: center;
+      width: 602px;
+      font-size: 18px;
+      font-weight: 500;
+      height: 32px;
+      option:first-child{
+        display: none;
+      }
+      option{
+        font-size: 20px;
+      }
+    }
+  }
+  legend{
+    width: 600px;
+    padding: 30px 0 30px 0;
+    margin: 0 auto;
+    font-size: 24px;
+    font-weight: bold;
+  }
+  button[type=submit]{
+    // @include testbox(red);
+    display: block;
+    width: 600px;
+    height: 30px;
+    color: #fff;
+    border: none;
+    background-color: var(--main-color);
+    margin: 15px auto;
+    cursor: pointer;
+  }
 }

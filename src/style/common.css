@@ -1,1 +1,31 @@
-/*# sourceMappingURL=common.css.map */
+:root {
+  --main-color: #E63238;
+  --tab-border-color: #dfdfdf;
+  --tab-space-top: 100px;
+  --tab-space-bottom: 40px;
+  --section-space: 120px;
+  --title-space: 60px;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --tab-space-top: 70px;
+    --tab-space-bottom: 30px;
+    --section-space: 80px;
+    --title-space: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --tab-space-top: 40px;
+    --tab-space-bottom: 20px;
+    --section-space: 50px;
+    --title-space: 24px;
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}/*# sourceMappingURL=common.css.map */

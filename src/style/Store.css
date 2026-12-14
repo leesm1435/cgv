@@ -1,6 +1,6 @@
 .M_MC_Store {
   width: 100%;
-  padding: 150px 0;
+  padding: var(--section-space) 0 0;
   background: #fff;
 }
 .M_MC_Store .M_MC_Store_inner {
@@ -9,6 +9,7 @@
 }
 .M_MC_Store .M_MC_Store_inner h2 {
   font-size: 60px;
+  margin-bottom: 0;
   font-weight: bold;
   color: #191919;
 }
@@ -27,7 +28,7 @@
   flex-shrink: 0;
   gap: 30px;
   padding-right: 30px;
-  margin: 100px 0 50px 0;
+  margin: var(--title-space) 0;
   box-sizing: border-box;
 }
 .M_MC_Store .M_MC_Store_inner .Store_marquee .Store_track .Store_group li {
@@ -79,7 +80,7 @@
 .M_MC_Store .M_MC_Store_inner button {
   width: 100%;
   height: 60px;
-  background: #E63238;
+  background: var(--main-color);
   border-radius: 10px;
   color: #fff;
   font-size: 20px;
@@ -88,15 +89,15 @@
 }
 .M_MC_Store .M_MC_Store_inner button:hover {
   background: #fff;
-  border: 1px solid #E63238;
-  color: #E63238;
+  border: 1px solid var(--main-color);
+  color: var(--main-color);
   cursor: pointer;
 }
 .M_MC_Store .M_MC_Store_inner .Store_banner {
   display: block;
   width: 1000px;
   height: 200px;
-  margin: 80px auto;
+  margin: var(--title-space) auto 0;
 }
 .M_MC_Store .M_MC_Store_inner .Store_banner img {
   width: 100%;
@@ -112,7 +113,7 @@
 }
 @media screen and (min-width: 768px) and (max-width: 1024px) {
   .M_MC_Store {
-    padding: 150px 0;
+    padding: var(--section-space) 0 0;
   }
   .M_MC_Store .M_MC_Store_inner {
     width: 96%;
@@ -139,7 +140,7 @@
 @media screen and (max-width: 767px) {
   .M_MC_Store {
     width: 100%;
-    padding: 50px 0;
+    padding: var(--section-space) 0 0;
     overflow: hidden;
   }
   .M_MC_Store .M_MC_Store_inner {
@@ -158,7 +159,7 @@
   .M_MC_Store .M_MC_Store_inner .Store_marquee .Store_track .Store_group {
     gap: 15px;
     padding-right: 15px;
-    margin: 60px 0 40px 0;
+    margin: var(--title-space) 0;
   }
   .M_MC_Store .M_MC_Store_inner .Store_marquee .Store_track .Store_group li {
     width: 30vw;
@@ -202,7 +203,7 @@
   .M_MC_Store .M_MC_Store_inner .Store_banner {
     width: 96%;
     height: auto;
-    margin: 30px auto;
+    margin: var(--title-space) auto 0;
   }
   .M_MC_Store .M_MC_Store_inner .Store_banner img {
     width: 100%;

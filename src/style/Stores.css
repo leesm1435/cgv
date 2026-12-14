@@ -1,6 +1,6 @@
 .stores_page {
   width: 100%;
-  padding: 100px 0;
+  padding: var(--tab-space-top) 0 100px;
   background: #fff;
 }
 .stores_page > h1 {
@@ -22,28 +22,30 @@
 .stores_page > .storesPage_wrap > .storesPage_top > ul > li {
   width: 33.333%;
   text-align: center;
+  height: 50px;
   list-style: none;
 }
 .stores_page > .storesPage_wrap > .storesPage_top > ul > li:first-child {
-  background: #E63238;
+  background: var(--main-color);
+  box-shadow: inset 0 0 0 1px var(--tab-border-color);
 }
 .stores_page > .storesPage_wrap > .storesPage_top > ul > li:first-child > a {
   color: #fff;
 }
 .stores_page > .storesPage_wrap > .storesPage_top > ul > li > a {
   display: block;
-  padding: 20px 0;
+  line-height: 50px;
   font-size: 18px;
   font-weight: bold;
   color: #191919;
 }
 .stores_page > .storesPage_wrap > .storesPage_top > ul > li:not(:first-child):hover > a {
-  color: #E63238;
+  color: var(--main-color);
 }
 .stores_page > .storesPage_wrap > .storesPage_top > .storesPage_banner {
   display: block;
   width: 100%;
-  margin: 40px 0;
+  margin: var(--tab-space-bottom) 0;
 }
 .stores_page > .storesPage_wrap > .storesPage_top > .storesPage_banner > img {
   width: 100%;
@@ -52,7 +54,7 @@
 .stores_page > .storesPage_wrap > .storesPage_top > .storesPage_mbanner {
   display: none;
   width: 100%;
-  margin: 40px 0;
+  margin: var(--tab-space-bottom) 0;
 }
 .stores_page > .storesPage_wrap > .storesPage_top > .storesPage_mbanner > img {
   width: 100%;
@@ -70,7 +72,7 @@
   width: 100%;
   height: 60px;
   margin-top: 50px;
-  background: #E63238;
+  background: var(--main-color);
   border-radius: 10px;
   color: #fff;
   font-size: 20px;
@@ -80,17 +82,16 @@
 
 @media (min-width: 768px) and (max-width: 1024px) {
   .stores_page {
-    padding: 70px 0;
+    padding: var(--tab-space-top) 0 70px;
   }
   .stores_page > .storesPage_wrap {
     width: 94%;
   }
   .stores_page > .storesPage_wrap > .storesPage_top > ul > li > a {
     font-size: 1rem;
-    padding: 18px 0;
   }
   .stores_page > .storesPage_wrap > .storesPage_top > .storesPage_banner {
-    margin: 30px 0;
+    margin: var(--tab-space-bottom) 0;
   }
   .stores_page > .storesPage_wrap > .storesPage_list {
     grid-template-columns: repeat(3, 1fr);
@@ -104,13 +105,12 @@
 }
 @media (max-width: 767px) {
   .stores_page {
-    padding: 40px 0;
+    padding: var(--tab-space-top) 0 40px;
   }
   .stores_page > .storesPage_wrap {
     width: 92%;
   }
   .stores_page > .storesPage_wrap > .storesPage_top > ul > li > a {
-    padding: 15px 0;
     font-size: 0.875rem;
   }
   .stores_page > .storesPage_wrap > .storesPage_top > .storesPage_banner {
@@ -118,7 +118,7 @@
   }
   .stores_page > .storesPage_wrap > .storesPage_top > .storesPage_mbanner {
     display: block;
-    margin: 20px 0;
+    margin: var(--tab-space-bottom) 0;
   }
   .stores_page > .storesPage_wrap > .storesPage_list {
     grid-template-columns: repeat(2, 1fr);

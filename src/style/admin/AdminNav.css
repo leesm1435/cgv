@@ -14,5 +14,5 @@
   line-height: 50px;
 }
 .sideNav > ul li:first-child {
-  background: #E63238;
+  background: var(--main-color);
 }/*# sourceMappingURL=AdminNav.css.map */

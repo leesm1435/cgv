@@ -1,12 +1,12 @@
 @media screen and (min-width: 1025px) {
   .theaters {
     min-height: 80vh;
-    padding-top: 80px;
+    padding-top: var(--tab-space-top);
     width: 100%;
   }
   .theaters > ul {
     width: 1200px;
-    height: 60px;
+    height: 50px;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
@@ -15,8 +15,8 @@
   .theaters > ul > li {
     cursor: pointer;
     width: 600px;
-    height: 57px;
-    border: 1.5px solid gray;
+    box-sizing: border-box;
+    height: 50px;
   }
   .theaters > ul > li > button, .theaters > ul > li > a {
     display: block;
@@ -24,11 +24,12 @@
     height: 100%;
     border: none;
     text-align: center;
-    line-height: 57px;
+    line-height: 50px;
   }
   .theaters > ul > li > a.active {
-    background: #e8313a;
+    background: var(--main-color);
     color: #fff;
+    box-shadow: inset 0 0 0 1px var(--tab-border-color);
   }
   .theatersAllWrap {
     width: 100%;
@@ -60,10 +61,10 @@
     transition: 0.2s;
   }
   .theatersAllWrap .theaterCity .theaterName > button:hover {
-    color: #e8313a;
+    color: var(--main-color);
   }
   .theatersAllWrap .theaterCity .theaterName.on > button {
-    background: #e8313a;
+    background: var(--main-color);
     color: #fff;
     font-weight: bold;
   }
@@ -88,7 +89,7 @@
     cursor: pointer;
   }
   .theatersAllWrap .theaterCity .theaterName .nameWrap > li:hover {
-    color: #e8313a;
+    color: var(--main-color);
     text-decoration: underline;
   }
   .specialTheatersWrap h2 {
@@ -156,13 +157,13 @@
 }
 @media screen and (min-width: 768px) and (max-width: 1024px) {
   .theaters {
-    padding-top: 80px;
+    padding-top: var(--tab-space-top);
     width: 100%;
   }
   .theaters > ul {
     width: 90%;
-    height: 60px;
-    margin: 0 auto;
+    height: 50px;
+    margin: 0 auto var(--tab-space-bottom);
     display: flex;
     justify-content: space-between;
     box-sizing: border-box;
@@ -170,8 +171,8 @@
   .theaters > ul > li {
     cursor: pointer;
     width: 50%;
-    height: 57px;
-    border: 1.5px solid gray;
+    box-sizing: border-box;
+    height: 50px;
   }
   .theaters > ul > li > a {
     display: block;
@@ -179,11 +180,12 @@
     height: 100%;
     border: none;
     text-align: center;
-    line-height: 57px;
+    line-height: 50px;
   }
   .theaters > ul > li > a.active {
-    background: #e8313a;
+    background: var(--main-color);
     color: #fff;
+    box-shadow: inset 0 0 0 1px var(--tab-border-color);
   }
   .theaters .theatersAllWrap {
     width: 100%;
@@ -219,7 +221,7 @@
     cursor: pointer;
   }
   .theaters .theatersAllWrap .theaterName.on > button {
-    background: #e8313a;
+    background: var(--main-color);
     color: #fff;
     font-weight: bold;
   }
@@ -310,18 +312,24 @@
 }
 @media screen and (max-width: 767px) {
   .theaters {
+    padding-top: var(--tab-space-top);
     width: 100%;
   }
   .theaters > ul {
+    margin-bottom: var(--tab-space-bottom);
     width: 100%;
     display: flex;
   }
   .theaters > ul > li {
     width: 50%;
-    height: 36px;
-    line-height: 36px;
+    box-sizing: border-box;
+    height: 50px;
+    line-height: 50px;
     text-align: center;
-    border: 1.6px solid black;
+  }
+  .theaters > ul > li > a.active {
+    display: block;
+    box-shadow: inset 0 0 0 1px var(--tab-border-color);
   }
   .theaters .theatersAllWrap {
     width: 100%;
@@ -344,7 +352,7 @@
     text-align: center;
     height: 30px;
     line-height: 30px;
-    background-color: #e8313a;
+    background-color: var(--main-color);
     border: 1px solid gray;
   }
   .theaters .theatersAllWrap .theaterCity .theaterName:last-child {
@@ -366,8 +374,8 @@
   }
   .theaters .theatersAllWrap .theaterCity .theaterName.on > button {
     background: #fff;
-    border: #e8313a;
-    color: #e8313a;
+    border: var(--main-color);
+    color: var(--main-color);
     font-weight: bold;
   }
   .theaters .theatersAllWrap .theaterCity .theaterName .nameWrap {

@@ -6,6 +6,7 @@ header {
   width: 100%;
   height: 90px;
   background-color: #000;
+  background: linear-gradient(to bottom, #000 0%, #000 35%, #222 100%);
   z-index: 1000;
 }
 header:has(.gnb > ul > li:hover)::after {
@@ -49,7 +50,7 @@ header > .gnb > ul > li {
   line-height: 100px;
 }
 header > .gnb > ul > li:hover > a {
-  color: #e63238;
+  color: var(--main-color);
 }
 header > .gnb > ul > li > a {
   display: block;
@@ -89,7 +90,7 @@ header > .gnb > ul > li > .sub > li > a {
   transition: 0.3s;
 }
 header > .gnb > ul > li > .sub > li > a:hover {
-  color: #e63238;
+  color: var(--main-color);
 }
 header > .gnb > ul > li:hover > .sub {
   height: 50px;
@@ -211,7 +212,7 @@ header > .iconBox > a {
   transition: 0.3s;
 }
 header > .iconBox > a:hover {
-  color: #e63238;
+  color: var(--main-color);
 }
 
 header > .iconBox > .menuBtn,
@@ -315,7 +316,7 @@ header > .sideMenu {
     width: 44px;
     border: none;
     border-radius: 3px;
-    background-color: #e63238;
+    background-color: var(--main-color);
     color: #fff;
     font-size: 16px;
     cursor: pointer;
@@ -404,7 +405,7 @@ header > .sideMenu {
     padding: 16px 0 0 16px;
   }
   header > .sideMenu > .panel > ul > li.on > .toggle {
-    color: #e63238;
+    color: var(--main-color);
   }
   header > .sideMenu > .panel > ul > li.on > .sub {
     display: block;
@@ -495,6 +496,16 @@ header > .sideMenu {
   header > .gnb > ul > li {
     height: 110px;
     line-height: 90px;
+  }
+  header > .gnb > ul > li:hover::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 4px;
+    right: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.1));
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
   }
   header > .gnb > ul > li > a {
     top: 18px;

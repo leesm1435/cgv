@@ -68,7 +68,7 @@
         width: 26px;
         height: 26px;
         cursor: pointer;        
-        accent-color: #E63238;
+        accent-color: var(--main-color);
       } // input
 
       > label {
@@ -88,7 +88,7 @@
       margin: 10px 0px 100px 0px;
       border: none;
       border-radius: 10px;
-      background: #E63238;
+      background: var(--main-color);
       color: #fff;
       font-size: 16px;
       font-weight: bold;
@@ -111,7 +111,7 @@
 
     > .NMP_backPage {
       display: block;
-      background: #E63238;
+      background: var(--main-color);
       padding: 10px 10px;
       color: #fff;
       border-radius: 5px;
@@ -175,7 +175,7 @@
             width: 26px;
             height: 26px;
             cursor: pointer;        
-            accent-color: #E63238;
+            accent-color: var(--main-color);
           } // input
 
           > label {
@@ -195,7 +195,7 @@
         margin: 40px 0px 100px 0px;
         border: none;
         border-radius: 10px;
-        background: #E63238;
+        background: var(--main-color);
         color: #fff;
         font-size: 16px;
         font-weight: bold;
@@ -218,7 +218,7 @@
 
     > .NMP_backPage {
       display: block;
-      background: #E63238;
+      background: var(--main-color);
       padding: 10px 10px;
       color: #fff;
       border-radius: 5px;
@@ -282,7 +282,7 @@
             width: 26px;
             height: 26px;
             cursor: pointer;        
-            accent-color: #E63238;
+            accent-color: var(--main-color);
           } // input
 
           > label {
@@ -302,7 +302,7 @@
         margin: 20px 0px 50px 0px;
         border: none;
         border-radius: 10px;
-        background: #E63238;
+        background: var(--main-color);
         color: #fff;
         font-size: 16px;
         font-weight: bold;

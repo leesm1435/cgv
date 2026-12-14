@@ -66,7 +66,7 @@
         margin-left: 15px;
         border: none;
         border-radius: 7px;
-        background-color: #e9363d;
+        background-color: var(--main-color);
         color: #fff;
         font-size: 16px;
         font-weight: bold;
@@ -98,7 +98,7 @@
           width: 18px;
           height: 18px;
           margin-right: 10px;
-          accent-color: #E63238;
+          accent-color: var(--main-color);
           cursor: pointer;
         } // input[type="checkbox"]
 
@@ -127,7 +127,7 @@
         margin-top: 25px;
         border: none;
         border-radius: 7px;
-        background-color: #E63238;
+        background-color: var(--main-color);
         color: #fff;
         font-size: 16px;
         font-weight: bold;
@@ -261,7 +261,7 @@
           vertical-align: top;
           border: none;
           border-radius: 7px;
-          background-color: #e9363d;
+          background-color: var(--main-color);
           color: #fff;
           font-size: 15px;
           font-weight: bold;
@@ -293,7 +293,7 @@
             width: 18px;
             height: 18px;
             margin-right: 10px;
-            accent-color: #E63238;
+            accent-color: var(--main-color);
             cursor: pointer;
             flex-shrink: 0;
           } // input[type="checkbox"]
@@ -324,7 +324,7 @@
           margin-top: 25px;
           border: none;
           border-radius: 7px;
-          background-color: #E63238;
+          background-color: var(--main-color);
           color: #fff;
           font-size: 16px;
           font-weight: bold;
@@ -456,7 +456,7 @@
           margin: 8px 0px 0px;
           border: none;
           border-radius: 7px;
-          background-color: #e9363d;
+          background-color: var(--main-color);
           color: #fff;
           font-size: 14px;
           font-weight: bold;
@@ -488,7 +488,7 @@
             width: 17px;
             height: 17px;
             margin-right: 8px;
-            accent-color: #E63238;
+            accent-color: var(--main-color);
             cursor: pointer;
             flex-shrink: 0;
           } // input[type="checkbox"]
@@ -524,7 +524,7 @@
           margin-top: 20px;
           border: none;
           border-radius: 7px;
-          background-color: #E63238;
+          background-color: var(--main-color);
           color: #fff;
           font-size: 15px;
           font-weight: bold;
