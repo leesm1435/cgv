@@ -18,9 +18,6 @@
 .sideNav > ul > li > a:hover {
   background: #333;
 }
-.sideNav > ul li:first-child {
-  background: var(--main-color);
-}
 .sideNav > ul > li > a.active {
   background: #E63238;
   font-weight: bold;

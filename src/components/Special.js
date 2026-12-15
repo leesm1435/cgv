@@ -2,6 +2,10 @@ import React from 'react'
 import '../style/Main.css'
 import { Link } from 'react-router-dom'
 function Special() {
+
+  // const [bigPic, setBigPic] = useState
+
+  
   return (
     <div>
       <section className='specialWrap'>
