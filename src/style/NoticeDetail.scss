@@ -1,0 +1,172 @@
+
+@charset "utf-8";
+
+// 공지사항 상세 페이지
+.NoticeDetail_wrap {
+  width: 1200px;
+  max-width: calc(100% - 40px);
+  margin: 0 auto;
+  padding: 100px 0 80px;
+
+  // 페이지 제목
+  > h1 {
+    display: none;
+  } // h1
+
+  // 공지사항 상단 영역
+  > .NoticeDetail_top {
+    padding: 25px 20px;
+    border-top: 2px solid #222;
+    border-bottom: 1px solid #ddd;
+
+    // 공지사항 제목
+    > h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #222;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    } // h2
+
+    // 번호, 등록일, 조회수
+    > .ND_top_inner {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      color: #777;
+      font-size: 0.875rem;
+
+      > span {
+        display: inline-block;
+      } // span
+    } // ND_top_inner
+  } // NoticeDetail_top
+
+  // 공지사항 내용
+  > .ND_content {
+    min-height: 300px;
+    padding: 40px 20px;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #444;
+    white-space: pre-wrap;
+    word-break: break-word;
+    border-bottom: 1px solid #ddd;
+  } // ND_content
+
+  // 목록 버튼
+  > button {
+    display: block;
+    width: 150px;
+    height: 50px;
+    margin: 40px auto 0;
+    border: 0;
+    border-radius: 4px;
+    background: var(--main-color);
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+  } // button
+} // NoticeDetail_wrap
+
+
+// 태블릿 (1024px ~ 768px)
+@media (max-width: 1024px) and (min-width: 768px) {
+  .NoticeDetail_wrap {
+    width: 100%;
+    max-width: calc(100% - 60px);
+    padding: 80px 0 60px;
+
+    // 페이지 제목
+    > h1 {
+      font-size: 1.75rem;
+      margin-bottom: 30px;
+    } // h1
+
+    // 공지사항 상단 영역
+    > .NoticeDetail_top {
+      padding: 22px 15px;
+
+      > h2 {
+        font-size: 1.375rem;
+      } // h2
+
+      > .ND_top_inner {
+        gap: 20px;
+        font-size: 0.875rem;
+      } // ND_top_inner
+    } // NoticeDetail_top
+
+    // 공지사항 내용
+    > .ND_content {
+      min-height: 280px;
+      padding: 35px 15px;
+      font-size: 0.9375rem;
+    } // ND_content
+
+    // 목록 버튼
+    > button {
+      width: 140px;
+      height: 48px;
+      margin-top: 35px;
+    } // button
+  } // NoticeDetail_wrap
+} // 태블릿 미디어쿼리
+
+
+// 모바일 (767px 이하)
+@media (max-width: 767px) {
+  .NoticeDetail_wrap {
+    width: 100%;
+    max-width: calc(100% - 30px);
+    padding: 50px 0 40px;
+
+    // 페이지 제목
+    > h1 {
+      font-size: 1.5rem;
+      margin-bottom: 25px;
+    } // h1
+
+    // 공지사항 상단 영역
+    > .NoticeDetail_top {
+      padding: 18px 10px;
+
+      // 공지사항 제목
+      > h2 {
+        font-size: 1.125rem;
+        margin-bottom: 15px;
+        line-height: 1.5;
+      } // h2
+
+      // 번호, 등록일, 조회수
+      > .ND_top_inner {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 15px;
+        font-size: 0.875rem;
+
+        > span {
+          font-size: 0.875rem;
+        } // span
+      } // ND_top_inner
+    } // NoticeDetail_top
+
+    // 공지사항 내용
+    > .ND_content {
+      min-height: 250px;
+      padding: 25px 10px;
+      font-size: 0.875rem;
+      line-height: 1.7;
+    } // ND_content
+
+    // 목록 버튼
+    > button {
+      width: 100%;
+      max-width: 150px;
+      height: 45px;
+      margin-top: 25px;
+      font-size: 0.875rem;
+    } // button
+  } // NoticeDetail_wrap
+} // 모바일 미디어쿼리

@@ -38,7 +38,7 @@ function NoticeManage() {
         <h1>공지사항 관리 페이지</h1>
         <div className='table_top'>
           <input type='search' placeholder='검색어를 입력하세요. (번호, 내용)'/>
-          <button>신규 공지 등록</button>
+          <button onClick={() => navigate('/admin/noticeManage/createnotice')}>신규 공지 등록</button>
         </div>
         
         <table>
@@ -46,7 +46,6 @@ function NoticeManage() {
           <thead>
             <tr>
               <th>번호</th>
-              <th>작성자</th>
               <th>제목</th>
               <th>등록일</th>
               <th>관리</th>
@@ -58,7 +57,6 @@ function NoticeManage() {
               data.map((notice) => (
                 <tr key={notice.n_no}>
                   <td>{notice.n_no}</td>
-                  <td>{notice.n_writer}</td>
                   <td>{notice.n_title}</td>
                   <td>{notice.n_date.substring(0, 10)}</td>
                   <td>

@@ -263,7 +263,7 @@
     opacity: 1;
   }
   .MainContent .M_MC_QuickBtn {
-    width: min(350px, calc(73.6% - 16px));
+    width: min(350px, 73.6% - 16px);
     height: 45px;
     margin-top: 15px;
   }

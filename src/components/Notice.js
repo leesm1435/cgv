@@ -28,7 +28,6 @@ function Notice() {
               <tr>
                 <th>번호</th>
                 <th>제목</th>
-                <th>글쓴이</th>
                 <th>날짜</th>
               </tr>
             </thead>
@@ -39,11 +38,10 @@ function Notice() {
                   <tr key={notice.n_no}>
                     <td>{notice.n_no}</td>
                     <td>
-                      <Link to='/'>
+                      <Link to={`/notice/${notice.n_no}`}>
                         {notice.n_title}
                       </Link>
                     </td>
-                    <td>{notice.n_writer}</td>
                     <td>{notice.n_date.substring(0, 10)}</td>
                   </tr>
                 ))
