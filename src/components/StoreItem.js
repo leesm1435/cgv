@@ -7,11 +7,11 @@ function StoreItem({ item }) {
     <>
       <li>
         <Link to='/'>
-          <img src={`${process.env.PUBLIC_URL}${item.img}`} alt={item.name} />
+          <img src={`${process.env.PUBLIC_URL}${item.store_img}`} alt={item.store_name} />
           {item.best && <span>BEST</span>}
-          <p className='Stores_itemName'>{item.name}</p>
-          <p className='Stores_itemInfo'>{item.info}</p>
-          <p className='Stores_itemPrice'>{item.price}</p>
+          <p className='Stores_itemName'>{item.store_name}</p>
+          <p className='Stores_itemInfo'>{item.store_info}</p>
+          <p className='Stores_itemPrice'>{Number(item.store_price).toLocaleString()}원</p>
         </Link>
       </li>
     </>

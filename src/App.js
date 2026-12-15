@@ -36,6 +36,8 @@ import TheaterManage from './components/admin/TheaterManage';
 import Nav from './components/admin/Nav';
 import TheaterInput from './components/admin/TheaterInput';
 import NoticeManage from './components/admin/NoticeManage';
+import NoticeCreate from './components/admin/NoticeCreate';
+import NoticeDetail from './components/NoticeDetail';
 
 
 // 사용자 레이아웃
@@ -88,6 +90,7 @@ function App() {
               <Route path='special' element={<TheatersSpecial />} />
             </Route>
             <Route path='/notice' element={<Notice />} />
+            <Route path='/notice/:n_no' element={<NoticeDetail />} />
           </Route>
 
 
@@ -100,6 +103,7 @@ function App() {
             <Route path='/admin/theatermanage' element={<TheaterManage />} />
             <Route path='/admin/theaterinput' element={<TheaterInput />} />
             <Route path='/admin/noticeManage' element={<NoticeManage />} />
+            <Route path='/admin/noticeManage/createnotice' element={<NoticeCreate />} />
           </Route>
 
         </Routes>

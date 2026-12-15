@@ -1,82 +1,28 @@
 
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { Link } from "react-router-dom";
 import StoreItem from './StoreItem';
 import '../style/Stores.css'
+import axios from 'axios';
 
 function Stores() {
+  const [data, setData] = useState([]);
 
-  // 상품 데이터
-  const stores = [
-    {
-      id: 1,
-      img: '/images/Store01.png',
-      name: '스몰세트',
-      info: '팝콘M1 + 콜라M1',
-      price: '10,000원',
-      best: true
-    },
-    {
-      id: 2,
-      img: '/images/Store02.png',
-      name: 'CGV콤보',
-      info: '팝콘L1 + 음료M2',
-      price: '10,500원',
-      best: true
-    },
-    {
-      id: 3,
-      img: '/images/Store03.png',
-      name: '더블콤보',
-      info: '팝콘M2 + 음료M2',
-      price: '13,000원',
-      best: false
-    },
-    {
-      id: 4,
-      img: '/images/Store04.png',
-      name: '라지세트',
-      info: '팝콘L2 + 음료L2',
-      price: '15,000원',
-      best: false
-    },
-    {
-      id: 5,
-      img: '/images/Store05.png',
-      name: '시그니처 팝콘콤보',
-      info: '시그니처팝콘M2 + 음료M2',
-      price: '16,000원',
-      best: false
-    },
-    {
-      id: 6,
-      img: '/images/Store05.png',
-      name: '시그니처 팝콘콤보',
-      info: '시그니처팝콘M2 + 음료M2',
-      price: '16,000원',
-      best: false
-    },
-    {
-      id: 7,
-      img: '/images/Store05.png',
-      name: '시그니처 팝콘콤보',
-      info: '시그니처팝콘M2 + 음료M2',
-      price: '16,000원',
-      best: false
-    },
-    {
-      id: 8,
-      img: '/images/Store05.png',
-      name: '시그니처 팝콘콤보',
-      info: '시그니처팝콘M2 + 음료M2',
-      price: '16,000원',
-      best: false
-    }
-  ]
+  const loadData = () => {
+    axios
+      .get('http://localhost:9070/store')
+      .then((res) => {
+        setData(res.data)
+      })
+      .catch(err => console.log(err));
+  }
 
+  useEffect(() => {
+    loadData();
+  },[]);
   return (
     <>
-      <section className='stores_page'>
+      <section className='stores_page'> 
         <h1>스토어페이지</h1>
 
         <div className='storesPage_wrap'>
@@ -109,8 +55,8 @@ function Stores() {
 
           <ul className='storesPage_list'>
             {
-              stores.map((item) => (
-                <StoreItem key={item.id} item={item} />
+              data.map((item) => (
+                <StoreItem key={item.store_no} item={item} />
               ))
             }
           </ul>
