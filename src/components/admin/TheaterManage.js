@@ -33,50 +33,49 @@ function TheaterManage() {
 
   }
   return (
-    <div className='AdminTheaters'>
-      <div className="wrap">
-        <div className="search">
-          <input type="search" />
+    <main>
+      <section className='AdminTheaters'>
+        <h1>극장 관리 페이지</h1>
+        <div className='table_top'>
+          <input type='search' placeholder='검색어를 입력하세요. (극장명, 지역)'/>
+          <Link to='/admin/theaterinput' className='newTheater'>신규 극장 등록</Link>
         </div>
-        <Link to='/admin/theaterinput' className="newTheater">
-          신규 극장 추가하기
-        
-        </Link>
-      </div>
-      
-      <table>
-        <thead>
-          <tr>
-            <th>No</th>
-            <th>지역</th>
-            <th>극장명</th>
-            <th>주소</th>
-            <th>시/도</th>
-            <th>번호</th>
-            <th>관</th>
-            <th>수정,삭제</th> {/* 8컬럼 */}
-          </tr>
-        </thead>
-        <tbody>
-          {tData.slice(0,100).map((item)=>(
-            <tr key={item.THEATER_ID}>
-              <th>{item.THEATER_NO}</th>
-              <th>{item.region}</th>
-              <th>{item.NAME}</th>
-              <th>{item.LOCATION}</th>
-              <th>{item.CONTACT_NUMBER}</th>
-              <th>{item.THEATER_ID}</th>
-              <th>{item.TOTAL_HALLS}</th>
-              <th className='ATbuttons'>
-                <button>수정</button>
-                <button onClick={()=>delData(item.THEATER_ID)}>삭제</button>
-              </th>
-            </tr>
-          ))}
-        </tbody>
-      </table>
 
-    </div>
+        <table>
+          <caption>극장 테이블</caption>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>지역</th>
+              <th>극장명</th>
+              <th>주소</th>
+              <th>시/도</th>
+              <th>번호</th>
+              <th>관</th>
+              <th>관리</th>
+            </tr>
+          </thead>
+          <tbody>
+            {tData.slice(0,100).map((item)=>(
+              <tr key={item.THEATER_ID}>
+                <td>{item.THEATER_NO}</td>
+                <td>{item.region}</td>
+                <td>{item.NAME}</td>
+                <td>{item.LOCATION}</td>
+                <td>{item.CONTACT_NUMBER}</td>
+                <td>{item.THEATER_ID}</td>
+                <td>{item.TOTAL_HALLS}</td>
+                <td>
+                  <button className='btn theater_update_btn'>수정</button>
+                  &nbsp;
+                  <button className='btn theater_delete_btn' onClick={()=>delData(item.THEATER_ID)}>삭제</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    </main>
   )
 }
 

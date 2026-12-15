@@ -37,7 +37,8 @@
       align-items: center;
       border-radius: 5px;
       cursor: pointer;
-      &:hover{
+      &:hover,
+      &.on{
         background-color: #111;
       }
       img{
@@ -89,13 +90,13 @@
             bottom: 50px;
             left: 40px;
             z-index: 100;
-            font-size: 20px;
+            font-size: 18px;
             font-weight: 300;
             display: flex;
             flex-direction: column;
             color: #fff;
             .sBigTitle{
-              font-size: 60px;
+              font-size: 50px;
               font-weight: bold;
             }
           }
@@ -104,7 +105,7 @@
             position: absolute;
             color: #fff;
             bottom: 50px;
-            font-size: 20px;
+            font-size: 16px;
             right: 40px;
           }
         }
@@ -143,7 +144,7 @@
       }
       >p{
         padding: 10px;
-        font-size: 20px;
+        font-size: 16px;
       }
     }
     
@@ -177,7 +178,8 @@
         margin: 0;
         border-radius: 5px;
         cursor: pointer;
-        &:hover{
+        &:hover,
+        &.on{
           background-color: #111;
         }
         >a{

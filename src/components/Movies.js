@@ -65,7 +65,7 @@ const onCreate = ()=>{
   return (
     <div className='Movies'>
       <ul className='MoviesTab'>
-        <li><Link to=''>전체영화</Link></li>
+        <li id='on'><Link to=''>전체영화</Link></li>
         <li><Link to=''>ICECON</Link></li>
         <li><Link to=''>CGV ONLY</Link></li>
         <li><Link to=''>아트하우스</Link></li>

@@ -8,10 +8,10 @@ import { Link } from 'react-router-dom';
 // 메인 메뉴 (상단 메뉴와 슬라이드 메뉴에서 같이 사용)
 const menus = [
   { title: '상영정보', to: '/movies', sub: [['전체영화', '/movies'], ['ICECON', 'submenu']] },
-  { title: '예매', to: '예매', sub: [['영화예매', 'submenu']] },
-  { title: '극장', to: '/theaters', sub: [['전체 상영관', '/theaters'], ['특별관', '/theaters/special'], ['프리미엄관', 'submenu']] },
+  { title: '예매', to: '/tickets', sub: [['영화예매', '/tickets']] },
+  { title: '극장', to: '/theaters', sub: [['전체 상영관', '/theaters'], ['특별관', '/theaters/special'], ['프리미엄관', '/theaters/special']] },
   { title: '스토어', to: '/store', sub: [['매점', '/store'], ['굿즈', 'submenu'], ['영화관람권', 'submenu']] },
-  { title: '이벤트', to: '이벤트', sub: [['공지사항', '/notice'], ['이벤트', 'submenu'], ['시사회', 'submenu']] },
+  { title: '이벤트', to: '/notice', sub: [['공지사항', '/notice'], ['이벤트', '/notice'], ['시사회', '/404']] },
 ];
 
 // 로그인 / 회원가입 / 고객센터 (상단과 슬라이드 메뉴에서 같이 사용)

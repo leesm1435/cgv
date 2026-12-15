@@ -1,8 +1,10 @@
 import React, { useState } from 'react'
 import theaterData from '../data/Theaters.json'
+import {useNavigate} from 'react-router'
 function TheatersAll() {
   const { regions } = theaterData;
   const [selectedId, setSelectedId] = useState(regions[0].id);
+  const navigate = useNavigate()
 
   return (
     <div className='theatersAllWrap'>
@@ -15,7 +17,7 @@ function TheatersAll() {
             {item.id === selectedId && (
               <ul className='nameWrap'>
                 {item.theaters.map((name)=>(
-                  <li key={name}>
+                  <li key={name} onClick={()=>{navigate('/404')}}>
                     {name}
                   </li>
                 ))}

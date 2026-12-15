@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "name": "dolby",
+    "tabImg": "Special_dolby.png",
+    "mainImg": "Pmain_dolbyatmos.jpg",
+    "smallTitle": "위에 소제목제목",
+    "bigTitle": "아래 큰제목",
+    "desc": "설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명",
+    "link": "/"
+  },
+  {
+    "id": 2,
+    "name": "imax",
+    "tabImg": "Special_imax.png",
+    "mainImg": "Pmain_imax.jpg",
+    "smallTitle": "위에 소제목제목",
+    "bigTitle": "아래 큰제목",
+    "desc": "설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명",
+    "link": "/"
+  },
+  {
+    "id": 3,
+    "name": "4dx",
+    "tabImg": "Special_4dx.png",
+    "mainImg": "Pmain_4dx.jpg",
+    "smallTitle": "위에 소제목제목",
+    "bigTitle": "아래 큰제목",
+    "desc": "설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명",
+    "link": "/"
+  },
+  {
+    "id": 4,
+    "name": "screenx",
+    "tabImg": "Special_screenx.png",
+    "mainImg": "Pmain_screenx.png",
+    "smallTitle": "위에 소제목제목",
+    "bigTitle": "아래 큰제목",
+    "desc": "설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명",
+    "link": "/"
+  },
+  {
+    "id": 5,
+    "name": "suite",
+    "tabImg": "Special_suite.png",
+    "mainImg": "Pmain_suitecinema.jpg",
+    "smallTitle": "위에 소제목제목",
+    "bigTitle": "아래 큰제목",
+    "desc": "설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명",
+    "link": "/"
+  },
+  {
+    "id": 6,
+    "name": "goldclass",
+    "tabImg": "Special_goldclass.png",
+    "mainImg": "Pmain_goldclass.jpg",
+    "smallTitle": "위에 소제목제목",
+    "bigTitle": "아래 큰제목",
+    "desc": "설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명",
+    "link": "/"
+  },
+  {
+    "id": 7,
+    "name": "premium",
+    "tabImg": "Special_premium.png",
+    "mainImg": "Pmain_premium.png",
+    "smallTitle": "위에 소제목제목",
+    "bigTitle": "아래 큰제목",
+    "desc": "설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명",
+    "link": "/"
+  }
+]

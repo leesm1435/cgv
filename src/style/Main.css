@@ -28,7 +28,7 @@
   border-radius: 5px;
   cursor: pointer;
 }
-.specialWrap .movieWrap > li:hover {
+.specialWrap .movieWrap > li:hover, .specialWrap .movieWrap > li.on {
   background-color: #111;
 }
 .specialWrap .movieWrap > li img {
@@ -82,14 +82,14 @@
   bottom: 50px;
   left: 40px;
   z-index: 100;
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 300;
   display: flex;
   flex-direction: column;
   color: #fff;
 }
 .specialWrap .movieWrap > li > a .textWrap .sSmallTitle .sBigTitle {
-  font-size: 60px;
+  font-size: 50px;
   font-weight: bold;
 }
 .specialWrap .movieWrap > li > a .textWrap p {
@@ -97,7 +97,7 @@
   position: absolute;
   color: #fff;
   bottom: 50px;
-  font-size: 20px;
+  font-size: 16px;
   right: 40px;
 }
 
@@ -130,7 +130,7 @@
 }
 .helpWrap .helpInner > ul > li > p {
   padding: 10px;
-  font-size: 20px;
+  font-size: 16px;
 }
 
 @media screen and (max-width: 1024px) {
@@ -162,7 +162,7 @@
     border-radius: 5px;
     cursor: pointer;
   }
-  .specialWrap .movieWrap > li:hover {
+  .specialWrap .movieWrap > li:hover, .specialWrap .movieWrap > li.on {
     background-color: #111;
   }
   .specialWrap .movieWrap > li > a {
