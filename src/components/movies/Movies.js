@@ -1,9 +1,10 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import MoviesInput from './MoviesInput'
 import MoviesOutput from './MoviesOutput'
 import movielist from '../../data/Movies.json'
 import { Link } from "react-router-dom";
 import './Movies.css'
+import axios from 'axios';
 
 
 function Movies() {
@@ -61,7 +62,19 @@ const onCreate = ()=>{
     console.log(inputs)
     const [open, setOpen] = useState(false)
     const [on, setOn] = useState(false)
- 
+
+    const [movie, setMovie] = useState([])
+
+    const loadData = ()=>{
+      axios.get('http://localhost:1234/movie')
+      .then((res)=>{
+        setMovie(res.data)
+      })
+      .catch(err=>{console.log(err)})
+    }
+    useEffect(()=>{
+      loadData()
+    },[])
   return (
     <div className='Movies'>
       <ul className='MoviesTab'>
@@ -74,10 +87,10 @@ const onCreate = ()=>{
       
       
     <ul className='MoviesUl'>
-      {item.map((abcd)=>
+      {movie.map((abcd)=>
       <MoviesOutput 
       item={abcd} 
-      key={abcd.id}
+      key={abcd.no}
       onRemove={onRemove}
       on={on}
       />

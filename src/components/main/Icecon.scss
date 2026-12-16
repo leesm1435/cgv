@@ -50,9 +50,13 @@ figure span {
 }
 
 .M_MC_Icecon{
+  
+  @media screen and (min-width:1025px){ min-height: 100vh; height: 100vh; }
   width: 100%;
-  background: #fff;
-  padding: var(--section-space) 0 0;
+  background: #f4f4f4;
+  // padding: var(--section-space) 0 0;
+  display:flex;
+  align-items: center;
   .M_MC_Icecon_inner{
     width: 1200px;
     margin: 0 auto;
@@ -88,6 +92,8 @@ figure span {
     >.M_MC_IceconRight{
       width: 760px;
       margin-top: calc(var(--title-space) + 10px);
+      position: relative;
+      @media screen and (min-width:1025px){ height: 600px; }
       h3{
       color: #333;
       font-size: 28px;
@@ -108,8 +114,11 @@ figure span {
         width: 100%;
         justify-content: space-between;
         margin-top: 40px;
-        
+        @media screen and (min-width:1025px){ position: absolute; bottom: 0; }
         >li{
+          &:hover{
+            transform: translateY(-2px);
+          }
           width: 175px; height:244px;
           a{
           position: relative;

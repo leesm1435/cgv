@@ -108,6 +108,7 @@
 }
 /////////////////////output
 .Movies{
+  background-color: #f4f4f4;
   width: 1200px;
   margin: 0 auto;
   text-align: center;
@@ -177,6 +178,7 @@
         .moviesTitle{
           padding: 0 5px;
           width: 80%;
+          height: 18px;
           text-overflow: ellipsis;
           white-space:no-wrap;
           overflow: hidden;

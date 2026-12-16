@@ -43,6 +43,7 @@ function MenuList({ openTitle, onToggle }) {
         </li>
       ))}
     </ul>
+
   )
 }
 
@@ -50,6 +51,14 @@ export default function Header() {
 
   // 검색창 열림 / 닫힘 상태
   const [searchOpen, setSearchOpen] = useState(false);
+
+  // 맨 위로 버튼 (300px 이상 스크롤하면 표시)
+  const [top, setTop] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setTop(window.scrollY > 300);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // 슬라이드 메뉴 열림 / 닫힘 상태 (태블릿 / 모바일)
   const [menuOpen, setMenuOpen] = useState(false);
@@ -163,6 +172,7 @@ export default function Header() {
             <MenuList openTitle={openTitle} onToggle={toggleMenu} />
           </nav>
         </div>
+        {top && <button className="topBtn" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>↑</button>}
       </header>
     </>
   )

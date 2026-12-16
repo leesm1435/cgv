@@ -25,10 +25,17 @@ figure span.badge_m {
   background-color: #252D61;
 }
 
+@media screen and (min-width: 1025px) {
+  .M_MC_Icecon {
+    min-height: 100vh;
+    height: 100vh;
+  }
+}
 .M_MC_Icecon {
   width: 100%;
-  background: #fff;
-  padding: var(--section-space) 0 0;
+  background: #f4f4f4;
+  display: flex;
+  align-items: center;
 }
 .M_MC_Icecon .M_MC_Icecon_inner {
   width: 1200px;
@@ -79,6 +86,12 @@ figure span.badge_m {
 .M_MC_Icecon .M_MC_Icecon_inner > .M_MC_IceconRight {
   width: 760px;
   margin-top: calc(var(--title-space) + 10px);
+  position: relative;
+}
+@media screen and (min-width: 1025px) {
+  .M_MC_Icecon .M_MC_Icecon_inner > .M_MC_IceconRight {
+    height: 600px;
+  }
 }
 .M_MC_Icecon .M_MC_Icecon_inner > .M_MC_IceconRight h3 {
   color: #333;
@@ -104,6 +117,15 @@ figure span.badge_m {
   width: 100%;
   justify-content: space-between;
   margin-top: 40px;
+}
+@media screen and (min-width: 1025px) {
+  .M_MC_Icecon .M_MC_Icecon_inner > .M_MC_IceconRight > ul {
+    position: absolute;
+    bottom: 0;
+  }
+}
+.M_MC_Icecon .M_MC_Icecon_inner > .M_MC_IceconRight > ul > li:hover {
+  transform: translateY(-2px);
 }
 .M_MC_Icecon .M_MC_Icecon_inner > .M_MC_IceconRight > ul > li {
   width: 175px;

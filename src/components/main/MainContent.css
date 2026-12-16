@@ -1,8 +1,15 @@
 .MainContent {
   width: 100%;
   min-height: 650px;
-  padding-bottom: 30px;
+}
+@media screen and (min-width: 1025px) {
+  .MainContent {
+    height: calc(100vh - 110px);
+  }
+}
+.MainContent {
   font-size: 16px;
+  z-index: 1000;
   background: url("../../../public/images/MaincontentBg.png") no-repeat center bottom;
   background-size: cover;
   overflow: hidden;

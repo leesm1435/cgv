@@ -1,11 +1,22 @@
 .specialWrap {
+  margin-top: var(--title-space);
   width: 100%;
-  padding: var(--section-space) 0 0;
+}
+@media screen and (min-width: 1025px) {
+  .specialWrap {
+    height: 70vh;
+  }
+}
+.specialWrap {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
 }
 .specialWrap h2 {
   padding: 0 0 var(--title-space) 0;
   font-size: 60px;
   width: 1200px;
+  color: #fff;
   margin: 0 auto;
   font-weight: bold;
 }
@@ -57,6 +68,7 @@
   width: 1200px;
   top: 70px;
   left: 0;
+  overflow: hidden;
 }
 .specialWrap .movieWrap > li > a .textWrap {
   width: 1200px;
@@ -101,8 +113,37 @@
   right: 40px;
 }
 
+.Notice {
+  margin-top: var(--title-space);
+  position: relative;
+  top: 50px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid #ccc;
+  border-bottom: 1px solid #ccc;
+}
+.Notice > ul {
+  text-align: center;
+  width: 1200px;
+  margin: 0 auto;
+  display: flex;
+}
+.Notice > ul > li {
+  width: 25%;
+  color: #fff;
+}
+
 .helpWrap {
+  margin-top: var(--title-space);
   padding: var(--section-space) 0;
+}
+@media screen and (min-width: 1025px) {
+  .helpWrap {
+    height: calc(10vh - 60px);
+  }
+}
+.helpWrap {
   width: 100%;
 }
 .helpWrap .helpInner {
@@ -111,24 +152,33 @@
   height: 200px;
   padding: 30px 0;
   margin: 0 auto;
+  box-sizing: border-box;
 }
 .helpWrap .helpInner > ul {
-  display: flex;
-  flex-wrap: nowrap;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, auto);
+  gap: 20px;
+  margin: 0 auto;
   justify-content: space-around;
+  height: 50%;
 }
 .helpWrap .helpInner > ul > li {
   position: relative;
-  width: 100px;
   height: 100px;
   text-align: center;
+  margin: 0 auto;
+  display: flex;
+  color: #fff;
+  flex-direction: column;
+  align-items: center;
 }
 .helpWrap .helpInner > ul > li > img {
   justify-self: center;
-  width: 50%;
-  height: 50%;
+  width: 75px;
 }
 .helpWrap .helpInner > ul > li > p {
+  width: 100px;
   padding: 10px;
   font-size: 16px;
 }
@@ -136,7 +186,7 @@
 @media screen and (max-width: 1024px) {
   .specialWrap {
     width: 96%;
-    margin: 0 auto;
+    margin: 40px auto;
   }
   .specialWrap h2 {
     margin: 0;
@@ -211,22 +261,37 @@
   }
   .helpWrap {
     width: 96%;
+    margin: var(--title-space) auto 0;
+    height: 200px;
+    display: flex;
+    align-items: center;
   }
   .helpWrap .helpInner {
     width: 80%;
     height: auto;
   }
   .helpWrap .helpInner ul {
+    display: grid;
+    grid-template-columns: repeat(6, auto);
     width: 100%;
-    height: 300px;
+    height: 100px;
     justify-self: center;
-    flex-wrap: wrap;
   }
   .helpWrap .helpInner ul li {
-    width: 33.3%;
+    display: flex;
+    width: 50px;
+  }
+  .helpWrap .helpInner ul li img {
+    width: 100%;
+  }
+  .helpWrap .helpInner ul li p {
+    font-size: 14px;
   }
 }
 @media screen and (max-width: 767px) {
+  .Notice {
+    transform: translateY(-30px);
+  }
   .specialWrap h2 {
     margin: 0 auto;
     padding: 0 0 var(--title-space) 0;
@@ -241,5 +306,35 @@
     height: 60px;
     width: 60px;
     border-radius: 100%;
+  }
+  .helpWrap {
+    width: 96%;
+    margin: var(--title-space) auto 0;
+    height: 220px;
+  }
+  .helpWrap .helpInner {
+    width: 80%;
+    height: 200px;
+  }
+  .helpWrap .helpInner ul {
+    height: auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 50px;
+    row-gap: 0;
+    justify-content: center;
+    height: 300px;
+    flex-wrap: wrap;
+  }
+  .helpWrap .helpInner ul li {
+    height: 30px;
+    padding: 0 5%;
+  }
+  .helpWrap .helpInner ul li img {
+    height: 100%;
+  }
+  .helpWrap .helpInner ul li p {
+    font-size: 12px;
   }
 }/*# sourceMappingURL=Main.css.map */

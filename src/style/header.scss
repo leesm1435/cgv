@@ -636,3 +636,34 @@ header > .gnb > ul > li:nth-child(4) > .sub > li {
   width: 80px;
   padding: 0;
 }
+.topBtn {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: #333;
+  color: #fff;
+  z-index: 2000;
+}
+// 맨 위로 버튼 크기 (태블릿 / 모바일)
+@media screen and (min-width:768px) and (max-width:1024px) {
+  .topBtn {
+    right: 16px;
+    bottom: 16px;
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+}
+@media screen and (max-width:767px) {
+  .topBtn {
+    right: 12px;
+    bottom: 12px;
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+  }
+}

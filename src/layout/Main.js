@@ -4,6 +4,7 @@ import MainContent from '../components/main/MainContent'
 import Store from '../components/main/Store'
 import Special from '../components/main/Special';
 import Help from '../components/main/Help';
+import Notice from '../components/main/Notice';
 
 function Main() {
   return (
@@ -12,6 +13,7 @@ function Main() {
     <Icecon />
     <Store />
     <Special/>
+    <Notice/>
     <Help/>
     </>
   )
