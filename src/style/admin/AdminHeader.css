@@ -1,9 +1,11 @@
 .adminHeader {
   height: 100px;
   position: relative;
+  z-index: 9999;
 }
 .adminHeader > a > img {
   width: 120px;
+  padding-left: 50px;
 }
 .adminHeader > .AdminUser {
   position: absolute;

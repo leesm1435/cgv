@@ -60,7 +60,7 @@ function NoticeManage() {
                   <td>{notice.n_title}</td>
                   <td>{notice.n_date.substring(0, 10)}</td>
                   <td>
-                    <button className='btn notice_update_btn'>수정</button>
+                    <button className='btn notice_update_btn' onClick={() => navigate(`/admin/noticeManage/${notice.n_no}`)}>수정</button>
                     &nbsp;
                     <button className='btn notice_delete_btn' onClick={() => deleteData(notice.n_no)}>삭제</button>
                   </td>
