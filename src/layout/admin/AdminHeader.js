@@ -42,7 +42,7 @@ function AdminHeader() {
   return (
     <>
       <header className='adminHeader'>
-        <Link to='/admin' title='관리자 메인'>
+        <Link to={isLogin===1 ? '/admin/moviemanage':'/admin'} title='관리자 메인'>
           <img
             src={`${process.env.PUBLIC_URL}/images/CGV.png`}
             alt='CGV 로고'

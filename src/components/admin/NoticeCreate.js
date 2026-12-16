@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import axios from 'axios'
 import { useNavigate } from 'react-router'
 // css
-import '../../style/admin/NoticeCreate.css' 
+import '../../style/admin/NoticeDesign.css' 
 
 function NoticeCreate() {
   const [notice, setNotice] = useState({
@@ -12,7 +12,7 @@ function NoticeCreate() {
 
   const navigate = useNavigate();
 
-  const hanldeChange = (e) => {
+  const handleChange = (e) => {
     setNotice({
       ...notice,
       [e.target.name]:e.target.value
@@ -35,7 +35,7 @@ function NoticeCreate() {
   return (
     <main>
       <section className='notice_input_wrap'>
-        <h1>공지사항 입력 페이지</h1>
+        <h1>공지사항 등록 페이지</h1>
         <form onSubmit={handleSubmit}>
             <label htmlFor='n_title'>제목</label>
             <input 
@@ -43,7 +43,7 @@ function NoticeCreate() {
               name='n_title' 
               id='n_title'
               value={notice.n_title}
-              onChange={hanldeChange}
+              onChange={handleChange}
               placeholder='공지사항 제목을 입력하세요'
             />
 
@@ -52,7 +52,7 @@ function NoticeCreate() {
               name='n_content' 
               id='n_content'
               value={notice.n_content}
-              onChange={hanldeChange}
+              onChange={handleChange}
               placeholder='내용을 입력하세요'
             />
           <button type='submit'>등록하기</button>
