@@ -12,7 +12,7 @@ import {
   faCircleCheck,
   faChevronLeft
 } from '@fortawesome/free-solid-svg-icons';
-import '../style/TicketInfo.css';
+import './TicketInfo.css';
 
 function TicketInfo() {
   return (

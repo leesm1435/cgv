@@ -1,5 +1,5 @@
 import React from 'react'
-import '../style/NonMember.css'
+import './NonMember.css'
 import { Link, useNavigate } from "react-router-dom";
 import { faAngleRight } from "@fortawesome/free-solid-svg-icons";
 

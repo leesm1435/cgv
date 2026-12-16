@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from "react-router-dom";
-import '../style/Icecon.css';
+import './Icecon.css';
 
 const iceconItems = [
   {

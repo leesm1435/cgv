@@ -1,9 +1,9 @@
 import React, { useRef, useState } from 'react'
 import MoviesInput from './MoviesInput'
 import MoviesOutput from './MoviesOutput'
-import movielist from '../data/Movies.json'
+import movielist from '../../data/Movies.json'
 import { Link } from "react-router-dom";
-import '../style/Movies.css'
+import './Movies.css'
 
 
 function Movies() {

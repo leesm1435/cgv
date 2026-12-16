@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
-import '../style/Main.css'
+import './Main.css'
 import { Link } from 'react-router-dom'
-import special from '../data/premiumTheaters.json'
+import special from '../../data/premiumTheaters.json'
 
 function Special() {
   const [active, setActive] = useState(special[0].id)

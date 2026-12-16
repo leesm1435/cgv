@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import theaterData from '../data/Theaters.json'
+import theaterData from '../../data/Theaters.json'
 import {useNavigate} from 'react-router'
 function TheatersAll() {
   const { regions } = theaterData;

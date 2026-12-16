@@ -1,9 +1,9 @@
 import React from 'react'
-import Icecon from '../components/Icecon';
-import MainContent from '../components/MainContent'
-import Store from '../components/Store'
-import Special from '../components/Special';
-import Help from '../components/Help';
+import Icecon from '../components/main/Icecon';
+import MainContent from '../components/main/MainContent'
+import Store from '../components/main/Store'
+import Special from '../components/main/Special';
+import Help from '../components/main/Help';
 
 function Main() {
   return (

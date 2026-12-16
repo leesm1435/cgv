@@ -15,17 +15,17 @@ import AdminFooter from './layout/admin/AdminFooter';
 
 // 사용자 페이지
 import Main from './layout/Main';
-import Login from './components/Login';
-import NonMember from './components/NonMember';
-import Join from './components/Join';
+import Login from './components/login/Login';
+import NonMember from './components/login/NonMember';
+import Join from './components/login/Join';
 import Stores from './components/Stores';
-import Tickets from './components/Tickets';
-import TicketInfo from './components/TicketInfo';
-import Theaters from './components/Theaters';
-import TheatersAll from './components/TheatersAll';
-import TheatersSpecial from './components/TheatersSpecial';
+import Tickets from './components/tickets/Tickets';
+import TicketInfo from './components/tickets/TicketInfo';
+import Theaters from './components/theaters/Theaters';
+import TheatersAll from './components/theaters/TheatersAll';
+import TheatersSpecial from './components/theaters/TheatersSpecial';
 import Notice from './components/Notice';
-import Movies from './components/Movies';
+import Movies from './components/movies/Movies';
 
 // 관리자 페이지
 import AdminLogin from './components/admin/AdminLogin';
