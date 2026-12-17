@@ -76,7 +76,7 @@ function AdminMovieAdd() {
       <section className='AdminMovieAdd'>
         {/* 메인 등록 폼 */}
         <main className="content">
-          <h2>신규 영화 등록</h2>
+          <h1>신규 영화 등록</h1>
 
           <form onSubmit={handleSubmit} className="movie-form">
             {/* 포스터*/}

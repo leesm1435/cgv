@@ -10,81 +10,107 @@
 .AdminTheaters{
   padding-left: 10%;
   width: 90%;
-  position: relative;
-  padding-top: 40px;
-  .wrap{
-    width: 1200px;
-    margin: 0 auto;
+  text-align: center;
+  margin: 50px 0px 20px 0px;
+  > h1 {
+    font-size: 40px;
+    font-weight: bold;
+  } // h1
+
+  > .table_top {
+    width: 90%;
+    margin: 10px auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    // @include testbox(red);
-    .search{
-      width: 300px;
-      height: 30px;
-      input{
-        width: 100%;
-        height: 100%;
-      }
-    }
-    .newTheater{
-    display: inline-block;
-    text-align: center;
-    line-height: 50px;
-    width: 200px; height: 50px;
-    text-decoration: none; 
-    font-size: 20px;
-    color: #fff; background: var(--main-color); 
-    border-radius: 5px;}
-  }
-  table, tr, th, td{
-    border: 1px solid rgb(2, 1, 1);;
-  }
-  table{
-    position: relative;
-    width: 1200px;
-    margin: 10px auto;
-    thead{
-      height: 30px;
-      line-height: 30px;
-      background-color: #999;
-      font-weight: bold;
+
+    > input {
+      width: 300px; height: 40px;
+    } // input
+
+    > .newTheater {
+      display: inline-block;
+      text-align: center;
+      line-height: 50px;
+      width: 200px; height: 50px;
+      text-decoration: none;
       font-size: 20px;
-    }
-    tbody{
-      tr{
-        th:nth-child(4)
-        ,th:nth-child(3)
-        {
-          text-indent: 10px;
-          text-align: left;
-        }
-        th:last-child{
-          width: fit-content;
-        }
-      }
-      .ATbuttons{
-        margin: 10px auto;
-        border: none;
-        display: flex;
-        // @include testbox(gray);
-        justify-content: space-around;
-        button{
-          height: 30px;
-          width: 50px;
-          border-radius: 3px;
-          cursor: pointer;
-          &:nth-child(2){
-            background-color: rgb(177, 68, 68);
-            color: #fff;
-            margin-left: 10px ;
+      font-weight: bold;
+      background: var(--main-color);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    } // newTheater
+  } // table_top
+
+  > table {
+    width: 90%;
+    margin: 50px auto 50px auto;
+    > caption {display: none;} // caption
+    > thead {
+      border: 1px solid #333;
+      > tr {
+        > th {
+          height: 40px;
+          line-height: 40px;
+          background: #333;
+          color: #fff;
+          border-left: 1px solid #fff;
+          box-sizing: border-box;
+          &:first-child {
+            width: 5%;
+            border-left: 1px solid #333;
+          } // first-child
+          &:nth-of-type(2) { width: 8%; }
+          &:nth-of-type(3) { width: 15%; }
+          &:nth-of-type(4) { width: 30%; }
+          &:nth-of-type(5) { width: 12%; }
+          &:nth-of-type(6) { width: 8%; }
+          &:nth-of-type(7) { width: 6%; }
+          &:last-of-type {
+            width: 16%;
+            border-right: 1px solid #333;
           }
-        }
-      }
-    }
-  }
+        } // th
+      } // tr
+    } // thead
+
+    > tbody {
+      border: 1px solid #333;
+      box-sizing: border-box;
+      > tr {
+        > td {
+          height: 40px;
+          line-height: 40px;
+          border: 1px solid #000;
+
+          > .btn {
+            height: 30px;
+            line-height: 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+          }
+        } // td
+      } // tr
+    } // tbody
+  } // table
+} // AdminTheaters
+
+.theater_update_btn {
+  background: #333;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
 }
- 
+.theater_delete_btn {
+  background-color: #E63238;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+}
+
 ///////////////// 출력 서식 end
 
 ///////////////// 입력 서식 start

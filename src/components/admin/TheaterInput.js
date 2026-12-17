@@ -1,73 +1,101 @@
 import React, { useEffect, useState } from 'react'
 import '../../style/admin/AdminTheaters.css'
 import axios from 'axios'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+
+const API = 'http://localhost:1234/theater'
 
 function TheaterInput() {
-  const [regions, setRegions] = useState([])
-  const uniqueRegions = [...new Set(regions.map((r)=> r.region))]
-  const loadData = ()=>{
-    axios
-    .get('http://localhost:1234/theater')
-    .then(res=>{setRegions(res.data)})
-    .catch(err=>{console.log(err)})
-  }
-  useEffect(()=>{
-    loadData()
-  },[])
   const navigate = useNavigate()
-  const [item, setItem] = useState('')
-  const [theaters, setTheaters] = useState({
-    region:'',
-    name:'',
-    location:'',
-    phoneNum:''
+  const { ID } = useParams()          // 라우트: /admin/theaterUpdate/:ID
+  const edit = Boolean(ID)            // ID가 있으면 수정, 없으면 신규 등록
+
+  const [list, setList] = useState([])        // 서버에서 받은 전체 극장 목록
+  const [form, setForm] = useState({          // 입력 폼 값
+    region_no: '',
+    theater_name: '',
+    theater_address: '',
+    theater_tel: ''
   })
-  const handleOnChange =(e)=>{
-    setTheaters({
-      ...theaters,
-      [e.target.name]:e.target.value
-    })
-  }
 
-  const handleSubmit =(e)=>{
-    e.preventDefault()
+  // 지역 선택 목록 (중복 제거)
+  const uniqueRegions = [...new Set(list.map((t) => t.region))]
 
-    axios.post('http//localhost:1234/theater', theaters)
-    .then(()=>{
-      alert('극장등록이 완료되었습니다')
-      navigate('/admin/theaterManage')
-    })
-    .catch(err=>{console.log(err)})
-  }
-  return (
-    <form method='post' onSubmit={handleSubmit} className='TheaterInput'>
-      <Link to={'/admin/theatermanage'}>뒤로가기</Link>
-      <legend>신규 극장 등록</legend>
-      <div className="inputHolder">
-        <label htmlFor="regions">지역</label>
-        <select name="region" id="regions">
-          <option value={theaters.region} onChange={handleOnChange} >지역을 선택하시오</option>
-          {
-            uniqueRegions.map((item, i)=>(
-              <option value={item} onChange={(e)=> setItem(e.target.value)} key={i}>{item}</option>
-            ))
+  useEffect(() => {
+    axios
+      .get(API)
+      .then((res) => {
+        setList(res.data)
+        // 수정 모드: 목록에서 해당 극장을 찾아 폼에 채워 넣기
+        if (ID) {
+          const found = res.data.find((t) => String(t.THEATER_NO) === String(ID))
+          if (found) {
+            setForm({
+              region_no: found.region_no,
+              theater_name: found.theater_name,
+              theater_address: found.theater_address,
+              theater_tel: found.theater_tel
+            })
           }
+        }
+      })
+      .catch((err) => console.log(err))
+  }, [ID])
+
+  const handleChange = (e) => {
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value
+    })
+  }
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    if (edit) {
+      axios
+        .put(`${API}/${ID}`, form)
+        .then(() => {
+          alert('수정이 완료되었습니다')
+          navigate('/admin/theatermanage')
+        })
+        .catch((err) => console.log(err))
+    } else {
+      axios
+        .post(API, form)
+        .then(() => {
+          alert('극장등록이 완료되었습니다')
+          navigate('/admin/theatermanage')
+        })
+        .catch((err) => console.log(err))
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className='TheaterInput'>
+      <Link to='/admin/theatermanage'>뒤로가기</Link>
+      <legend>{edit ? '극장 정보 수정' : '신규 극장 등록'}</legend>
+      <div className="inputHolder">
+        <label htmlFor="region">지역</label>
+        <select name="region" id="region" value={form.region_no} onChange={handleChange} required>
+          <option value="">지역을 선택하시오</option>
+          {uniqueRegions.map((r) => (
+            <option value={r} key={r}>{r}</option>
+          ))}
         </select>
       </div>
       <div className="inputHolder">
-        <label htmlFor="theatername">극장명</label>
-        <input type="text" name='theatername'value={theaters.name} onChange={handleOnChange}/>
+        <label htmlFor="NAME">극장명</label>
+        <input type="text" name="NAME" id="NAME" value={form.theater_name} onChange={handleChange} required />
       </div>
       <div className="inputHolder">
-        <label htmlFor="theaterLocation">주소</label>
-        <input type="text" name='theaterLocation'value={theaters.location} onChange={handleOnChange}/>
+        <label htmlFor="LOCATION">주소</label>
+        <input type="text" name="LOCATION" id="LOCATION" value={form.theater_address} onChange={handleChange} required />
       </div>
       <div className="inputHolder">
-        <label htmlFor="theaterPNum">전화번호</label>
-        <input type="text" name='theaterPNum'value={theaters.phoneNum} onChange={handleOnChange}/>
+        <label htmlFor="theater_tel">전화번호</label>
+        <input type="text" name="theater_tel" id="theater_tel" value={form.theater_tel} onChange={handleChange} required />
       </div>
-      <button type='submit' >등록</button>
+      <button type='submit'>{edit ? '수정' : '등록'}</button>
     </form>
   )
 }

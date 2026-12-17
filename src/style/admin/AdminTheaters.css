@@ -1,25 +1,25 @@
 .AdminTheaters {
   padding-left: 10%;
   width: 90%;
-  position: relative;
-  padding-top: 40px;
+  text-align: center;
+  margin: 50px 0px 20px 0px;
 }
-.AdminTheaters .wrap {
-  width: 1200px;
-  margin: 0 auto;
+.AdminTheaters > h1 {
+  font-size: 40px;
+  font-weight: bold;
+}
+.AdminTheaters > .table_top {
+  width: 90%;
+  margin: 10px auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
-.AdminTheaters .wrap .search {
+.AdminTheaters > .table_top > input {
   width: 300px;
-  height: 30px;
+  height: 40px;
 }
-.AdminTheaters .wrap .search input {
-  width: 100%;
-  height: 100%;
-}
-.AdminTheaters .wrap .newTheater {
+.AdminTheaters > .table_top > .newTheater {
   display: inline-block;
   text-align: center;
   line-height: 50px;
@@ -27,50 +27,86 @@
   height: 50px;
   text-decoration: none;
   font-size: 20px;
-  color: #fff;
-  background: var(--main-color);
-  border-radius: 5px;
-}
-.AdminTheaters table, .AdminTheaters tr, .AdminTheaters th, .AdminTheaters td {
-  border: 1px solid rgb(2, 1, 1);
-}
-.AdminTheaters table {
-  position: relative;
-  width: 1200px;
-  margin: 10px auto;
-}
-.AdminTheaters table thead {
-  height: 30px;
-  line-height: 30px;
-  background-color: #999;
   font-weight: bold;
-  font-size: 20px;
-}
-.AdminTheaters table tbody tr th:nth-child(4),
-.AdminTheaters table tbody tr th:nth-child(3) {
-  text-indent: 10px;
-  text-align: left;
-}
-.AdminTheaters table tbody tr th:last-child {
-  width: -moz-fit-content;
-  width: fit-content;
-}
-.AdminTheaters table tbody .ATbuttons {
-  margin: 10px auto;
+  background: var(--main-color);
+  color: #fff;
   border: none;
-  display: flex;
-  justify-content: space-around;
-}
-.AdminTheaters table tbody .ATbuttons button {
-  height: 30px;
-  width: 50px;
-  border-radius: 3px;
+  border-radius: 10px;
   cursor: pointer;
 }
-.AdminTheaters table tbody .ATbuttons button:nth-child(2) {
-  background-color: rgb(177, 68, 68);
+.AdminTheaters > table {
+  width: 90%;
+  margin: 50px auto 50px auto;
+}
+.AdminTheaters > table > caption {
+  display: none;
+}
+.AdminTheaters > table > thead {
+  border: 1px solid #333;
+}
+.AdminTheaters > table > thead > tr > th {
+  height: 40px;
+  line-height: 40px;
+  background: #333;
   color: #fff;
-  margin-left: 10px;
+  border-left: 1px solid #fff;
+  box-sizing: border-box;
+}
+.AdminTheaters > table > thead > tr > th:first-child {
+  width: 5%;
+  border-left: 1px solid #333;
+}
+.AdminTheaters > table > thead > tr > th:nth-of-type(2) {
+  width: 8%;
+}
+.AdminTheaters > table > thead > tr > th:nth-of-type(3) {
+  width: 15%;
+}
+.AdminTheaters > table > thead > tr > th:nth-of-type(4) {
+  width: 30%;
+}
+.AdminTheaters > table > thead > tr > th:nth-of-type(5) {
+  width: 12%;
+}
+.AdminTheaters > table > thead > tr > th:nth-of-type(6) {
+  width: 8%;
+}
+.AdminTheaters > table > thead > tr > th:nth-of-type(7) {
+  width: 6%;
+}
+.AdminTheaters > table > thead > tr > th:last-of-type {
+  width: 16%;
+  border-right: 1px solid #333;
+}
+.AdminTheaters > table > tbody {
+  border: 1px solid #333;
+  box-sizing: border-box;
+}
+.AdminTheaters > table > tbody > tr > td {
+  height: 40px;
+  line-height: 40px;
+  border: 1px solid #000;
+}
+.AdminTheaters > table > tbody > tr > td > .btn {
+  height: 30px;
+  line-height: 30px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.theater_update_btn {
+  background: #333;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.theater_delete_btn {
+  background-color: #E63238;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
 }
 
 .TheaterInput {

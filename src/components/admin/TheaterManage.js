@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react'
 // import dummy from '../../data/theater.json'
 import '../../style/admin/AdminTheaters.css'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 
 function TheaterManage() {
   // const [theater, setTheater] = useState(dummy)
-
+  const navigate = useNavigate()
   const [tData, setTData] = useState([])
 
   const loadData=()=>{
@@ -58,15 +58,15 @@ function TheaterManage() {
           <tbody>
             {tData.slice(0,100).map((item)=>(
               <tr key={item.THEATER_ID}>
-                <td>{item.THEATER_NO}</td>
-                <td>{item.region}</td>
-                <td>{item.NAME}</td>
-                <td>{item.LOCATION}</td>
-                <td>{item.CONTACT_NUMBER}</td>
+                <td>{item.theater_no}</td>
+                <td>{item.region_no}</td>
+                <td>{item.theater_name}</td>
+                <td>{item.theater_address}</td>
                 <td>{item.THEATER_ID}</td>
+                <td>{item.theater_tel}</td>
                 <td>{item.TOTAL_HALLS}</td>
                 <td>
-                  <button className='btn theater_update_btn'>수정</button>
+                  <button className='btn theater_update_btn' onClick={()=>{navigate(`/admin/TheaterUpdate/${item.theater_no}`)}}>수정</button>
                   &nbsp;
                   <button className='btn theater_delete_btn' onClick={()=>delData(item.THEATER_ID)}>삭제</button>
                 </td>
