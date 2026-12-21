@@ -14,7 +14,7 @@ function MoviesOutput({item, onRemove, on}) {
     <>
       <li className='movieBlock'>
         <div className='moviePoster'>
-          <img src={`${process.env.PUBLIC_URL}/images/movieposter${item.movie_poster}`} alt="" />
+          <img src={`${process.env.PUBLIC_URL}/images/movieposter/${item.movie_poster}`} alt="" />
         </div>
 
         <div className="movieAgeTextWrap">

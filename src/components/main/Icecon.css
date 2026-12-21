@@ -212,7 +212,7 @@ figure span.badge_m {
   }
   .M_MC_Icecon {
     width: 100%;
-    background: #fff;
+    background: #f4f4f4;
     padding: var(--section-space) 0 0;
   }
   .M_MC_Icecon .M_MC_Icecon_inner {
@@ -386,7 +386,7 @@ figure span.badge_m {
   }
   .M_MC_Icecon {
     width: 100%;
-    background: #fff;
+    background: #f4f4f4;
     padding: var(--section-space) 20px 0;
     box-sizing: border-box;
   }

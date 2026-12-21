@@ -33,8 +33,9 @@ import AdminRequest from './components/admin/AdminRequest';
 import MovieManage from './components/admin/MovieManage';
 import AdminMovieAdd from './components/admin/AdminMovieAdd';
 import TheaterManage from './components/admin/TheaterManage';
-import Nav from './components/admin/Nav';
 import TheaterInput from './components/admin/TheaterInput';
+// import TheaterUpdate from './components/admin/TheaterUpdate';
+import Nav from './components/admin/Nav';
 import NoticeManage from './components/admin/NoticeManage';
 import NoticeForm from './components/admin/NoticeForm';
 import NoticeDetail from './components/NoticeDetail';
@@ -103,8 +104,7 @@ function App() {
             <Route path='/admin/adminmovieadd' element={<AdminMovieAdd />} />
             <Route path='/admin/theatermanage' element={<TheaterManage />} />
             <Route path='/admin/theaterinput' element={<TheaterInput />} />
-
-            
+            <Route path='/admin/theaterUpdate/:ID' element={<TheaterInput />} />
             <Route path='/admin/noticeManage' element={<NoticeManage />} />
             <Route path='/admin/noticeManage/createnotice' element={<NoticeForm />} />
             <Route path='/admin/noticeManage/:n_no' element={<NoticeForm />} />

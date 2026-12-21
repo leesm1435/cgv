@@ -8,14 +8,14 @@ import Notice from '../components/main/Notice';
 
 function Main() {
   return (
-    <>
+    <div className='mainbackground'>
     <MainContent />
     <Icecon />
     <Store />
     <Special/>
     <Notice/>
     <Help/>
-    </>
+    </div>
   )
 }
 

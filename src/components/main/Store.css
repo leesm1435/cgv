@@ -1,7 +1,6 @@
 .M_MC_Store {
   width: 100%;
-  background: rgb(244, 244, 244);
-  background: linear-gradient(180deg, rgb(244, 244, 244) 50%, rgba(244, 244, 244, 0) 100%);
+  background: #f4f4f4;
 }
 @media screen and (min-width: 1025px) {
   .M_MC_Store {

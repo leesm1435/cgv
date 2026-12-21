@@ -1,16 +1,22 @@
 .AdminMovieAdd {
-  margin-left: 10%;
-  padding: 70px 0 70px 100px;
+  padding-left: 10%;
+  width: 90%;
+  text-align: center;
+  margin: 50px 0px 20px 0px;
 }
-.AdminMovieAdd main {
-  width: 1000px;
+.AdminMovieAdd main > h1 {
+  font-size: 40px;
+  font-weight: bold;
 }
-.AdminMovieAdd main h2 {
-  font-size: 25px;
-  margin: 30px 0;
+.AdminMovieAdd main .movie-form {
+  margin: 50px auto 0;
+  width: 800px;
+  text-align: left;
 }
 .AdminMovieAdd main .movie-form label {
-  font-weight: 500;
+  font-size: 20px;
+  display: block;
+  margin: 10px 0px;
 }
 .AdminMovieAdd main .movie-form .poster-box {
   width: 160px;
@@ -24,11 +30,13 @@
   margin-bottom: 20px;
 }
 .AdminMovieAdd main .movie-form .file-input-row .file-btn {
-  background: #ccc;
-  border: 1px solid #8a8888;
-  font-size: 12px;
-  margin-right: 10px;
-  padding: 3px;
+  display: inline-block;
+  font-size: 14px;
+  margin: 0 10px 0 0;
+  padding: 6px 12px;
+  background: #333;
+  color: #fff;
+  border-radius: 5px;
   cursor: pointer;
 }
 .AdminMovieAdd main .movie-form .file-input-row .file-name {
@@ -42,31 +50,38 @@
 .AdminMovieAdd main .movie-form .form-group input, .AdminMovieAdd main .movie-form .form-group select {
   width: 100%;
   height: 40px;
-  margin: 10px 0;
+  margin-bottom: 20px;
   box-sizing: border-box;
-  border: 1px solid #8a8888;
 }
 .AdminMovieAdd main .movie-form .form-group textarea {
   width: 100%;
-  margin: 10px 0;
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 20px;
   box-sizing: border-box;
-  border: 1px solid #8a8888;
 }
 .AdminMovieAdd main .movie-form .form-group .chip-group {
-  margin: 10px 0;
+  margin: 0 0 20px;
 }
 .AdminMovieAdd main .movie-form .form-group .chip-group button {
   width: 120px;
   height: 40px;
   margin: 5px;
   background: #fff;
-  border: 1px solid #8a8888;
+  border: 1px solid #333;
+  border-radius: 5px;
   cursor: pointer;
+}
+.AdminMovieAdd main .movie-form .form-group .chip-group button.active {
+  background: var(--main-color);
+  border-color: var(--main-color);
+  color: #fff;
 }
 .AdminMovieAdd main .movie-form .submit-btn {
   width: 100%;
   height: 50px;
   border: none;
+  border-radius: 10px;
   background: var(--main-color);
   color: #fff;
   margin-bottom: 30px;
