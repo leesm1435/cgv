@@ -76,7 +76,6 @@ function App() {
 
           {/* 사용자 페이지 */}
           <Route element={<UserLayout />}>
-            <Route path='/cgvbuild/' element={<Main />} />
             <Route path='/' element={<Main />} />
             <Route path='/login' element={<Login />} />
             <Route path='/nonmember' element={<NonMember />} />
@@ -94,6 +93,7 @@ function App() {
             <Route path='/notice' element={<Notice />} />
             <Route path='/notice/:n_no' element={<NoticeDetail />} />
           </Route>
+
 
 
           {/* 관리자 페이지 */}

@@ -1,29 +1,47 @@
 
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import axios from 'axios'
+
 import '../../style/admin/AdminLogin.css'
 
 function AdminLogin() {
-  const [eNum, setEnum] = useState('');
-  const [pw, setPw] = useState('');
+  const [form, setForm] = useState({
+    id:'',
+    password:''
+  });
+
+  const [error, setError] = useState('');
+
   const navigate = useNavigate();
 
-const handleSubmit = (e) => {
+  const handleChange = (e) => {
+    const {name, value} = e.target;
+
+    setForm((prev) => ({
+      ...prev,
+      [name]:value
+    }))
+  }
+
+  const handleSubmit = async e => {
   e.preventDefault();
+  setError('');
+  try{
+    const res = await axios.post('http://localhost:9070/adminlogin', form);
 
-  // ==================== 테스트용 로그인 코드 시작 ====================
+    localStorage.setItem('token', res.data.token);
+    localStorage.setItem('name', res.data.name);
 
-  void (
-    eNum === 'admin' && pw === '1111'
-      ? (
-          sessionStorage.setItem('adminLogin', 'true'),
-          window.dispatchEvent(new Event('adminLogin')),
-          navigate('/admin/moviemanage')
-        )
-      : alert('사원번호 또는 비밀번호가 일치하지 않습니다')
-  );
+    window.dispatchEvent(new Event('adminLogin'));
 
-  // ==================== 테스트용 로그인 코드 끝 ====================
+    alert('인증 성공');
+    navigate('/admin/moviemanage');
+  }
+
+  catch(error){
+    setError('인증 실패, 다시 시도하세요.');
+  }
 }
 
   return (
@@ -34,28 +52,31 @@ const handleSubmit = (e) => {
 
           <form onSubmit={handleSubmit}>
             <div className='adminNum'>
-              <label htmlFor='eNumBox'>사원번호</label>
+              <label htmlFor='id'>사원번호</label>
               <input
                 type='text'
-                id='eNumBox'
-                name='eNum'
-                value={eNum}
-                onChange={(e) => setEnum(e.target.value)}
+                id='id'
+                name='id'
+                value={form.id}
+                onChange={handleChange}
                 placeholder='사원번호를 입력하세요'
+                required
               />
             </div>
 
             <div className='adminPassword'>
-              <label htmlFor='adminPwBox'>비밀번호</label>
+              <label htmlFor='password'>비밀번호</label>
               <input
                 type='password'
-                id='adminPwBox'
-                name='pw'
-                value={pw}
-                onChange={(e) => setPw(e.target.value)}
+                id='password'
+                name='password'
+                value={form.password}
+                onChange={handleChange}
                 placeholder='비밀번호를 입력하세요'
+                required
               />
             </div>
+            {error && <p style={{color:"#f00", margin:'10px 0px'}}>{error}</p>}
 
             <div className='adminENumSave'>
               <input type='checkbox' id='eNumSave' />

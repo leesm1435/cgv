@@ -21,6 +21,10 @@
   border: none;
   outline: none;
   font-size: 16px;
+  margin: 10px 0px;
+  background: none;
+  width: 90%;
+  text-indent: 10px;
 }
 .movie_list .search_wrap .movie_search::-webkit-search-cancel-button {
   -webkit-appearance: none;
@@ -45,14 +49,24 @@
   border-radius: 5px;
 }
 .movie_list .admin-movie-list {
-  width: 244px;
-  height: 430px;
+  width: 100%;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(4, 244px);
+  justify-content: space-around;
+  row-gap: 40px;
   background: #fff;
-  box-shadow: 3px 3px 10px #ccc;
+  padding: 0;
+  margin: 0;
+  padding-top: 20px;
 }
 .movie_list .admin-movie-list .movie-card {
+  width: 244px;
+  height: 430px;
   text-align: center;
   line-height: 45px;
+  list-style: none;
+  box-shadow: 3px 3px 10px #ccc;
 }
 .movie_list .admin-movie-list .movie-card img {
   width: 100%;
@@ -68,6 +82,7 @@
   display: inline-block;
   line-height: 40px;
   margin-right: 20px;
+  cursor: pointer;
 }
 .movie_list .admin-movie-list .movie-card .btn-delete {
   background: var(--main-color);
