@@ -1,24 +1,52 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./Login.css";
+import axios from "axios";
 
 
 function Login() {
+  const [form, setForm] = useState({
+    user_id:'',
+    password:''
+  })
   const navigate = useNavigate();
+  const [error, setError] = useState('')
+
+  const handleChange =(e)=>{
+    setForm({
+      ...form,
+      [e.target.name]:e.target.value
+    })
+  }
+  const handleSubmit = async (e)=>{
+    e.preventDefault()
+    try{
+      const item = await axios.post('http://localhost:9070/login', form)
+
+      localStorage.setItem('token', item.data.token)
+      alert('로그인 성공')
+      navigate('/cgvbuild')
+    }catch(error){
+      setError('로그인 실패하였습니다')
+      console.log(error)
+    }
+  }
 
   return (
     <>
       <main>
         <section className="LP_wrap">
           <h1 className="LP_h1">로그인페이지</h1>
-          <form>
+          <form method="post" onSubmit={handleSubmit}>
             <h2 className="LP_h2">로그인</h2>
 
             <label className="LP_labelId" htmlFor="LP_idBox">아이디</label>
             <input
               id="LP_idBox"
               type="text"
-              name="userId"
+              name="user_id"
+              value={form.user_id}
+              onChange={handleChange}
               placeholder="아이디를 입력해주세요"
               required
             />
@@ -28,6 +56,8 @@ function Login() {
               id="LP_pwBox"
               type="password"
               name="password"
+              value={form.password}
+              onChange={handleChange}
               placeholder="비밀번호를 입력해주세요."
               required
             />
@@ -36,6 +66,8 @@ function Login() {
               <input type="checkbox" id="save_id" />
               <label htmlFor="save_id">아이디 저장</label>
             </div>
+
+            {error&&<p style={{color:'red'}}>{error}</p>}
 
             <button type="submit">로그인</button>
 

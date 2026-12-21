@@ -13,6 +13,7 @@ const menus = [
   { title: '스토어', to: '/store', sub: [['매점', '/store'], ['굿즈', 'submenu'], ['영화관람권', 'submenu']] },
   { title: '이벤트', to: '/notice', sub: [['공지사항', '/notice'], ['이벤트', '/notice'], ['시사회', '/404']] },
 ];
+// const [logged, setLogged] = useState(false)
 
 // 로그인 / 회원가입 / 고객센터 (상단과 슬라이드 메뉴에서 같이 사용)
 const accountLinks = [['로그인', '/login'], ['회원가입', '/join'], ['고객센터', '고객센터']];
