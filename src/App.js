@@ -37,9 +37,9 @@ import TheaterInput from './components/admin/TheaterInput';
 // import TheaterUpdate from './components/admin/TheaterUpdate';
 import Nav from './components/admin/Nav';
 import NoticeManage from './components/admin/NoticeManage';
-import NoticeCreate from './components/admin/NoticeCreate';
+import NoticeForm from './components/admin/NoticeForm';
 import NoticeDetail from './components/NoticeDetail';
-import NoticeUpdate from './components/admin/NoticeUpdate';
+
 
 
 // 사용자 레이아웃
@@ -76,7 +76,6 @@ function App() {
 
           {/* 사용자 페이지 */}
           <Route element={<UserLayout />}>
-            <Route path='/cgvbuild/' element={<Main />} />
             <Route path='/' element={<Main />} />
             <Route path='/login' element={<Login />} />
             <Route path='/nonmember' element={<NonMember />} />
@@ -96,6 +95,7 @@ function App() {
           </Route>
 
 
+
           {/* 관리자 페이지 */}
           <Route element={<AdminLayout />}>
             <Route path='/admin' element={<AdminLogin />} />
@@ -106,8 +106,8 @@ function App() {
             <Route path='/admin/theaterinput' element={<TheaterInput />} />
             <Route path='/admin/theaterUpdate/:ID' element={<TheaterInput />} />
             <Route path='/admin/noticeManage' element={<NoticeManage />} />
-            <Route path='/admin/noticeManage/createnotice' element={<NoticeCreate />} />
-            <Route path='/admin/noticeManage/:n_no' element={<NoticeUpdate />} />
+            <Route path='/admin/noticeManage/createnotice' element={<NoticeForm />} />
+            <Route path='/admin/noticeManage/:n_no' element={<NoticeForm />} />
           </Route>
 
         </Routes>

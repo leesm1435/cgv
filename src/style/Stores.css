@@ -1,7 +1,7 @@
 .stores_page {
   width: 100%;
   padding: var(--tab-space-top) 0 100px;
-  background: #fff;
+  background: #f7f7f7;
 }
 .stores_page > h1 {
   display: none;
@@ -16,28 +16,43 @@
 .stores_page > .storesPage_wrap > .storesPage_top > ul {
   display: flex;
   justify-content: center;
-  border-bottom: 1px solid #ccc;
+  border-bottom: 1px solid #ddd;
   padding: 0;
+  background: #fff;
 }
 .stores_page > .storesPage_wrap > .storesPage_top > ul > li {
+  position: relative;
   width: 33.333%;
   text-align: center;
-  height: 50px;
+  height: 60px;
   list-style: none;
+  transition: background 0.3s;
 }
 .stores_page > .storesPage_wrap > .storesPage_top > ul > li:first-child {
   background: var(--main-color);
-  box-shadow: inset 0 0 0 1px var(--tab-border-color);
 }
 .stores_page > .storesPage_wrap > .storesPage_top > ul > li:first-child > a {
   color: #fff;
 }
+.stores_page > .storesPage_wrap > .storesPage_top > ul > li:first-child::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--tab-border-color);
+}
 .stores_page > .storesPage_wrap > .storesPage_top > ul > li > a {
   display: block;
-  line-height: 50px;
+  line-height: 60px;
   font-size: 18px;
-  font-weight: bold;
-  color: #191919;
+  font-weight: 700;
+  color: #222;
+  transition: color 0.3s;
+}
+.stores_page > .storesPage_wrap > .storesPage_top > ul > li:not(:first-child):hover {
+  background: #f1f1f1;
 }
 .stores_page > .storesPage_wrap > .storesPage_top > ul > li:not(:first-child):hover > a {
   color: var(--main-color);
@@ -45,11 +60,15 @@
 .stores_page > .storesPage_wrap > .storesPage_top > .storesPage_banner {
   display: block;
   width: 100%;
-  margin: var(--tab-space-bottom) 0;
+  margin: 45px 0;
 }
 .stores_page > .storesPage_wrap > .storesPage_top > .storesPage_banner > img {
   width: 100%;
   display: block;
+  transition: filter 0.3s;
+}
+.stores_page > .storesPage_wrap > .storesPage_top > .storesPage_banner > img:hover {
+  filter: brightness(0.96);
 }
 .stores_page > .storesPage_wrap > .storesPage_top > .storesPage_mbanner {
   display: none;
@@ -64,9 +83,22 @@
   width: 100%;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 30px 20px;
+  gap: 35px 22px;
   padding: 0;
   list-style: none;
+}
+.stores_page > .storesPage_wrap > .storesPage_list > li {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+.stores_page > .storesPage_wrap > .storesPage_list > li:hover {
+  transform: translateY(-7px);
+  border-color: var(--main-color);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
 }
 .stores_page > .storesPage_wrap > button {
   width: 100%;
@@ -87,11 +119,15 @@
   .stores_page > .storesPage_wrap {
     width: 94%;
   }
+  .stores_page > .storesPage_wrap > .storesPage_top > ul > li {
+    height: 55px;
+  }
   .stores_page > .storesPage_wrap > .storesPage_top > ul > li > a {
+    line-height: 55px;
     font-size: 1rem;
   }
   .stores_page > .storesPage_wrap > .storesPage_top > .storesPage_banner {
-    margin: var(--tab-space-bottom) 0;
+    margin: 35px 0;
   }
   .stores_page > .storesPage_wrap > .storesPage_list {
     grid-template-columns: repeat(3, 1fr);
@@ -110,7 +146,14 @@
   .stores_page > .storesPage_wrap {
     width: 92%;
   }
+  .stores_page > .storesPage_wrap > .storesPage_top > ul {
+    border-bottom: 1px solid #ddd;
+  }
+  .stores_page > .storesPage_wrap > .storesPage_top > ul > li {
+    height: 48px;
+  }
   .stores_page > .storesPage_wrap > .storesPage_top > ul > li > a {
+    line-height: 48px;
     font-size: 0.875rem;
   }
   .stores_page > .storesPage_wrap > .storesPage_top > .storesPage_banner {
@@ -122,7 +165,14 @@
   }
   .stores_page > .storesPage_wrap > .storesPage_list {
     grid-template-columns: repeat(2, 1fr);
-    gap: 20px 10px;
+    gap: 22px 12px;
+  }
+  .stores_page > .storesPage_wrap > .storesPage_list > li {
+    border-radius: 5px;
+  }
+  .stores_page > .storesPage_wrap > .storesPage_list > li:hover {
+    transform: none;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
   }
   .stores_page > .storesPage_wrap > button {
     height: 45px;
