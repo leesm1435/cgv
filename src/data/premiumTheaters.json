@@ -4,9 +4,9 @@
     "name": "dolby",
     "tabImg": "Special_dolby.png",
     "mainImg": "Pmain_dolbyatmos.jpg",
-    "smallTitle": "위에 소제목제목",
-    "bigTitle": "아래 큰제목",
-    "desc": "설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명",
+    "smallTitle": "입체 사운드 상영관",
+    "bigTitle": "DOLBY ATMOS",
+    "desc": "천장까지 배치된 스피커가 소리의 위치와 움직임을 살려, 장면 한가운데 있는 듯한 사운드를 들려줍니다.",
     "link": "/"
   },
   {
@@ -14,9 +14,9 @@
     "name": "imax",
     "tabImg": "Special_imax.png",
     "mainImg": "Pmain_imax.jpg",
-    "smallTitle": "위에 소제목제목",
-    "bigTitle": "아래 큰제목",
-    "desc": "설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명",
+    "smallTitle": "초대형 스크린 상영관",
+    "bigTitle": "IMAX",
+    "desc": "벽을 가득 채우는 큰 스크린과 전용 음향 시스템으로, 더 크고 선명한 화면에 깊이 빠져들 수 있습니다.",
     "link": "/"
   },
   {
@@ -24,9 +24,9 @@
     "name": "4dx",
     "tabImg": "Special_4dx.png",
     "mainImg": "Pmain_4dx.jpg",
-    "smallTitle": "위에 소제목제목",
-    "bigTitle": "아래 큰제목",
-    "desc": "설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명",
+    "smallTitle": "오감체험 상영관",
+    "bigTitle": "4DX",
+    "desc": "장면에 맞춰 움직이는 좌석과 바람, 물, 향기 효과로 영화를 온몸으로 즐기는 체험형 상영관입니다.",
     "link": "/"
   },
   {
@@ -34,9 +34,9 @@
     "name": "screenx",
     "tabImg": "Special_screenx.png",
     "mainImg": "Pmain_screenx.png",
-    "smallTitle": "위에 소제목제목",
-    "bigTitle": "아래 큰제목",
-    "desc": "설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명",
+    "smallTitle": "3면 확장 상영관",
+    "bigTitle": "SCREENX",
+    "desc": "정면 스크린에 좌우 벽면까지 화면을 넓혀, 시야를 감싸는 생생한 장면을 만날 수 있습니다.",
     "link": "/"
   },
   {
@@ -44,9 +44,9 @@
     "name": "suite",
     "tabImg": "Special_suite.png",
     "mainImg": "Pmain_suitecinema.jpg",
-    "smallTitle": "위에 소제목제목",
-    "bigTitle": "아래 큰제목",
-    "desc": "설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명",
+    "smallTitle": "호텔형 프리미엄 상영관",
+    "bigTitle": "SUITE CINEMA",
+    "desc": "아늑한 좌석과 호텔 같은 분위기 속에서, 특별한 날을 편안하고 여유롭게 보낼 수 있습니다.",
     "link": "/"
   },
   {
@@ -54,9 +54,9 @@
     "name": "goldclass",
     "tabImg": "Special_goldclass.png",
     "mainImg": "Pmain_goldclass.jpg",
-    "smallTitle": "위에 소제목제목",
-    "bigTitle": "아래 큰제목",
-    "desc": "설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명",
+    "smallTitle": "프리미엄 소파 상영관",
+    "bigTitle": "GOLD CLASS",
+    "desc": "넉넉한 간격의 소파 좌석에 몸을 기대고, 조용하고 편안하게 영화를 감상하는 상영관입니다.",
     "link": "/"
   },
   {
@@ -64,9 +64,9 @@
     "name": "premium",
     "tabImg": "Special_premium.png",
     "mainImg": "Pmain_premium.png",
-    "smallTitle": "위에 소제목제목",
-    "bigTitle": "아래 큰제목",
-    "desc": "설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명설명",
+    "smallTitle": "리클라이너 상영관",
+    "bigTitle": "PREMIUM",
+    "desc": "등받이와 발받침을 조절하는 리클라이너 좌석으로, 내게 맞는 자세로 편안하게 관람할 수 있습니다.",
     "link": "/"
   }
 ]

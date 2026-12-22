@@ -1,7 +1,8 @@
 import React, { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 function MoviesOutput({item, onRemove, on}) {
-
+  const navigate = useNavigate()
     const ageClass = {
       '전체 관람가' : 'all',
       '12세 관람가': 'twelve',
@@ -29,7 +30,8 @@ function MoviesOutput({item, onRemove, on}) {
         <div className="movieButtonWrap">
 
         <p className='moviesLike'>♥{item.movie_runtime}</p>
-        <input type="button" className='Reservebutton' value='예매하기' />
+        <input type="button" className='Reservebutton' value='예매하기' 
+        onClick={()=>{navigate('/tickets')}}/>
         </div>
         <input type="button" className={`del_btn ${on ? 'on' : ''} `} value='X' onClick={()=>onRemove(item.no)} />
       </li>

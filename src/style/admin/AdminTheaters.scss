@@ -173,3 +173,21 @@
     cursor: pointer;
   }
 }
+.pagination{
+  width: 350px;
+  margin: 0 auto;
+  padding-left: 10%;
+  display: flex;
+}
+.pageBtn{
+  padding: 10px;
+  margin: 0 3px;
+  color:#E63238;
+  background-color: #fff;
+  font-size: 16px;
+  &.on{
+    background-color:#E63238 !important;
+    color: #fff;
+    
+  }
+}

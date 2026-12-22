@@ -1,33 +1,42 @@
-import React, { useState } from 'react'
-import theaterData from '../../data/Theaters.json'
-import {useNavigate} from 'react-router'
+import React, { useEffect, useState } from 'react'
+import axios from 'axios'
+import { useNavigate } from 'react-router'
+
+const regionNames = ['서울', '경기', '인천', '강원', '대전/충청', '대구', '부산/울산', '경상', '광주/전라/제주']
+
 function TheatersAll() {
-  const { regions } = theaterData;
-  const [selectedId, setSelectedId] = useState(regions[0].id);
+  const [theaters, setTheaters] = useState([])
+  const [selectedId, setSelectedId] = useState(1)
   const navigate = useNavigate()
+
+  useEffect(() => {
+    axios.get('http://localhost:9070/theater')
+      .then(res => setTheaters(res.data))
+      .catch(err => console.log(err))
+  }, [])
 
   return (
     <div className='theatersAllWrap'>
       <ul className='theaterCity'>
-        {regions.map((item)=>(
-          <li
-          key={item.id}
-          className={`theaterName ${item.id === selectedId ? 'on':''}`}>
-            <button type='button' onClick={()=>setSelectedId(item.id)}>{item.region}</button> 
-            {item.id === selectedId && (
-              <ul className='nameWrap'>
-                {item.theaters.map((name)=>(
-                  <li key={name} onClick={()=>{navigate('/404')}}>
-                    {name}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </li>
-        ))
-      }
-
-
+        {regionNames.map((regionName, index) => {
+          const regionNo = index + 1
+          return (
+            <li key={regionNo} className={`theaterName ${regionNo === selectedId ? 'on' : ''}`}>
+              <button type='button' onClick={() => setSelectedId(regionNo)}>{regionName}</button>
+              {regionNo === selectedId && (
+                <ul className='nameWrap'>
+                  {theaters
+                    .filter(t => t.region_no === regionNo)
+                    .map(t => (
+                      <li key={t.theater_no} onClick={() => navigate('/404')}>
+                        {t.theater_name}
+                      </li>
+                    ))}
+                </ul>
+              )}
+            </li>
+          )
+        })}
       </ul>
     </div>
   )

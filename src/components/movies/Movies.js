@@ -66,7 +66,7 @@ const onCreate = ()=>{
     const [movie, setMovie] = useState([])
 
     const loadData = ()=>{
-      axios.get('http://localhost:1234/movie')
+      axios.get('http://localhost:9070/movie')
       .then((res)=>{
         setMovie(res.data)
       })

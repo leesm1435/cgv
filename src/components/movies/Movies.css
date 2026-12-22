@@ -114,8 +114,11 @@
   position: relative;
 }
 .Movies .MoviesUl .movieBlock .moviePoster img {
+  -o-object-fit: cover;
+     object-fit: cover;
   display: block;
   width: 100%;
+  max-height: 310px;
   border-radius: 5px;
 }
 .Movies .MoviesUl .movieBlock .moviePoster::after {
