@@ -10,29 +10,63 @@
 }
 .Admin_NoticePage_Wrap > .table_top {
   width: 80%;
-  margin: 10px auto;
+  margin: 20px auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
-.Admin_NoticePage_Wrap > .table_top > input {
-  width: 300px;
-  height: 40px;
+.Admin_NoticePage_Wrap > .table_top > .search_wrap {
+  display: flex;
+  align-items: center;
 }
-.Admin_NoticePage_Wrap > .table_top > button {
-  width: 200px;
-  height: 50px;
-  font-size: 20px;
+.Admin_NoticePage_Wrap > .table_top > .search_wrap > input {
+  width: 300px;
+  height: 45px;
+  padding: 0 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+.Admin_NoticePage_Wrap > .table_top > .search_wrap > input:focus {
+  outline: none;
+  border: 1px solid #E63238;
+}
+.Admin_NoticePage_Wrap > .table_top > .search_wrap > .notice_search_btn {
+  width: 80px;
+  height: 45px;
+  margin-left: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  background: #333;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.Admin_NoticePage_Wrap > .table_top > .search_wrap > .notice_search_btn:hover {
+  background: #555;
+}
+.Admin_NoticePage_Wrap > .table_top > .notice_create_btn {
+  width: 150px;
+  height: 45px;
+  font-size: 17px;
   font-weight: bold;
   background: #E63238;
   color: #fff;
   border: none;
-  border-radius: 10px;
+  border-radius: 5px;
   cursor: pointer;
+  transition: 0.3s;
+}
+.Admin_NoticePage_Wrap > .table_top > .notice_create_btn:hover {
+  background: #b91f25;
 }
 .Admin_NoticePage_Wrap > table {
   width: 80%;
-  margin: 50px auto 50px auto;
+  margin: 50px auto 30px auto;
+  border-collapse: collapse;
 }
 .Admin_NoticePage_Wrap > table > caption {
   display: none;
@@ -49,17 +83,17 @@
   box-sizing: border-box;
 }
 .Admin_NoticePage_Wrap > table > thead > tr > th:first-child {
-  width: 5%;
+  width: 10%;
   border-left: 1px solid #333;
 }
 .Admin_NoticePage_Wrap > table > thead > tr > th:nth-of-type(2) {
   width: 60%;
 }
 .Admin_NoticePage_Wrap > table > thead > tr > th:nth-of-type(3) {
-  width: 10%;
+  width: 15%;
 }
 .Admin_NoticePage_Wrap > table > thead > tr > th:last-of-type {
-  width: 10%;
+  width: 15%;
   border-right: 1px solid #333;
 }
 .Admin_NoticePage_Wrap > table > tbody {
@@ -74,9 +108,54 @@
 .Admin_NoticePage_Wrap > table > tbody > tr > td > .btn {
   height: 30px;
   line-height: 30px;
+  padding: 0 12px;
   border: none;
   border-radius: 5px;
   cursor: pointer;
+}
+.Admin_NoticePage_Wrap > table > tbody > tr > td.no_data {
+  height: 100px;
+  color: #888;
+  font-size: 16px;
+}
+.Admin_NoticePage_Wrap > .pagination {
+  width: 80%;
+  min-height: 35px;
+  margin: 30px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+.Admin_NoticePage_Wrap > .pagination > button {
+  min-width: 35px;
+  height: 35px;
+  padding: 0 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: #f0f0f0;
+  color: #333;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+  flex-shrink: 0;
+}
+.Admin_NoticePage_Wrap > .pagination > button:hover {
+  background: #ddd;
+}
+.Admin_NoticePage_Wrap > .pagination > button.active {
+  background: #E63238;
+  color: #fff;
+  border: 1px solid #E63238;
+  font-weight: bold;
+}
+.Admin_NoticePage_Wrap > .pagination > .page_move_btn {
+  background: #333;
+  color: #fff;
+  border: 1px solid #333;
+}
+.Admin_NoticePage_Wrap > .pagination > .page_move_btn:hover {
+  background: #555;
 }
 
 .notice_update_btn {
@@ -85,10 +164,16 @@
   font-size: 16px;
   font-weight: bold;
 }
+.notice_update_btn:hover {
+  background: #555;
+}
 
 .notice_delete_btn {
   background-color: #E63238;
   color: #fff;
   font-size: 16px;
   font-weight: bold;
+}
+.notice_delete_btn:hover {
+  background: #b91f25;
 }/*# sourceMappingURL=AdminNotice.css.map */

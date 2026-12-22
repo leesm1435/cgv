@@ -1,72 +1,52 @@
-import React, { useState } from 'react'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faChevronLeft, faChevronRight } from "@fortawesome/free-solid-svg-icons";
-import { faPlus, faMinus } from "@fortawesome/free-solid-svg-icons";
-import './Tickets.css'
-import theaterData from '../../data/Region.json';
+
+import React, { useEffect, useState } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import {
+  faChevronLeft,
+  faChevronRight,
+  faPlus,
+  faMinus
+} from '@fortawesome/free-solid-svg-icons';
+import axios from 'axios';
+import './Tickets.css';
+
+const API_URL = 'http://localhost:9070';
 
 function Tickets() {
-  const regionList = theaterData.regions || [];
+  // DB 데이터
+  const [movies, setMovies] = useState([]);
+  const [regions, setRegions] = useState([]);
+  const [theaters, setTheaters] = useState([]);
+  const [auditoriums, setAuditoriums] = useState([]);
+  const [screenings, setScreenings] = useState([]);
 
-  // ['서울', '경기', '인천', ...]
-  const regions = regionList.map((item) => item.region);
+  // 선택 데이터
+  const [selectedMovie, setSelectedMovie] = useState(null);
+  const [selectedRegion, setSelectedRegion] = useState(null);
+  const [selectedTheater, setSelectedTheater] = useState(null);
+  const [selectedAuditorium, setSelectedAuditorium] = useState(null);
+  const [selectedDate, setSelectedDate] = useState('');
+  const [selectedScreening, setSelectedScreening] = useState(null);
 
-  // { '서울': ['강남', ...], '경기': ['경기광주', ...] }
-  const theatersByRegion = regionList.reduce((acc, item) => {
-    acc[item.region] = item.theaters;
-    return acc;
-  }, {});
-
-  const dates = [
-    '11.02(월)', '11.03(화)', '11.04(수)', '11.05(목)',
-    '11.06(금)', '11.07(토)', '11.08(일)', '11.09(월)',
-    '11.10(화)', '11.11(수)', '11.12(목)', '11.13(금)'
-  ];
-  const screens = [
-    { img: '/images/screen01.png', name: 'Dolby Atmos' },
-    { img: '/images/screen02.png', name: 'IMAX' },
-    { img: '/images/screen03.png', name: 'SCREENX' },
-    { img: '/images/screen04.png', name: '4DX' },
-    { img: '/images/screen05.png', name: 'SUITE CINEMA' },
-    { img: '/images/screen06.png', name: 'CINE de CHEF' },
-    { img: '/images/screen07.png', name: 'GOLD CLASS' },
-  ];
-  const timesByScreen = {
-    'Dolby Atmos': ['10:10-12:10', '13:00-15:00', '16:10-18:10', '19:20-21:20'],
-    'IMAX': ['09:30-11:30', '12:20-14:20', '15:20-17:20', '18:30-20:30', '21:40-23:40'],
-    'SCREENX': ['11:00-13:00', '14:20-16:20', '17:40-19:40', '20:50-22:50'],
-    '4DX': ['10:40-12:40', '13:50-15:50', '17:00-19:00', '20:10-22:10'],
-    'SUITE CINEMA': ['12:00-14:00', '15:30-17:30', '19:00-21:00'],
-    'CINE de CHEF': ['11:30-13:30', '15:00-17:00', '18:30-20:30', '21:30-23:30'],
-    'GOLD CLASS': ['10:00-12:00', '13:30-15:30', '17:10-19:10', '20:40-22:40'],
-  };
+  // 인원
   const peopleTypes = ['성인', '청소년', '우대', '경로'];
 
-  const movies = [
-    { img: '/images/Movies01.png', title: '치이카와' },
-    { img: '/images/Movies02.png', title: '최종면접' },
-    { img: '/images/Movies03.png', title: '하트 오브 더 비스트' },
-    { img: '/images/Movies04.png', title: '듄:파트3' },
-    { img: '/images/Movies05.png', title: '전원 사형' },
-    { img: '/images/2.jpg', title: '추천 영화 2' },
-    { img: '/images/3.jpg', title: '추천 영화 3' },
-    { img: '/images/4.jpg', title: '추천 영화 4' },
-  ];
+  const [people, setPeople] = useState({
+    성인: 1,
+    청소년: 0,
+    우대: 0,
+    경로: 0
+  });
 
-  const [selectedMovie, setSelectedMovie] = useState(movies[3]);
-  const [selectedRegion, setSelectedRegion] = useState('서울');
-  const [selectedTheater, setSelectedTheater] = useState('강남');
-  const [selectedDate, setSelectedDate] = useState('11.02(월)');
-  const [selectedScreen, setSelectedScreen] = useState('Dolby Atmos');
-  const [selectedTime, setSelectedTime] = useState(timesByScreen['Dolby Atmos'][0]);
-  const [people, setPeople] = useState({ 성인: 1, 청소년: 0, 우대: 0, 경로: 0 });
-
+  // 좌석
   const [isSeatModalOpen, setIsSeatModalOpen] = useState(false);
   const [selectedSeats, setSelectedSeats] = useState([]);
   const [tempSeats, setTempSeats] = useState([]);
 
   const seatRows = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
   const seatCols = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+  // 임시 좌석 배치
   const disabledSeats = [
     'A3', 'A4', 'A5', 'A6', 'A7',
     'B4', 'B5', 'B6', 'B7',
@@ -75,266 +55,644 @@ function Tickets() {
     'E3', 'E4', 'E5', 'E6', 'E7',
     'F3', 'F4', 'F5', 'F6', 'F7',
     'G3', 'G4', 'G5', 'G6', 'G7',
-    'H3', 'H4', 'H5', 'H6', 'H7',
+    'H3', 'H4', 'H5', 'H6', 'H7'
   ];
 
+  // 슬라이드 인덱스
+  const [movieStartIndex, setMovieStartIndex] = useState(0);
+  const [regionStartIndex, setRegionStartIndex] = useState(0);
+  const [theaterStartIndex, setTheaterStartIndex] = useState(0);
+  const [dateStartIndex, setDateStartIndex] = useState(0);
+
+  // 화면 크기에 따른 영화 포스터 표시 개수
+  const [movieVisibleCount, setMovieVisibleCount] = useState(
+    () => window.innerWidth <= 767 ? 3 : 5
+  );
+
+  // 영화 슬라이드의 마지막 이동 가능 인덱스
+  const maxMovieStartIndex = Math.max(
+    0,
+    movies.length - movieVisibleCount
+  );
+
+  // 영화 슬라이드 이동 비율
+  const movieSlidePercent = 100 / movieVisibleCount;
+
+  // 화면 크기 변경 감지
+  useEffect(() => {
+    const handleResize = () => {
+      setMovieVisibleCount(window.innerWidth <= 767 ? 3 : 5);
+    };
+
+    window.addEventListener('resize', handleResize);
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
+
+  // 영화 개수 또는 화면 크기가 변경되면 이동 인덱스 조정
+  useEffect(() => {
+    setMovieStartIndex((prev) =>
+      Math.min(prev, maxMovieStartIndex)
+    );
+  }, [maxMovieStartIndex]);
+
+  // 이미지 경로
+  const getPosterPath = (poster) => {
+    return poster
+      ? `${process.env.PUBLIC_URL}/images/movieposter/${poster}`
+      : '';
+  };
+
+  // 1. 최초 영화와 지역 불러오기
+  useEffect(() => {
+    const loadInitialData = async () => {
+      try {
+        const [movieRes, regionRes] = await Promise.all([
+          axios.get(`${API_URL}/movies`),
+          axios.get(`${API_URL}/regions`)
+        ]);
+
+        const movieList = movieRes.data;
+        const regionList = regionRes.data;
+
+        setMovies(movieList);
+        setRegions(regionList);
+
+        setSelectedMovie(movieList[0] || null);
+        setSelectedRegion(regionList[0] || null);
+      } catch (error) {
+        console.error('영화 또는 지역 목록 불러오기 실패:', error);
+      }
+    };
+
+    loadInitialData();
+  }, []);
+
+  // 2. 지역 선택 시 극장 불러오기
+  useEffect(() => {
+    const loadTheaters = async () => {
+      if (!selectedRegion) return;
+
+      try {
+        const res = await axios.get(
+          `${API_URL}/theaters/${selectedRegion.region_no}`
+        );
+
+        setTheaters(res.data);
+        setSelectedTheater(res.data[0] || null);
+        setTheaterStartIndex(0);
+      } catch (error) {
+        console.error('극장 목록 불러오기 실패:', error);
+        setTheaters([]);
+        setSelectedTheater(null);
+      }
+    };
+
+    loadTheaters();
+  }, [selectedRegion]);
+
+  // 3. 극장 선택 시 상영관 불러오기
+  useEffect(() => {
+    const loadAuditoriums = async () => {
+      if (!selectedTheater) {
+        setAuditoriums([]);
+        setSelectedAuditorium(null);
+        return;
+      }
+
+      try {
+        const res = await axios.get(
+          `${API_URL}/auditoriums/${selectedTheater.theater_no}`
+        );
+
+        setAuditoriums(res.data);
+
+        // 상영관을 자동 선택하지 않고 직접 선택하도록 변경
+        setSelectedAuditorium(null);
+
+        // 상영관이 바뀌면 기존 상영 일정 초기화
+        setScreenings([]);
+        setSelectedDate('');
+        setSelectedScreening(null);
+        setDateStartIndex(0);
+      } catch (error) {
+        console.error('상영관 목록 불러오기 실패:', error);
+
+        setAuditoriums([]);
+        setSelectedAuditorium(null);
+        setScreenings([]);
+        setSelectedDate('');
+        setSelectedScreening(null);
+      }
+    };
+
+    loadAuditoriums();
+  }, [selectedTheater]);
+
+  // 4. 영화와 상영관 선택 시 상영 일정 불러오기
+  useEffect(() => {
+    const loadScreenings = async () => {
+      if (!selectedMovie || !selectedAuditorium) {
+        setScreenings([]);
+        setSelectedDate('');
+        setSelectedScreening(null);
+        setDateStartIndex(0);
+        return;
+      }
+
+      try {
+        const res = await axios.get(`${API_URL}/screenings`, {
+          params: {
+            movie_no: selectedMovie.no,
+            auditorium_no: selectedAuditorium.auditorium_no
+          }
+        });
+
+        setScreenings(res.data);
+        setSelectedDate('');
+        setSelectedScreening(null);
+        setDateStartIndex(0);
+      } catch (error) {
+        console.error('상영 일정 불러오기 실패:', error);
+
+        setScreenings([]);
+        setSelectedDate('');
+        setSelectedScreening(null);
+      }
+    };
+
+    loadScreenings();
+  }, [selectedMovie, selectedAuditorium]);
+
+  // 날짜 목록
+  const dates = [
+    ...new Set(
+      screenings.map((item) => item.screening_date?.slice(0, 10))
+    )
+  ].sort();
+
+  // 선택 날짜의 상영 시간
+  const times = screenings.filter(
+    (item) => item.screening_date?.slice(0, 10) === selectedDate
+  );
+
+  // 상영관 종류 이름 표시
+  const getScreenName = (type) => {
+    const names = {
+      일반관: '일반관',
+      dolby: 'DOLBY',
+      imax: 'IMAX',
+      screenx: 'SCREENX',
+      '4dx': '4DX',
+      suitecinema: 'SUITE CINEMA',
+      goldclass: 'GOLD CLASS'
+    };
+
+    return names[type] || type;
+  };
+
+  // 날짜 표시
+  const formatDate = (date) => {
+    if (!date) return '';
+
+    const [year, month, day] = date.split('-');
+    const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+
+    const week = new Date(
+      Number(year),
+      Number(month) - 1,
+      Number(day)
+    ).getDay();
+
+    return `${month}.${day}(${dayNames[week]})`;
+  };
+
+  // 시간 표시
+  const formatTime = (time) => {
+    return time ? time.slice(0, 5) : '';
+  };
+
+  // 지역 선택
+  const handleRegionClick = (region) => {
+    setSelectedRegion(region);
+    setSelectedTheater(null);
+    setSelectedAuditorium(null);
+    setAuditoriums([]);
+    setScreenings([]);
+    setSelectedDate('');
+    setSelectedScreening(null);
+    setSelectedSeats([]);
+    setDateStartIndex(0);
+  };
+
+  // 극장 선택
+  const handleTheaterClick = (theater) => {
+    setSelectedTheater(theater);
+    setSelectedAuditorium(null);
+    setAuditoriums([]);
+    setScreenings([]);
+    setSelectedDate('');
+    setSelectedScreening(null);
+    setSelectedSeats([]);
+    setDateStartIndex(0);
+  };
+
+  // 영화 선택
+  const handleMovieClick = (movie) => {
+    setSelectedMovie(movie);
+    setSelectedDate('');
+    setSelectedScreening(null);
+    setSelectedSeats([]);
+    setDateStartIndex(0);
+  };
+
+  // 상영관 선택
+  const handleAuditoriumClick = (auditorium) => {
+    setSelectedAuditorium(auditorium);
+    setSelectedDate('');
+    setSelectedScreening(null);
+    setSelectedSeats([]);
+    setDateStartIndex(0);
+  };
+
+  // 인원 변경
+  const handlePeopleChange = (type, delta) => {
+    setPeople((prev) => ({
+      ...prev,
+      [type]: Math.max(0, prev[type] + delta)
+    }));
+  };
+
+  const totalPeople = Object.values(people).reduce(
+    (sum, count) => sum + count,
+    0
+  );
+
+  const peopleText = peopleTypes
+    .filter((type) => people[type] > 0)
+    .map((type) => `${type} ${people[type]}명`)
+    .join(', ') || '선택 안함';
+
+  // 좌석 모달 열기
   const handleOpenSeatModal = () => {
+    if (!selectedScreening) {
+      alert('상영 날짜와 시간을 먼저 선택해주세요.');
+      return;
+    }
+
     setTempSeats(selectedSeats);
     setIsSeatModalOpen(true);
   };
 
+  // 좌석 선택
   const handleToggleSeat = (seatId) => {
     if (disabledSeats.includes(seatId)) return;
+
     setTempSeats((prev) => {
       if (prev.includes(seatId)) {
-        return prev.filter((s) => s !== seatId);
+        return prev.filter((seat) => seat !== seatId);
       }
+
       if (prev.length >= 8) {
         alert('최대 8좌석까지 선택 가능합니다.');
         return prev;
       }
+
       return [...prev, seatId];
     });
   };
 
+  // 좌석 선택 완료
   const handleConfirmSeats = () => {
+    if (tempSeats.length !== totalPeople) {
+      alert('선택한 인원과 좌석 수가 일치해야 합니다.');
+      return;
+    }
+
     setSelectedSeats(tempSeats);
     setIsSeatModalOpen(false);
   };
 
-  const [movieStartIndex, setMovieStartIndex] = useState(0);
-  const [regionStartIndex, setRegionStartIndex] = useState(0); // 👈 지역 슬라이드 인덱스 추가
-  const [theaterStartIndex, setTheaterStartIndex] = useState(0);
-  const [dateStartIndex, setDateStartIndex] = useState(0);
+  // 예매하기
+  const handleBooking = async () => {
+    if (!selectedScreening) {
+      alert('상영 날짜와 시간을 선택해주세요.');
+      return;
+    }
 
-  const handleRegionClick = (region) => {
-    setSelectedRegion(region);
-    setSelectedTheater(theatersByRegion[region]?.[0] || '');
-    setTheaterStartIndex(0);
-  };
+    if (totalPeople < 1) {
+      alert('예매 인원을 선택해주세요.');
+      return;
+    }
 
-  const theaters = theatersByRegion[selectedRegion] || [];
-  const times = timesByScreen[selectedScreen] || [];
+    if (selectedSeats.length !== totalPeople) {
+      alert('인원수와 좌석 수를 확인해주세요.');
+      return;
+    }
 
-  const handleScreenClick = (screenName) => {
-    setSelectedScreen(screenName);
-    const nextTimes = timesByScreen[screenName] || [];
-    if (nextTimes.length > 0) {
-      setSelectedTime(nextTimes[0]);
+    const userId = sessionStorage.getItem('user_id');
+
+    if (!userId) {
+      alert('로그인이 필요합니다.');
+      return;
+    }
+
+    try {
+      await axios.post(`${API_URL}/bookings`, {
+        screening_no: selectedScreening.screening_no,
+        booking_date: selectedScreening.screening_date,
+        people_count: totalPeople,
+        seat_no: selectedSeats.join(','),
+        user_id: userId
+      });
+
+      alert('예매가 완료되었습니다.');
+      setSelectedSeats([]);
+    } catch (error) {
+      console.error('예매 실패:', error);
+
+      if (error.response?.status === 409) {
+        alert('이미 예약된 좌석이 포함되어 있습니다. 좌석을 다시 선택해주세요.');
+      } else {
+        alert('예매에 실패했습니다. 다시 시도해주세요.');
+      }
     }
   };
-
-  const handlePeopleChange = (type, delta) => {
-    setPeople((prev) => ({
-      ...prev,
-      [type]: Math.max(0, prev[type] + delta),
-    }));
-  };
-
-  const peopleText =
-    peopleTypes
-      .filter((type) => people[type] > 0)
-      .map((type) => `${type} ${people[type]}명`)
-      .join(', ') || '선택 안함';
 
   return (
     <>
       <section
-        className='Tickets'
+        className="Tickets"
         style={{
-          '--bg-img': `url(${process.env.PUBLIC_URL}${selectedMovie.img})`,
+          '--bg-img': selectedMovie?.movie_poster
+            ? `url("${getPosterPath(selectedMovie.movie_poster)}")`
+            : 'none'
         }}
       >
-        <div className='Tickets_inner'>
+        <div className="Tickets_inner">
 
-          <div className='Tickets_left'>
+          <div className="Tickets_left">
 
-            <div className='Tickets_movie'>
+            {/* 영화 */}
+            <div className="Tickets_movie">
               <h2>영화</h2>
               <ul>
                 <button
-                  type='button'
+                  type="button"
                   aria-label="이전"
                   className={movieStartIndex === 0 ? 'disabled' : ''}
-                  onClick={() => setMovieStartIndex((prev) => Math.max(0, prev - 1))}
+                  disabled={movieStartIndex === 0}
+                  onClick={() => setMovieStartIndex((prev) =>
+                    Math.max(0, prev - 1)
+                  )}
                 >
                   <FontAwesomeIcon icon={faChevronLeft} />
                 </button>
-                <div className='slider_window'>
+
+                <div className="slider_window">
                   <div
-                    className='slider_track'
-                    style={{ transform: `translateX(-${movieStartIndex * 20}%)` }}
+                    className="slider_track"
+                    style={{
+                      transform: `translateX(-${movieStartIndex * movieSlidePercent}%)`
+                    }}
                   >
                     {movies.map((movie) => (
                       <li
-                        key={movie.img}
-                        className={selectedMovie.img === movie.img ? 'active' : ''}
-                        onClick={() => setSelectedMovie(movie)}
+                        key={movie.no}
+                        className={selectedMovie?.no === movie.no ? 'active' : ''}
+                        onClick={() => handleMovieClick(movie)}
                       >
-                        <img src={`${process.env.PUBLIC_URL}${movie.img}`} alt={movie.title} />
+                        <img
+                          src={getPosterPath(movie.movie_poster)}
+                          alt={movie.movie_title}
+                        />
                       </li>
                     ))}
                   </div>
                 </div>
+
                 <button
-                  type='button'
+                  type="button"
                   aria-label="다음"
-                  className={movieStartIndex + 5 >= movies.length ? 'disabled' : ''}
-                  onClick={() => setMovieStartIndex((prev) => (prev + 5 < movies.length ? prev + 1 : prev))}
+                  className={
+                    movieStartIndex >= maxMovieStartIndex ? 'disabled' : ''
+                  }
+                  disabled={movieStartIndex >= maxMovieStartIndex}
+                  onClick={() => setMovieStartIndex((prev) =>
+                    Math.min(maxMovieStartIndex, prev + 1)
+                  )}
                 >
                   <FontAwesomeIcon icon={faChevronRight} />
                 </button>
               </ul>
-            </div>{/*-------------영화------------*/}
+            </div>
 
-            <div className='Tickets_region'>
+            {/* 지역 */}
+            <div className="Tickets_region">
               <h2>지역</h2>
               <ul>
                 <button
-                  type='button'
+                  type="button"
                   aria-label="이전"
                   className={regionStartIndex === 0 ? 'disabled' : ''}
                   onClick={() => setRegionStartIndex((prev) => Math.max(0, prev - 1))}
                 >
                   <FontAwesomeIcon icon={faChevronLeft} />
                 </button>
-                <div className='slider_window'>
+
+                <div className="slider_window">
                   <div
-                    className='slider_track'
+                    className="slider_track"
                     style={{ transform: `translateX(-${regionStartIndex * 12.5}%)` }}
                   >
                     {regions.map((region) => (
                       <li
-                        key={region}
-                        className={selectedRegion === region ? 'active' : ''}
+                        key={region.region_no}
+                        className={selectedRegion?.region_no === region.region_no ? 'active' : ''}
                         onClick={() => handleRegionClick(region)}
                       >
-                        {region}
+                        {region.region_name}
                       </li>
                     ))}
                   </div>
                 </div>
+
                 <button
-                  type='button'
+                  type="button"
                   aria-label="다음"
                   className={regionStartIndex + 8 >= regions.length ? 'disabled' : ''}
-                  onClick={() => setRegionStartIndex((prev) => (prev + 8 < regions.length ? prev + 1 : prev))}
+                  onClick={() => setRegionStartIndex((prev) =>
+                    prev + 8 < regions.length ? prev + 1 : prev
+                  )}
                 >
                   <FontAwesomeIcon icon={faChevronRight} />
                 </button>
               </ul>
-            </div>{/*-------------지역------------*/}
+            </div>
 
-            <div className='Tickets_theater'>
+            {/* 극장 */}
+            <div className="Tickets_theater">
               <h2>극장</h2>
               <ul>
                 <button
-                  type='button'
+                  type="button"
                   aria-label="이전"
                   className={theaterStartIndex === 0 ? 'disabled' : ''}
                   onClick={() => setTheaterStartIndex((prev) => Math.max(0, prev - 1))}
                 >
                   <FontAwesomeIcon icon={faChevronLeft} />
                 </button>
-                <div className='slider_window'>
+
+                <div className="slider_window">
                   <div
-                    className='slider_track'
+                    className="slider_track"
                     style={{ transform: `translateX(-${theaterStartIndex * 12.5}%)` }}
                   >
                     {theaters.map((theater) => (
                       <li
-                        key={theater}
-                        className={selectedTheater === theater ? 'active' : ''}
-                        onClick={() => setSelectedTheater(theater)}
+                        key={theater.theater_no}
+                        className={selectedTheater?.theater_no === theater.theater_no ? 'active' : ''}
+                        onClick={() => handleTheaterClick(theater)}
                       >
-                        {theater}
+                        {theater.theater_name}
                       </li>
                     ))}
                   </div>
                 </div>
+
                 <button
-                  type='button'
+                  type="button"
                   aria-label="다음"
                   className={theaterStartIndex + 8 >= theaters.length ? 'disabled' : ''}
-                  onClick={() => setTheaterStartIndex((prev) => (prev + 8 < theaters.length ? prev + 1 : prev))}
+                  onClick={() => setTheaterStartIndex((prev) =>
+                    prev + 8 < theaters.length ? prev + 1 : prev
+                  )}
                 >
                   <FontAwesomeIcon icon={faChevronRight} />
                 </button>
               </ul>
-            </div>{/*-------------극장------------*/}
+            </div>
 
-            <div className='Tickets_date'>
+            {/* 상영관 - 날짜보다 먼저 선택 */}
+            <div className="Tickets_screen">
+              <h2>상영관</h2>
+              <ul>
+                {auditoriums.length > 0 ? (
+                  auditoriums.map((auditorium) => (
+                    <li
+                      key={auditorium.auditorium_no}
+                      className={
+                        selectedAuditorium?.auditorium_no === auditorium.auditorium_no
+                          ? 'active'
+                          : ''
+                      }
+                      onClick={() => handleAuditoriumClick(auditorium)}
+                    >
+                      <span>{getScreenName(auditorium.auditorium_type)}</span>
+                    </li>
+                  ))
+                ) : (
+                  <li className="empty">
+                    극장을 먼저 선택해주세요.
+                  </li>
+                )}
+              </ul>
+            </div>
+
+            {/* 날짜 - 상영관 선택 후 표시 */}
+            <div className="Tickets_date">
               <h2>날짜</h2>
               <ul>
                 <button
-                  type='button'
+                  type="button"
                   aria-label="이전"
                   className={dateStartIndex === 0 ? 'disabled' : ''}
+                  disabled={dateStartIndex === 0}
                   onClick={() => setDateStartIndex((prev) => Math.max(0, prev - 1))}
                 >
                   <FontAwesomeIcon icon={faChevronLeft} />
                 </button>
-                <div className='slider_window'>
+
+                <div className="slider_window">
                   <div
-                    className='slider_track'
+                    className="slider_track"
                     style={{ transform: `translateX(-${dateStartIndex * 12.5}%)` }}
                   >
                     {dates.map((date) => (
                       <li
                         key={date}
                         className={selectedDate === date ? 'active' : ''}
-                        onClick={() => setSelectedDate(date)}
+                        onClick={() => {
+                          setSelectedDate(date);
+                          setSelectedScreening(null);
+                          setSelectedSeats([]);
+                        }}
                       >
-                        {date}
+                        {formatDate(date)}
                       </li>
                     ))}
+
+                    {!selectedAuditorium && (
+                      <li className="empty">
+                        상영관을 먼저 선택해주세요.
+                      </li>
+                    )}
+
+                    {selectedAuditorium && dates.length === 0 && (
+                      <li className="empty">
+                        등록된 상영 날짜가 없습니다.
+                      </li>
+                    )}
                   </div>
                 </div>
+
                 <button
-                  type='button'
+                  type="button"
                   aria-label="다음"
                   className={dateStartIndex + 8 >= dates.length ? 'disabled' : ''}
-                  onClick={() => setDateStartIndex((prev) => (prev + 8 < dates.length ? prev + 1 : prev))}
+                  disabled={dateStartIndex + 8 >= dates.length}
+                  onClick={() => setDateStartIndex((prev) =>
+                    prev + 8 < dates.length ? prev + 1 : prev
+                  )}
                 >
                   <FontAwesomeIcon icon={faChevronRight} />
                 </button>
               </ul>
-            </div>{/*-------------날짜------------*/}
+            </div>
 
-            <div className='Tickets_screen'>
-              <h2>상영관</h2>
-              <ul>
-                {screens.map((screen) => (
-                  <li
-                    key={screen.name}
-                    className={selectedScreen === screen.name ? 'active' : ''}
-                    onClick={() => handleScreenClick(screen.name)}
-                  >
-                    <img
-                      src={`${process.env.PUBLIC_URL}${screen.img}`}
-                      alt={screen.name}
-                    />
-                  </li>
-                ))}
-              </ul>
-            </div>{/*-------------상영관------------*/}
-
-            <div className='Tickets_time'>
+            {/* 시간 */}
+            <div className="Tickets_time">
               <h2>시간</h2>
               <ul>
-                {times.map((time) => (
+                {times.map((screening) => (
                   <li
-                    key={time}
-                    className={selectedTime === time ? 'active' : ''}
-                    onClick={() => setSelectedTime(time)}
+                    key={screening.screening_no}
+                    className={
+                      selectedScreening?.screening_no === screening.screening_no
+                        ? 'active'
+                        : ''
+                    }
+                    onClick={() => {
+                      setSelectedScreening(screening);
+                      setSelectedSeats([]);
+                    }}
                   >
-                    {time}
+                    {formatTime(screening.screening_time)}
                   </li>
                 ))}
-              </ul>
-            </div>{/*-------------시간------------*/}
 
-            <div className='Tickets_people'>
+                {selectedDate && times.length === 0 && (
+                  <li className="empty">
+                    해당 날짜에 상영 일정이 없습니다.
+                  </li>
+                )}
+              </ul>
+            </div>
+
+            {/* 인원 */}
+            <div className="Tickets_people">
               <ul>
                 {peopleTypes.map((type) => (
                   <li key={type}>
@@ -353,52 +711,84 @@ function Tickets() {
                   </li>
                 ))}
               </ul>
-            </div>{/*-------------인원------------*/}
+            </div>
 
-          </div>{/*왼쪽박스*/}
+          </div>
 
-          <div className='Tickets_right'>
+          {/* 오른쪽 예매 정보 */}
+          <div className="Tickets_right">
             <figure>
-              <img
-                src={`${process.env.PUBLIC_URL}${selectedMovie.img}`}
-                alt={selectedMovie.title}
-              />
+              {selectedMovie && (
+                <img
+                  src={getPosterPath(selectedMovie.movie_poster)}
+                  alt={selectedMovie.movie_title}
+                />
+              )}
 
               <div>
-                <p>영화&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{selectedMovie.title}</p>
-                <p>지역&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{selectedRegion}</p>
-                <p>극장&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CGV{selectedTheater}</p>
-                <p>날짜&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{selectedDate}</p>
-                <p>상영관&nbsp;&nbsp;&nbsp;{selectedScreen}</p>
-                <p>시간&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{selectedTime.replace('-', ' ~ ')}</p>
-                <p>인원&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{peopleText}</p>
-                <p>좌석&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{selectedSeats.length > 0 ? selectedSeats.join(', ') : '미선택'}</p>
+                <p>영화　　{selectedMovie?.movie_title || '선택 안함'}</p>
+                <p>지역　　{selectedRegion?.region_name || '선택 안함'}</p>
+                <p>극장　　{selectedTheater?.theater_name || '선택 안함'}</p>
+                <p>
+                  상영관　{selectedAuditorium
+                    ? getScreenName(selectedAuditorium.auditorium_type)
+                    : '선택 안함'}
+                </p>
+                <p>
+                  날짜　　{selectedDate ? formatDate(selectedDate) : '선택 안함'}
+                </p>
+                <p>
+                  시간　　{selectedScreening
+                    ? formatTime(selectedScreening.screening_time)
+                    : '선택 안함'}
+                </p>
+                <p>인원　　{peopleText}</p>
+                <p>
+                  좌석　　{selectedSeats.length > 0
+                    ? selectedSeats.join(', ')
+                    : '미선택'}
+                </p>
               </div>
-              <button type='button' onClick={handleOpenSeatModal}>자리선택</button>
-              <button type='button'>예매하기</button>
-            </figure>
-          </div>{/*오른쪽박스*/}
 
-        </div>{/*이너박스*/}
+              <button type="button" onClick={handleOpenSeatModal}>
+                자리선택
+              </button>
+
+              <button type="button" onClick={handleBooking}>
+                예매하기
+              </button>
+            </figure>
+          </div>
+
+        </div>
       </section>
 
+      {/* 좌석 선택 모달 */}
       {isSeatModalOpen && (
-        <div className='seat_modal_overlay' onClick={() => setIsSeatModalOpen(false)}>
-          <div className='seat_modal' onClick={(e) => e.stopPropagation()}>
-            <div className='seat_screen'>
-              <div className='screen_line'></div>
+        <div
+          className="seat_modal_overlay"
+          onClick={() => setIsSeatModalOpen(false)}
+        >
+          <div
+            className="seat_modal"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="seat_screen">
+              <div className="screen_line"></div>
               <span>SCREEN</span>
             </div>
-            <div className='seat_grid'>
+
+            <div className="seat_grid">
               {seatRows.map((row) =>
                 seatCols.map((col) => {
                   const seatId = `${row}${col}`;
                   const isDisabled = disabledSeats.includes(seatId);
                   const isSelected = tempSeats.includes(seatId);
+
                   return (
                     <button
                       key={seatId}
-                      type='button'
+                      type="button"
                       disabled={isDisabled}
                       className={`seat_btn ${isDisabled ? 'disabled' : ''} ${isSelected ? 'selected' : ''}`}
                       onClick={() => handleToggleSeat(seatId)}
@@ -409,11 +799,21 @@ function Tickets() {
                 })
               )}
             </div>
-            <div className='seat_actions'>
-              <button type='button' className='btn_close' onClick={() => setIsSeatModalOpen(false)}>
+
+            <div className="seat_actions">
+              <button
+                type="button"
+                className="btn_close"
+                onClick={() => setIsSeatModalOpen(false)}
+              >
                 닫기
               </button>
-              <button type='button' className='btn_confirm' onClick={handleConfirmSeats}>
+
+              <button
+                type="button"
+                className="btn_confirm"
+                onClick={handleConfirmSeats}
+              >
                 선택하기
               </button>
             </div>
@@ -421,7 +821,7 @@ function Tickets() {
         </div>
       )}
     </>
-  )
+  );
 }
 
-export default Tickets
+export default Tickets;

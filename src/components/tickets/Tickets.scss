@@ -1,648 +1,817 @@
+
 @charset "utf-8";
 
-.Tickets{width: 100%;}
-.Tickets_inner{width: 1200px; margin: 0 auto; display: flex; margin-top: 50px; margin-bottom: 50px;}
-.Tickets_left{width: 77%;box-sizing: border-box; margin-right: 20px;}
-h2{margin-bottom:10px; font-size: 18px; font-weight: 500;}
-
-.Tickets_movie ul{
-  display: flex; justify-content: space-between; margin-bottom: 40px;
-  button{background: none; border: none; font-size: 24px; cursor: pointer; color: #868686;}
-  li{
-    width: 134px; height: 193px;
-    img{
-      width: 100%;}
-  }//li
-}//ul
-
-.Tickets_region ul, .Tickets_theater ul, .Tickets_date ul{
-  width:100%; display: flex; justify-content: space-between; margin-bottom: 40px;
-  button{
-    background: none;
-    border: none;
-    color: #868686;
-    cursor: pointer;
-    svg{font-size: 16px;}
-  }
-  li{
-    width: 96px; height: 43px;
-    text-align: center;
-    line-height: 43px;
-    border: 1px solid #bebebe;
-    border-radius: 10px;
-    background: #fff;
-    color: #333;
-    font-size:14px;
-  }//li
-}//ul
-
-.Tickets_screen ul{
-  width:830px; display: flex; justify-content: space-between; margin-bottom: 40px;
-  li{
-    width: 110px; height: 38px;
-    text-align: center;
-    line-height: 50px;
-    border-radius: 10px;
-    background: #fff;
-    border: none;
-    color: #333;
-    font-size:14px;
-    background: #b1b1b1;
-    img{ width: 90px;}
-  }//li
-  li:nth-child(4) img,li:nth-child(5) img{
-    width: 70px; 
-  }
-}//ul
-
-.Tickets_time ul{
-  width:420px; display: flex; justify-content: space-between; margin-bottom: 40px;
-  li{
-    width: 96px; height: 50px;
-    text-align: center;
-    line-height: 43px;
-    border-radius: 10px;
-    border: 1px solid #bebebe;
-    background: #fff;
-    color: #333;
-    font-size:14px;
-  }//li
-}//ul
-
-.Tickets_people ul{
-  width: 450px;
-  display: flex;
-  text-align: center;
-  justify-content: space-between;
-  li{
-    width: 96px;
-    p{margin-bottom: 10px;}
-    div{
-      line-height: 30px;
-      background: #fff;
-      border-radius: 50px;
-      border: 1px solid #bebebe;
-      color: #333;
-      span{
-        margin: 0 10px 0 10px;
-      }
-    }
-  }
-}
-
-
-.Tickets_right{
-  width: 23%;
-  figure{
-    height: 83%;
-    background: #121212;
-  }
-  img{
-    width: 100%;
-  }
-  div{
-    width: 100%;
-    margin: 20px 0;}
-  p{
-    margin: 10px;
-    color: #fff;
-    font-weight: 300;
-  }
-  button{
-  background: #E63238;
-  color: #fff;
-  width: 90%; height: 45px;
-  font-size: 15px;
-  border-radius: 5px;
-  border: none;
-  display: block;
-  margin: 10px auto;
-  }
-  }//pc 끝
-
-
-@media screen and (min-width:768px) and (max-width:1024px) {
-  .Tickets{width: 100%;}
-  .Tickets_inner{width: 96%; margin: 0 auto; display: flex; margin-top: 50px; margin-bottom: 50px;}
-  .Tickets_left{width: 77%;box-sizing: border-box; margin-right: 20px;}
-  h2{margin-bottom:10px; font-size: 16px; font-weight: 500;}
-
-  .Tickets_movie ul{
+.Tickets {
+  position: relative;
+  isolation: isolate;
   width: 100%;
-  display: flex; justify-content: space-between; margin-bottom: 40px;
-  button{background: none; border: none; font-size: 24px;}
-  li{
-    width: 20%; height: 193px;
-    margin-right: 1%;
-    box-sizing: border-box;
-    img{
-      width: 100%;}
-  }//li
-  li:nth-child(6){margin: 0;}
-  }//ul
+  min-height: 100vh;
+  padding: 120px 0 100px;
+  background: #09090d;
+  color: #f5f5f5;
+  font-size: 1rem;
+  overflow: hidden;
 
-  .Tickets_region ul, .Tickets_theater ul, .Tickets_date ul{
-  width:100%; display: flex; margin-bottom: 40px;
-  button{
-    background: none;
-    border: none;
-    color: #868686;
-    cursor: pointer;
-    svg{font-size: 16px;}
+  // 선택한 영화 포스터 배경
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: -30px;
+    background-image: var(--bg-img);
+    background-repeat: no-repeat;
+    background-position: center 25%;
+    background-size: cover;
+    filter: blur(15px) brightness(0.85);
+    transform: scale(1.08);
+    opacity: 0.9;
+    pointer-events: none;
   }
-  li{
-    height: 43px;
-    box-sizing: border-box;
-    text-align: center;
-    line-height: 43px;
-    border-radius: 10px;
-    background: #fff;
-    border: 1px solid #bebebe;
-    color: #333;
-    font-size: 11.5px;
-    letter-spacing: -0.7px;
-    padding: 0 2px;
-    white-space: nowrap;
-  }//li
-  }//ul
 
-  .Tickets_screen ul{
-  width:100%; display: flex; justify-content: space-between; margin-bottom: 40px;
-  li{
-    width: 14%; height: 40px;
-    margin-right: 0.8%;
-    box-sizing: border-box;
-    text-align: center;
-    line-height: 50px;
-    border-radius: 10px;
-    background: #fff;
-    border: 1px solid #bebebe;
-    color: #333;
-    font-size:12px;
-    background: #b1b1b1;
-    img{ width: 90px;}
-  }//li
-  li:last-child{margin: 0;}
-  li:nth-child(4) img,li:nth-child(5) img{
-    width: 70px; 
-  }
-  }//ul
+  // 어두운 오버레이와 붉은 조명
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    pointer-events: none;
 
-  .Tickets_time ul{
-  width:50%; display: flex; justify-content: space-between; margin-bottom: 40px;
-  li{
-    width: 90%; height: 50px;
-    margin-right: 2%;
-    text-align: center;
-    line-height: 43px;
-    border-radius: 10px;
-    background: #fff;
-    border: 1px solid #bebebe;
-    color: #333;
-    font-size:13px;
-  }//li
-  }//ul
+    background:
+      radial-gradient(
+        ellipse at 80% 15%,
+        rgba(190, 20, 30, 0.12),
+        transparent 45%
+      ),
+      radial-gradient(
+        ellipse at 10% 75%,
+        rgba(120, 15, 30, 0.1),
+        transparent 45%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(5, 5, 9, 0.2) 0%,
+        rgba(8, 8, 13, 0.35) 50%,
+        rgba(5, 5, 9, 0.55) 100%
+      );
+  }
 
-  .Tickets_people ul{
-  width: 400px;
-  display: flex;
-  text-align: center;
-  justify-content: space-between;
-  li{
-    width: 90px;
-    p{margin-bottom: 10px; font-size: 13px;}
-    div{
-      line-height: 30px;
-      background: #fff;
-      border-radius: 50px;
-      border: 1px solid #bebebe;
-      color: #333;
-      svg{font-size: 13px;}
-      span{
-        margin: 0 10px 0 10px;
-      }
-    }
-  }
-}
-  .Tickets_right{
-  margin-left: 0;
-  width: 23%;
-  figure{
-    width: 100%;
-    height: 82%;
-    background: #121212;
-  }
-  img{
-    width: 100%;
-  }
-  div{
-    width: 100%;
-    margin: 20px 0;}
-  p{
-    margin: 10px;
-    font-size: 14px;
-    color: #fff;
-    font-weight: 300;
-  }
-  button{
-  background: #E63238;
-  color: #fff;
-  width: 90%; height: 45px;
-  font-size: 15px;
-  border-radius: 5px;
-  border: none;
-  display: block;
-  margin: 10px auto;
-  }
-}
-}//태블릿 끝
-
-@media screen and (max-width:767px) {
-  .slider_window {
-    width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    touch-action: pan-x;
-    scrollbar-width: none;
-    &::-webkit-scrollbar {
-      display: none;
-    }
-  }
-  .slider_track {
-    display: flex;
-    gap: 8px;
-    transform: none !important;
-  }
-  .Tickets {
-    width: 100%;
-    padding: 20px 0 40px;
-    background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), var(--bg-img) center / cover no-repeat;
-  }
   .Tickets_inner {
-    width: 92%;
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 1500px;
     margin: 0 auto;
     display: flex;
-    flex-direction: column;
-  }
+    justify-content: space-between;
+    gap: 40px;
+  } // Tickets_inner
+
   .Tickets_left {
-    width: 100%;
-    margin-right: 0;
-    box-sizing: border-box;
-  }
+    width: 68%;
+    min-width: 0;
+  } // Tickets_left
+
   h2 {
-    margin-bottom: 10px;
-    font-size: 14px;
-    font-weight: 500;
-    color: #fff;
-  }
-
-  .Tickets_movie {
-    h2 {
-      display: none;
-    }
-    ul {
-      width: 100%;
-      display: flex;
-      justify-content: flex-start;
-      gap: 8px;
-      margin-bottom: 24px;
-      overflow-x: auto;
-      overflow-y: hidden;
-      touch-action: pan-x;
-      scrollbar-width: none;
-      &::-webkit-scrollbar {
-        display: none;
-      }
-      button {
-        display: none;
-      }
-      li {
-        flex: 0 0 32%;
-        width: 32%;
-        height: auto;
-        margin-right: 0;
-        img {
-          width: 100%;
-          display: block;
-          border-radius: 4px;
-        }
-      }
-    }
-  }
-
-  .Tickets_region ul,
-  .Tickets_theater ul,
-  .Tickets_date ul,
-  .Tickets_screen ul,
-  .Tickets_time ul {
-    width: 100%;
-    margin-left: 0;
     margin-bottom: 20px;
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    gap: 8px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    touch-action: pan-x;
-    scrollbar-width: none;
-    &::-webkit-scrollbar {
-      display: none;
-    }
-    button {
-      display: none;
-    }
-    li {
-      flex: 0 0 auto;
-      width: auto;
-      min-width: 64px;
-      height: 34px;
-      padding: 0 14px;
-      margin: 0;
-      border-radius: 6px;
-      background: #696969;
-      color: #fff;
-      font-size: 12px;
-      border: none;
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.5px;
+  } // h2
+
+  .Tickets_movie,
+  .Tickets_region,
+  .Tickets_theater,
+  .Tickets_date {
+    margin-bottom: 35px;
+
+    > ul {
       display: flex;
       align-items: center;
-      justify-content: center;
-      white-space: nowrap;
-      box-sizing: border-box;
-      &.active {
-        background: #fff;
-        color: #000;
-        font-weight: 600;
-        img{
-          filter:contrast(0);
+      gap: 15px;
+      padding: 0;
+      list-style: none;
+
+      > button {
+        flex-shrink: 0;
+        width: 35px;
+        height: 35px;
+        border: 1px solid #454550;
+        border-radius: 50%;
+        background: rgba(35, 35, 45, 0.85);
+        color: #ddd;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: 0.2s;
+
+        &:hover:not(:disabled) {
+          border-color: #e71a0f;
+          color: #ff5148;
+          background: #30232a;
+        }
+
+        &.disabled,
+        &:disabled {
+          opacity: 0.3;
+          cursor: default;
         }
       }
     }
-  }
+  } // Tickets_movie, Tickets_region, Tickets_theater, Tickets_date
 
-  .Tickets_screen ul li img {
-    height: 16px;
-    width: auto;
-    display: block;
-  }
-
-  .Tickets_time ul li {
-    width: 110px;
-    min-width: 110px;
-  }
-
-  .Tickets_people {
-    margin-bottom: 24px;
-    ul {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      li {
-        flex: 1;
-        text-align: center;
-        p {
-          font-size: 12px;
-          color: #fff;
-          margin-bottom: 6px;
-        }
-        div {
-          height: 28px;
-          background: #fff;
-          color: #000;
-          border-radius: 20px;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          padding: 0 10px;
-          font-size: 12px;
-          font-weight: 500;
-        }
-      }
-    }
-  }
-
-  .Tickets_right {
-    width: 100%;
-    margin-left: 0;
-    figure {
-      width: 100%;
-      height: auto;
-      background: rgba(18, 18, 18, 0.9);
-      border-radius: 12px;
-      padding: 20px;
-      box-sizing: border-box;
-    }
-    img {
-      display: none;
-    }
-    div {
-      width: 100%;
-      margin: 0 0 16px 0;
-    }
-    p {
-      margin: 6px 0;
-      font-size: 13px;
-      color: #fff;
-      font-weight: 300;
-    }
-    button {
-      background: #E63238;
-      color: #fff;
-      width: 100%;
-      height: 42px;
-      font-size: 14px;
-      font-weight: 500;
-      border-radius: 6px;
-      border: none;
-      display: block;
-      margin: 8px 0 0;
-    }
-  }
-}//모바일 끝
-
-@media screen and (min-width: 768px) {
-  .Tickets_region ul,
-  .Tickets_theater ul,
-  .Tickets_date ul {
-    width: 100%;
-    display: flex;
-    margin-bottom: 40px;
-  }
-
-  .Tickets_region ul li,
-  .Tickets_theater ul li,
-  .Tickets_date ul li {
-    height: 43px;
-    box-sizing: border-box;
-    padding: 0 4px;  
-    font-size: 12px; 
-    letter-spacing: -0.5px; 
-    white-space: nowrap; 
-  }
-
-  .Tickets li,
-  .Tickets button {
-    cursor: pointer;
-    transition: all 0.25s ease;
-  }
   .slider_window {
     flex: 1;
+    min-width: 0;
+    width: 100%;
     overflow: hidden;
-  }
+  } // slider_window
+
   .slider_track {
     display: flex;
-    transition: transform 0.35s ease;
-  }
-  .Tickets_movie .slider_track li {
-    flex: 0 0 20%;
-    width: 20%;
-    margin-right: 0;
-    padding: 0 6px;
-    box-sizing: border-box;
-    height: auto;
-  }
-  .Tickets_region .slider_track li,
-  .Tickets_theater .slider_track li,
-  .Tickets_date .slider_track li {
-    flex: 0 0 calc(12.5% - 6px);
-    margin: 0 3px;
-    box-sizing: border-box;
-  }
-  .Tickets_theater ul,
-  .Tickets_time ul {
-    justify-content: flex-start;
-  }
-  .Tickets_time ul {
-    gap: 12px;
-  }
-  .Tickets_time ul li {
-    width: 110px;
-    flex: 0 0 110px;
-    box-sizing: border-box;
-  }
-  .Tickets_region ul li.active,
-  .Tickets_theater ul li.active,
-  .Tickets_date ul li.active,
-  .Tickets_time ul li.active {
-    background: #121212;
-    color: #fff;
-    border-color: #121212;
-  }
-  .Tickets_screen ul li.active {
-    background: #121212;
-  }
-  .Tickets_region ul button.disabled,
-  .Tickets_movie ul button.disabled,
-  .Tickets_theater ul button.disabled,
-  .Tickets_date ul button.disabled {
-    color: #d9d9d9;
-    cursor: default;
-  }
+    align-items: center;
+    transition: transform 0.3s ease;
+    will-change: transform;
 
+    > li {
+      flex: 0 0 20%;
+      box-sizing: border-box;
+      min-width: 0;
+      cursor: pointer;
+      text-align: center;
+      font-size: 1rem;
+    }
+  } // slider_track
 
+  .Tickets_movie {
+    .slider_track {
+      align-items: stretch;
+
+      > li {
+        flex: 0 0 20%;
+        box-sizing: border-box;
+        min-width: 0;
+        padding: 5px;
+
+        img {
+          display: block;
+          width: 100%;
+          aspect-ratio: 2 / 3;
+          object-fit: cover;
+          border: 3px solid transparent;
+          border-radius: 5px;
+          transition: 0.2s;
+          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        &.active img {
+          border-color: #e71a0f;
+          transform: translateY(-5px);
+          box-shadow:
+            0 8px 20px rgba(0, 0, 0, 0.5),
+            0 0 18px rgba(231, 26, 15, 0.35);
+        }
+      }
+    }
+  } // Tickets_movie
+
+  // 지역, 극장, 날짜 공통 버튼 디자인
+  .Tickets_region,
+  .Tickets_theater,
+  .Tickets_date {
+    .slider_track {
+      > li {
+        flex: 0 0 auto;
+        min-width: 90px;
+        margin: 5px;
+        padding: 12px 18px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 6px;
+        background: rgba(35, 35, 45, 0.85);
+        color: #ddd;
+        text-align: center;
+        white-space: nowrap;
+        font-size: 1rem;
+        transition: 0.2s;
+
+        &.active {
+          border-color: #e71a0f;
+          background: linear-gradient(135deg, #e71a0f, #a90f09);
+          color: #fff;
+          font-weight: 700;
+          box-shadow: 0 4px 15px rgba(231, 26, 15, 0.25);
+        }
+
+        &:hover {
+          border-color: #e71a0f;
+          color: #ff5148;
+          background: rgba(60, 30, 35, 0.9);
+        }
+
+        &.active:hover {
+          background: linear-gradient(135deg, #ff3025, #d01810);
+          color: #fff;
+        }
+      }
+    }
+  } // Tickets_region, Tickets_theater, Tickets_date
+
+  // 상영관 버튼
+  .Tickets_screen {
+    margin-bottom: 35px;
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding: 0;
+      padding-left: 50px;
+      list-style: none;
+
+      li {
+        min-width: 90px;
+        margin: 5px;
+        padding: 12px 18px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 6px;
+        background: rgba(35, 35, 45, 0.85);
+        color: #ddd;
+        text-align: center;
+        white-space: nowrap;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: 0.2s;
+
+        &:hover {
+          border-color: #e71a0f;
+          color: #ff5148;
+          background: rgba(60, 30, 35, 0.9);
+        }
+
+        &.active {
+          border-color: #e71a0f;
+          background: linear-gradient(135deg, #e71a0f, #a90f09);
+          color: #fff;
+          font-weight: 700;
+          box-shadow: 0 4px 15px rgba(231, 26, 15, 0.3);
+        }
+
+        &.empty {
+          cursor: default;
+          color: #ccc;
+
+          &:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(35, 35, 45, 0.85);
+            color: #ccc;
+          }
+        }
+      }
+    }
+  } // Tickets_screen
+
+  .Tickets_time {
+    margin-bottom: 35px;
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 0;
+      list-style: none;
+
+      li {
+        min-width: 90px;
+        padding: 13px 15px;
+        border: 1px solid #41414c;
+        border-radius: 5px;
+        background: rgba(35, 35, 44, 0.85);
+        text-align: center;
+        cursor: pointer;
+        color: #ccc;
+        font-size: 1rem;
+        transition: 0.2s;
+
+        &:hover {
+          border-color: #e71a0f;
+          color: #ff5148;
+        }
+
+        &.active {
+          border-color: #e71a0f;
+          background: linear-gradient(135deg, #e71a0f, #a90f09);
+          color: #fff;
+          box-shadow: 0 4px 15px rgba(231, 26, 15, 0.3);
+        }
+
+        &.empty {
+          cursor: default;
+          color: #ccc;
+
+          &:hover {
+            border-color: #41414c;
+            color: #ccc;
+          }
+        }
+      }
+    }
+  } // Tickets_time
+
+  .Tickets_people {
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      padding: 0;
+      list-style: none;
+
+      li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 25px;
+        min-width: 150px;
+        padding: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 5px;
+        background: rgba(35, 35, 44, 0.85);
+        font-size: 1rem;
+
+        p {
+          margin: 0;
+          font-size: 1rem;
+          color: #eee;
+        }
+
+        > div {
+          display: flex;
+          align-items: center;
+          gap: 15px;
+
+          svg {
+            cursor: pointer;
+            color: #ff5148;
+            transition: 0.2s;
+
+            &:hover {
+              color: #ff827c;
+            }
+          }
+
+          span {
+            min-width: 15px;
+            text-align: center;
+            font-size: 1rem;
+            color: #fff;
+          }
+        }
+      }
+    }
+  } // Tickets_people
+
+  .Tickets_right {
+    width: 28%;
+
+    figure {
+      position: sticky;
+      top: 100px;
+      margin: 0;
+      padding: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 10px;
+      background:
+        radial-gradient(
+          ellipse at 50% 0%,
+          rgba(231, 26, 15, 0.18),
+          transparent 60%
+        ),
+        rgba(20, 20, 28, 0.88);
+      backdrop-filter: blur(15px);
+      box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+      > img {
+        display: block;
+        width: 210px;
+        margin: 0 auto 25px;
+        border-radius: 5px;
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+        box-shadow:
+          0 8px 25px rgba(0, 0, 0, 0.5),
+          0 0 15px rgba(231, 26, 15, 0.1);
+      }
+
+      > div {
+        p {
+          margin: 0;
+          padding: 10px 0;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+          color: #ccc;
+          font-size: 1rem;
+          line-height: 1.5;
+        }
+      }
+
+      > button {
+        width: 100%;
+        height: 45px;
+        margin-top: 15px;
+        border: 0;
+        border-radius: 5px;
+        background: linear-gradient(100deg, #e71a0f, #b50e08);
+        color: #fff;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s;
+        box-shadow: 0 4px 15px rgba(231, 26, 15, 0.25);
+
+        &:hover {
+          background: linear-gradient(100deg, #ff3025, #d01810);
+          box-shadow: 0 5px 20px rgba(231, 26, 15, 0.4);
+        }
+      }
+    }
+  } // Tickets_right
+} // Tickets
+
+// 좌석 모달
 .seat_modal_overlay {
   position: fixed;
+  z-index: 9999;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 9999;
-  padding: 16px;
-}
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(8px);
+  font-size: 1rem;
 
-.seat_modal {
-  background: #d3d3d3;
-  border-radius: 12px;
-  padding: 24px 20px;
-  width: 100%;
-  max-width: 460px;
-  box-sizing: border-box;
+  .seat_modal {
+    width: 100%;
+    max-width: 650px;
+    padding: 35px;
+    border: 1px solid #44444f;
+    border-radius: 10px;
+    background:
+      radial-gradient(
+        ellipse at 50% 0%,
+        rgba(231, 26, 15, 0.13),
+        transparent 60%
+      ),
+      linear-gradient(145deg, #292932, #17171e);
+    color: #f5f5f5;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6);
+  } // seat_modal
+
   .seat_screen {
+    margin-bottom: 45px;
     text-align: center;
-    margin-bottom: 20px;
+
     .screen_line {
-      width: 60%;
-      height: 4px;
-      margin: 0 auto 4px;
-      border-top: 2px solid #777;
-      border-radius: 50% 50% 0 0;
+      width: 80%;
+      height: 5px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: linear-gradient(90deg, transparent, #eee, transparent);
+      box-shadow: 0 5px 20px rgba(255, 255, 255, 0.25);
     }
+
     span {
-      font-size: 11px;
-      color: #444;
-      letter-spacing: 1px;
+      font-size: 0.9rem;
+      letter-spacing: 5px;
+      color: #aaaab5;
     }
-  }
+  } // seat_screen
+
   .seat_grid {
     display: grid;
     grid-template-columns: repeat(9, 1fr);
-    gap: 6px;
-    margin-bottom: 22px;
+    gap: 9px;
+    max-width: 450px;
+    margin: 0 auto 35px;
+
     .seat_btn {
-      width: 100%;
       min-width: 0;
-      padding: 0;
-      aspect-ratio: 1 / 1;
-      border: none;
-      border-radius: 6px;
-      background: #fff;
-      color: #000;
-      font-size: 12px;
-      font-weight: 600;
+      aspect-ratio: 1;
+      border: 1px solid #555560;
+      border-radius: 5px;
+      background: #383842;
+      color: #eee;
+      font-size: 0.9rem;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      &.disabled {
-        background: #7d7d7d;
-        color: #111;
-        cursor: not-allowed;
-        font-size: 14px;
-      }
-      &.selected {
-        background: #E63238;
+      transition: 0.2s;
+
+      &:hover:not(:disabled) {
+        border-color: #ff5148;
+        background: #512a30;
         color: #fff;
       }
-    }
-  }
-  .seat_actions {
-    display: flex;
-    gap: 12px;
-    button {
-      flex: 1;
-      height: 40px;
-      border-radius: 6px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-    .btn_close {
-      background: #fff;
-      color: #222;
-      border: 1px solid #888;
-    }
-    .btn_confirm {
-      background: #E63238;
-      color: #fff;
-      border: none;
-    }
-  }
-}
-}
 
-@media screen and (max-width: 480px) {
-  .seat_modal {
-    padding: 18px 12px;
-    .seat_grid {
-      gap: 4px;
-      .seat_btn {
-        font-size: 10px;
-        border-radius: 4px;
+      &.selected {
+        border-color: #e71a0f;
+        background: #e71a0f;
+        color: #fff;
+        box-shadow: 0 0 12px rgba(231, 26, 15, 0.4);
+      }
+
+      &.disabled {
+        border-color: #292930;
+        background: #1a1a20;
+        color: #55555e;
+        cursor: default;
       }
     }
-  }
-}
+  } // seat_grid
 
-/////////////////////////수정
+  .seat_actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+
+    button {
+      min-width: 110px;
+      height: 42px;
+      border: 0;
+      border-radius: 5px;
+      cursor: pointer;
+      color: #fff;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    .btn_close {
+      background: #55555f;
+
+      &:hover {
+        background: #70707b;
+      }
+    }
+
+    .btn_confirm {
+      background: linear-gradient(100deg, #e71a0f, #b50e08);
+      box-shadow: 0 4px 12px rgba(231, 26, 15, 0.2);
+
+      &:hover {
+        background: #ff3025;
+      }
+    }
+  } // seat_actions
+} // seat_modal_overlay
+
+// 태블릿 (768px ~ 1024px)
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+  .Tickets {
+    padding: 100px 0 80px;
+
+    .Tickets_inner {
+      width: 92%;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .Tickets_left,
+    .Tickets_right {
+      width: 100%;
+    }
+
+    h2 {
+      font-size: 1.375rem;
+    }
+
+    .Tickets_movie {
+      .slider_track > li {
+        flex-basis: 20%;
+      }
+    }
+
+    .Tickets_region,
+    .Tickets_theater,
+    .Tickets_date {
+      .slider_track > li {
+        flex-basis: auto;
+        min-width: 90px;
+        font-size: 1rem;
+      }
+    }
+
+    .Tickets_right {
+      figure {
+        position: static;
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        align-items: center;
+        gap: 25px;
+
+        > img {
+          width: 190px;
+          grid-row: span 2;
+          margin: 0 auto;
+        }
+
+        > div {
+          p {
+            font-size: 1rem;
+          }
+        }
+
+        > button {
+          grid-column: 2;
+          font-size: 1rem;
+        }
+      }
+    }
+  } // Tickets
+
+  .seat_modal_overlay {
+    .seat_modal {
+      max-width: 600px;
+    }
+
+    .seat_grid {
+      gap: 8px;
+
+      .seat_btn {
+        font-size: 0.9rem;
+      }
+    }
+  } // seat_modal_overlay
+} // 태블릿
+
+// 모바일 (767px 이하)
+@media screen and (max-width: 767px) {
+  .Tickets {
+    padding: 90px 0 50px;
+
+    .Tickets_inner {
+      width: 94%;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .Tickets_left,
+    .Tickets_right {
+      width: 100%;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      font-size: 1.125rem;
+    }
+
+    .Tickets_movie,
+    .Tickets_region,
+    .Tickets_theater,
+    .Tickets_date {
+      margin-bottom: 30px;
+
+      > ul {
+        gap: 8px;
+
+        > button {
+          width: 30px;
+          height: 30px;
+          font-size: 0.9rem;
+        }
+      }
+    }
+
+    .Tickets_movie {
+      .slider_track > li {
+        flex: 0 0 33.333%;
+        padding: 4px;
+      }
+    }
+
+    // 지역, 극장, 날짜 버튼형 모바일 스타일
+    .Tickets_region,
+    .Tickets_theater,
+    .Tickets_date {
+      .slider_track > li {
+        flex-basis: auto;
+        min-width: 75px;
+        margin: 4px;
+        padding: 10px 12px;
+        font-size: 0.9rem;
+      }
+    }
+
+    // 상영관 모바일 버튼 정렬
+    .Tickets_screen {
+      margin-bottom: 30px;
+
+      ul {
+        gap: 8px;
+        padding-left: 38px;
+
+        li {
+          min-width: 75px;
+          flex: 0 1 auto;
+          margin: 4px;
+          padding: 10px 12px;
+          font-size: 0.9rem;
+        }
+      }
+    } // Tickets_screen
+
+    .Tickets_time {
+      margin-bottom: 30px;
+
+      ul {
+        gap: 10px;
+
+        li {
+          min-width: 0;
+          flex: 1 1 25%;
+          padding: 12px 8px;
+          font-size: 0.9rem;
+        }
+      }
+    }
+
+    .Tickets_people {
+      ul {
+        gap: 10px;
+
+        li {
+          flex: 1 1 40%;
+          min-width: 0;
+          gap: 10px;
+          padding: 12px;
+          font-size: 0.9rem;
+
+          p,
+          > div span {
+            font-size: 0.9rem;
+          }
+
+          > div {
+            gap: 10px;
+          }
+        }
+      }
+    }
+
+    .Tickets_right {
+      figure {
+        position: static;
+        padding: 20px;
+
+        > img {
+          width: 160px;
+          margin-bottom: 20px;
+        }
+
+        > div {
+          p {
+            font-size: 0.9rem;
+          }
+        }
+
+        > button {
+          height: 45px;
+          font-size: 0.9rem;
+        }
+      }
+    }
+  } // Tickets
+
+  .seat_modal_overlay {
+    padding: 12px;
+
+    .seat_modal {
+      padding: 20px 12px;
+    }
+
+    .seat_screen {
+      margin-bottom: 30px;
+
+      span {
+        font-size: 0.9rem;
+      }
+    }
+
+    .seat_grid {
+      gap: 5px;
+      margin-bottom: 25px;
+
+      .seat_btn {
+        font-size: 0.9rem;
+      }
+    }
+
+    .seat_actions {
+      gap: 10px;
+
+      button {
+        min-width: 0;
+        flex: 1;
+        height: 42px;
+        font-size: 0.9rem;
+      }
+    }
+  } // seat_modal_overlay
+} // 모바일
