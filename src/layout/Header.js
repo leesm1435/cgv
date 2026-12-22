@@ -81,7 +81,7 @@ export default function Header() {
     <>
       <header>
         <h1>
-          <Link to="/cgvbuild/" title="">
+          <Link to="/" title="">
             <img src={`${process.env.PUBLIC_URL}/images/CGV.png`} alt='로고' />
           </Link>
         </h1>

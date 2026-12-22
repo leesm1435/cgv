@@ -9,15 +9,47 @@
   font-weight: bold;
   display: inline-block;
 }
-.noticeWrap > input[type=search] {
+.noticeWrap > .noticeSearch {
   float: right;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+.noticeWrap > .noticeSearch > input {
   width: 300px;
   height: 50px;
+  padding: 0 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-size: 1rem;
+}
+.noticeWrap > .noticeSearch > input:focus {
+  outline: none;
+  border-color: #E63238;
+}
+.noticeWrap > .noticeSearch > button {
+  width: 70px;
+  height: 50px;
+  background: #E63238;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.noticeWrap > .noticeSearch > button:hover {
+  background: #c42b30;
 }
 .noticeWrap > .noticeTable {
-  margin-top: 20px;
+  clear: both;
+  padding-top: 20px;
   width: 100%;
   text-align: center;
+  border-collapse: collapse;
 }
 .noticeWrap > .noticeTable > thead {
   background: #333;
@@ -49,6 +81,54 @@
   text-decoration: none;
   color: #333;
 }
+.noticeWrap > .noticeTable > tbody > tr > td.no_data {
+  height: 100px;
+  color: #888;
+  text-align: center;
+}
+.noticeWrap > .pagination {
+  width: 100%;
+  min-height: 35px;
+  margin: 30px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+.noticeWrap > .pagination > button {
+  min-width: 35px;
+  height: 35px;
+  padding: 0 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: #f0f0f0;
+  color: #333;
+  font-size: 15px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: 0.2s;
+}
+.noticeWrap > .pagination > button:hover {
+  background: #ddd;
+}
+.noticeWrap > .pagination > button.active {
+  background: #E63238;
+  color: #fff;
+  border: 1px solid #E63238;
+  font-weight: bold;
+}
+.noticeWrap > .pagination > button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.noticeWrap > .pagination > .page_move_btn {
+  background: #333;
+  color: #fff;
+  border: 1px solid #333;
+}
+.noticeWrap > .pagination > .page_move_btn:hover {
+  background: #555;
+}
 
 /* 태블릿 1024px ~ 768px */
 @media screen and (max-width: 1024px) and (min-width: 768px) {
@@ -59,8 +139,11 @@
   .noticeWrap > h2 {
     font-size: 2rem;
   }
-  .noticeWrap > input[type=search] {
+  .noticeWrap > .noticeSearch > input {
     width: 250px;
+    height: 45px;
+  }
+  .noticeWrap > .noticeSearch > button {
     height: 45px;
   }
   .noticeWrap > .noticeTable {
@@ -89,12 +172,27 @@
     display: block;
     text-align: center;
     margin-bottom: 15px;
+    color: #333;
   }
-  .noticeWrap > input[type=search] {
-    display: none;
+  .noticeWrap > .noticeSearch {
+    float: none;
+    width: 100%;
+    margin-bottom: 15px;
+    justify-content: center;
+  }
+  .noticeWrap > .noticeSearch > input {
+    width: 75%;
+    height: 40px;
+    font-size: 0.875rem;
+  }
+  .noticeWrap > .noticeSearch > button {
+    width: 60px;
+    height: 40px;
+    font-size: 0.875rem;
   }
   .noticeWrap > .noticeTable {
     margin-top: 0;
+    padding-top: 0;
     width: 100%;
     text-align: left;
     border-collapse: collapse;
@@ -133,14 +231,29 @@
     text-overflow: ellipsis;
   }
   .noticeWrap > .noticeTable > tbody > tr > td:nth-child(3) {
-    display: none;
-  }
-  .noticeWrap > .noticeTable > tbody > tr > td:nth-child(4) {
     display: block;
     width: 100%;
     font-size: 0.625rem;
     color: #888;
     line-height: 1rem;
     margin-top: 2px;
+  }
+  .noticeWrap > .noticeTable > tbody > tr > td.no_data {
+    display: block;
+    text-align: center;
+    height: 100px;
+    line-height: 100px;
+  }
+  .noticeWrap > .pagination {
+    width: 100%;
+    margin: 25px auto;
+    gap: 5px;
+    justify-content: center;
+  }
+  .noticeWrap > .pagination > button {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 7px;
+    font-size: 0.75rem;
   }
 }/*# sourceMappingURL=Notice.css.map */

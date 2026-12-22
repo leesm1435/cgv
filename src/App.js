@@ -31,9 +31,9 @@ import Movies from './components/movies/Movies';
 import AdminLogin from './components/admin/AdminLogin';
 import AdminRequest from './components/admin/AdminRequest';
 import MovieManage from './components/admin/MovieManage';
-import AdminMovieAdd from './components/admin/AdminMovieAdd';
 import TheaterManage from './components/admin/TheaterManage';
 import TheaterInput from './components/admin/TheaterInput';
+import AdminMovieForm from './components/admin/AdminMovieForm.js'
 // import TheaterUpdate from './components/admin/TheaterUpdate';
 import Nav from './components/admin/Nav';
 import NoticeManage from './components/admin/NoticeManage';
@@ -100,8 +100,12 @@ function App() {
           <Route element={<AdminLayout />}>
             <Route path='/admin' element={<AdminLogin />} />
             <Route path='/admin/request' element={<AdminRequest />} />
+
             <Route path='/admin/moviemanage' element={<MovieManage />} />
-            <Route path='/admin/adminmovieadd' element={<AdminMovieAdd />} />
+            <Route path="/admin/moviemanage/add" element={<AdminMovieForm />}/>
+            <Route path="/admin/moviemanage/update/:no" element={<AdminMovieForm />}/>
+
+
             <Route path='/admin/theatermanage' element={<TheaterManage />} />
             <Route path='/admin/theaterinput' element={<TheaterInput />} />
             <Route path='/admin/theaterUpdate/:ID' element={<TheaterInput />} />

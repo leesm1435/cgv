@@ -1,78 +1,128 @@
 @charset "utf-8";
 
-.Admin_NoticePage_Wrap{
+.Admin_NoticePage_Wrap {
   padding-left: 10%;
   width: 90%;
   text-align: center;
   margin: 50px 0px 20px 0px;
+
   > h1 {
     font-size: 40px;
     font-weight: bold;
   } // h1
 
+  // 검색 및 등록 버튼
   > .table_top {
     width: 80%;
-    margin: 10px auto;
+    margin: 20px auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
 
-    > input {
-      width: 300px; height: 40px;
-    } // input
+    > .search_wrap {
+      display: flex;
+      align-items: center;
 
-    > button {
-      width: 200px; height: 50px;
-      font-size: 20px;
+      > input {
+        width: 300px;
+        height: 45px;
+        padding: 0 15px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+        font-size: 16px;
+
+        &:focus {
+          outline: none;
+          border: 1px solid #E63238;
+        } // focus
+      } // input
+
+      > .notice_search_btn {
+        width: 80px;
+        height: 45px;
+        margin-left: 10px;
+        font-size: 16px;
+        font-weight: bold;
+        background: #333;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: 0.3s;
+
+        &:hover {
+          background: #555;
+        } // hover
+      } // notice_search_btn
+    } // search_wrap
+
+    > .notice_create_btn {
+      width: 150px;
+      height: 45px;
+      font-size: 17px;
       font-weight: bold;
       background: #E63238;
       color: #fff;
       border: none;
-      border-radius: 10px;
+      border-radius: 5px;
       cursor: pointer;
-    } //button
-  } //table_top
+      transition: 0.3s;
 
+      &:hover {
+        background: #b91f25;
+      } // hover
+    } // notice_create_btn
+  } // table_top
+
+  // 공지사항 테이블
   > table {
     width: 80%;
-    margin: 50px auto 50px auto;
-    > caption {display: none;} //caption
+    margin: 50px auto 30px auto;
+    border-collapse: collapse;
+
+    > caption {
+      display: none;
+    } // caption
+
     > thead {
       border: 1px solid #333;
-      > tr {
 
+      > tr {
         > th {
           height: 40px;
           line-height: 40px;
           background: #333;
           color: #fff;
-          border-left: 1px solid #fff; 
+          border-left: 1px solid #fff;
           box-sizing: border-box;
+
           &:first-child {
-            width: 5%;
+            width: 10%;
             border-left: 1px solid #333;
-          } //first-child
+          } // first-child
 
           &:nth-of-type(2) {
             width: 60%;
-          } // nth-of-type(3)
+          } // nth-of-type(2)
+
           &:nth-of-type(3) {
-            width: 10%;
-          } // nth-of-type(4)
+            width: 15%;
+          } // nth-of-type(3)
 
           &:last-of-type {
-            width: 10%;
+            width: 15%;
             border-right: 1px solid #333;
-          }
-        } //th
-      } //tr
+          } // last-of-type
+        } // th
+      } // tr
     } // thead
 
     > tbody {
       border: 1px solid #333;
       box-sizing: border-box;
-      > tr {
 
+      > tr {
         > td {
           height: 40px;
           line-height: 40px;
@@ -81,25 +131,89 @@
           > .btn {
             height: 30px;
             line-height: 30px;
+            padding: 0 12px;
             border: none;
             border-radius: 5px;
             cursor: pointer;
-          }
+          } // btn
+
+          &.no_data {
+            height: 100px;
+            color: #888;
+            font-size: 16px;
+          } // no_data
         } // td
-      } //tr
-    } //tbody
+      } // tr
+    } // tbody
   } // table
+
+  // 페이지네이션
+  > .pagination {
+    width: 80%;
+    min-height: 35px;
+    margin: 30px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    > button {
+      min-width: 35px;
+      height: 35px;
+      padding: 0 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      background: #f0f0f0;
+      color: #333;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.2s;
+      flex-shrink: 0;
+
+      &:hover {
+        background: #ddd;
+      } // hover
+
+      &.active {
+        background: #E63238;
+        color: #fff;
+        border: 1px solid #E63238;
+        font-weight: bold;
+      } // active
+    } // button
+
+    > .page_move_btn {
+      background: #333;
+      color: #fff;
+      border: 1px solid #333;
+
+      &:hover {
+        background: #555;
+      } // hover
+    } // page_move_btn
+  } // pagination
 } // Admin_NoticePage_Wrap
 
+// 수정 버튼
 .notice_update_btn {
   background: #333;
   color: #fff;
   font-size: 16px;
   font-weight: bold;
-}
+
+  &:hover {
+    background: #555;
+  } // hover
+} // notice_update_btn
+
+// 삭제 버튼
 .notice_delete_btn {
   background-color: #E63238;
   color: #fff;
   font-size: 16px;
   font-weight: bold;
-}
+
+  &:hover {
+    background: #b91f25;
+  } // hover
+} // notice_delete_btn
