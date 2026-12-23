@@ -18,14 +18,16 @@ function Login() {
       [e.target.name]:e.target.value
     })
   }
+
   const handleSubmit = async (e)=>{
     e.preventDefault()
     try{
       const item = await axios.post('http://localhost:9070/login', form)
 
       localStorage.setItem('token', item.data.token)
+      localStorage.setItem('username', form.user_id)
       alert('로그인 성공')
-      navigate('/cgvbuild')
+      navigate('/')
     }catch(error){
       setError('로그인 실패하였습니다')
       console.log(error)

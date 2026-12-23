@@ -13,7 +13,7 @@ function TheaterManage() {
     axios
     .get('http://localhost:9070/theater')
     
-    .then(res=>{setTData(res.data)})
+    .then(res=>{setTData(res.data.theaters)})
     .catch(err=>console.log(err))
   }
   useEffect(()=>{

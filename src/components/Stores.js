@@ -16,7 +16,7 @@ function Stores() {
       })
       .catch(err => console.log(err));
   }
-
+  
   useEffect(() => {
     loadData();
   },[]);
@@ -50,7 +50,7 @@ function Stores() {
                 alt='모바일 스토어 배너'
               />
             </Link>
-
+            
           </div> {/* .storesPage_top */}
 
           <ul className='storesPage_list'>

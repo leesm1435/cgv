@@ -11,7 +11,7 @@ function TheatersAll() {
 
   useEffect(() => {
     axios.get('http://localhost:9070/theater')
-      .then(res => setTheaters(res.data))
+      .then(res => setTheaters(res.data.theaters))
       .catch(err => console.log(err))
   }, [])
 
@@ -26,7 +26,7 @@ function TheatersAll() {
               {regionNo === selectedId && (
                 <ul className='nameWrap'>
                   {theaters
-                    .filter(t => t.region_no === regionNo)
+                        .filter(t => t.region_no === regionNo)
                     .map(t => (
                       <li key={t.theater_no} onClick={() => navigate('/404')}>
                         {t.theater_name}

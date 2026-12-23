@@ -34,7 +34,7 @@ function TheaterInput() {
       .then((res) => {
         // 수정 모드: 목록에서 해당 극장을 찾아 폼에 채워 넣기
         if (ID) {
-          const found = res.data.find((t) => String(t.theater_no) === String(ID))
+          const found = res.data.theaters.find((t) => String(t.theater_no) === String(ID))
           if (found) {
             setForm({
               region_no: found.region_no,
