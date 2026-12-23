@@ -1,5 +1,6 @@
 
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faChevronLeft,
@@ -14,6 +15,8 @@ const API_URL = 'http://localhost:9070';
 
 function Tickets() {
   // DB 데이터
+  const navigate = useNavigate();
+
   const [movies, setMovies] = useState([]);
   const [regions, setRegions] = useState([]);
   const [theaters, setTheaters] = useState([]);
@@ -43,20 +46,18 @@ function Tickets() {
   const [selectedSeats, setSelectedSeats] = useState([]);
   const [tempSeats, setTempSeats] = useState([]);
 
+  // DB 예약 완료 좌석
+  const [reservedSeats, setReservedSeats] = useState([]);
+
+  // 예약 좌석 조회 상태
+  const [reservedSeatsLoading, setReservedSeatsLoading] = useState(false);
+  const [reservedSeatsError, setReservedSeatsError] = useState(false);
+
   const seatRows = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
   const seatCols = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
   // 임시 좌석 배치
-  const disabledSeats = [
-    'A3', 'A4', 'A5', 'A6', 'A7',
-    'B4', 'B5', 'B6', 'B7',
-    'C4', 'C5', 'C6', 'C7',
-    'D3', 'D4', 'D5', 'D6', 'D7',
-    'E3', 'E4', 'E5', 'E6', 'E7',
-    'F3', 'F4', 'F5', 'F6', 'F7',
-    'G3', 'G4', 'G5', 'G6', 'G7',
-    'H3', 'H4', 'H5', 'H6', 'H7'
-  ];
+  const disabledSeats = [];
 
   // 슬라이드 인덱스
   const [movieStartIndex, setMovieStartIndex] = useState(0);
@@ -169,10 +170,8 @@ function Tickets() {
 
         setAuditoriums(res.data);
 
-        // 상영관을 자동 선택하지 않고 직접 선택하도록 변경
         setSelectedAuditorium(null);
 
-        // 상영관이 바뀌면 기존 상영 일정 초기화
         setScreenings([]);
         setSelectedDate('');
         setSelectedScreening(null);
@@ -225,6 +224,53 @@ function Tickets() {
 
     loadScreenings();
   }, [selectedMovie, selectedAuditorium]);
+
+  // 5. 선택한 상영 일정의 예약 좌석 불러오기
+  useEffect(() => {
+    let isMounted = true;
+
+    const loadReservedSeats = async () => {
+      if (!selectedScreening) {
+        setReservedSeats([]);
+        setReservedSeatsLoading(false);
+        setReservedSeatsError(false);
+        return;
+      }
+
+      setReservedSeats([]);
+      setReservedSeatsLoading(true);
+      setReservedSeatsError(false);
+
+      try {
+        const res = await axios.get(
+          `${API_URL}/bookings/seats/${selectedScreening.screening_no}`
+        );
+
+        if (isMounted) {
+          setReservedSeats(
+            Array.isArray(res.data) ? res.data : []
+          );
+        }
+      } catch (error) {
+        console.error('예약 좌석 불러오기 실패:', error);
+
+        if (isMounted) {
+          setReservedSeats([]);
+          setReservedSeatsError(true);
+        }
+      } finally {
+        if (isMounted) {
+          setReservedSeatsLoading(false);
+        }
+      }
+    };
+
+    loadReservedSeats();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [selectedScreening]);
 
   // 날짜 목록
   const dates = [
@@ -284,6 +330,7 @@ function Tickets() {
     setSelectedDate('');
     setSelectedScreening(null);
     setSelectedSeats([]);
+    setReservedSeats([]);
     setDateStartIndex(0);
   };
 
@@ -296,6 +343,7 @@ function Tickets() {
     setSelectedDate('');
     setSelectedScreening(null);
     setSelectedSeats([]);
+    setReservedSeats([]);
     setDateStartIndex(0);
   };
 
@@ -305,6 +353,7 @@ function Tickets() {
     setSelectedDate('');
     setSelectedScreening(null);
     setSelectedSeats([]);
+    setReservedSeats([]);
     setDateStartIndex(0);
   };
 
@@ -314,6 +363,7 @@ function Tickets() {
     setSelectedDate('');
     setSelectedScreening(null);
     setSelectedSeats([]);
+    setReservedSeats([]);
     setDateStartIndex(0);
   };
 
@@ -342,13 +392,32 @@ function Tickets() {
       return;
     }
 
+    if (reservedSeatsLoading) {
+      alert('예약 좌석을 불러오는 중입니다. 잠시만 기다려주세요.');
+      return;
+    }
+
+    if (reservedSeatsError) {
+      alert('예약 좌석을 불러오지 못했습니다. 다시 시도해주세요.');
+      return;
+    }
+
     setTempSeats(selectedSeats);
     setIsSeatModalOpen(true);
   };
 
   // 좌석 선택
   const handleToggleSeat = (seatId) => {
-    if (disabledSeats.includes(seatId)) return;
+
+    // 임시 배치 좌석, 이미 예약된 좌석 선택 불가
+    if (
+      disabledSeats.includes(seatId) ||
+      reservedSeats.includes(seatId) ||
+      reservedSeatsLoading ||
+      reservedSeatsError
+    ) {
+      return;
+    }
 
     setTempSeats((prev) => {
       if (prev.includes(seatId)) {
@@ -392,7 +461,8 @@ function Tickets() {
       return;
     }
 
-    const userId = sessionStorage.getItem('user_id');
+    // 로그인한 회원 아이디 가져오기
+    const userId = localStorage.getItem('user_id');
 
     if (!userId) {
       alert('로그인이 필요합니다.');
@@ -409,12 +479,34 @@ function Tickets() {
       });
 
       alert('예매가 완료되었습니다.');
+
       setSelectedSeats([]);
+      setTempSeats([]);
+      setReservedSeats([]);
+
+      navigate('/ticketinfo');
     } catch (error) {
       console.error('예매 실패:', error);
 
       if (error.response?.status === 409) {
         alert('이미 예약된 좌석이 포함되어 있습니다. 좌석을 다시 선택해주세요.');
+
+        // 중복 예약 발생 시 예약 좌석 다시 조회
+        try {
+          const res = await axios.get(
+            `${API_URL}/bookings/seats/${selectedScreening.screening_no}`
+          );
+
+          setReservedSeats(
+            Array.isArray(res.data) ? res.data : []
+          );
+
+          setSelectedSeats([]);
+          setTempSeats([]);
+        } catch (refreshError) {
+          console.error('예약 좌석 갱신 실패:', refreshError);
+          setReservedSeatsError(true);
+        }
       } else {
         alert('예매에 실패했습니다. 다시 시도해주세요.');
       }
@@ -575,7 +667,7 @@ function Tickets() {
               </ul>
             </div>
 
-            {/* 상영관 - 날짜보다 먼저 선택 */}
+            {/* 상영관 */}
             <div className="Tickets_screen">
               <h2>상영관</h2>
               <ul>
@@ -601,7 +693,7 @@ function Tickets() {
               </ul>
             </div>
 
-            {/* 날짜 - 상영관 선택 후 표시 */}
+            {/* 날짜 */}
             <div className="Tickets_date">
               <h2>날짜</h2>
               <ul>
@@ -628,6 +720,7 @@ function Tickets() {
                           setSelectedDate(date);
                           setSelectedScreening(null);
                           setSelectedSeats([]);
+                          setReservedSeats([]);
                         }}
                       >
                         {formatDate(date)}
@@ -677,6 +770,7 @@ function Tickets() {
                     onClick={() => {
                       setSelectedScreening(screening);
                       setSelectedSeats([]);
+                      setReservedSeats([]);
                     }}
                   >
                     {formatTime(screening.screening_time)}
@@ -778,27 +872,54 @@ function Tickets() {
               <span>SCREEN</span>
             </div>
 
-            <div className="seat_grid">
-              {seatRows.map((row) =>
-                seatCols.map((col) => {
-                  const seatId = `${row}${col}`;
-                  const isDisabled = disabledSeats.includes(seatId);
-                  const isSelected = tempSeats.includes(seatId);
-
-                  return (
-                    <button
-                      key={seatId}
-                      type="button"
-                      disabled={isDisabled}
-                      className={`seat_btn ${isDisabled ? 'disabled' : ''} ${isSelected ? 'selected' : ''}`}
-                      onClick={() => handleToggleSeat(seatId)}
-                    >
-                      {isDisabled ? '✕' : seatId}
-                    </button>
-                  );
-                })
-              )}
+            {/* 예약 좌석 안내 */}
+            <div className="seat_legend">
+              <span>□ 선택 가능</span>
+              <span>■ 예약 완료</span>
+              <span>✕ 사용 불가</span>
             </div>
+
+            {reservedSeatsLoading ? (
+              <p>예약 좌석을 불러오는 중입니다.</p>
+            ) : reservedSeatsError ? (
+              <p>예약 좌석을 불러오지 못했습니다. 창을 닫고 다시 시도해주세요.</p>
+            ) : (
+              <div className="seat_grid">
+                {seatRows.map((row) =>
+                  seatCols.map((col) => {
+                    const seatId = `${row}${col}`;
+
+                    // 임시 배치 좌석
+                    const isLayoutDisabled = disabledSeats.includes(seatId);
+
+                    // DB 예약 완료 좌석
+                    const isReserved = reservedSeats.includes(seatId);
+
+                    // 내가 선택한 좌석
+                    const isSelected = tempSeats.includes(seatId);
+
+                    // 최종 비활성화 여부
+                    const isDisabled = isLayoutDisabled || isReserved;
+
+                    return (
+                      <button
+                        key={seatId}
+                        type="button"
+                        disabled={isDisabled}
+                        className={`seat_btn
+                          ${isDisabled ? 'disabled' : ''}
+                          ${isReserved ? 'reserved' : ''}
+                          ${isSelected ? 'selected' : ''}
+                        `}
+                        onClick={() => handleToggleSeat(seatId)}
+                      >
+                        {isReserved || isLayoutDisabled ? '✕' : seatId}
+                      </button>
+                    );
+                  })
+                )}
+              </div>
+            )}
 
             <div className="seat_actions">
               <button
@@ -813,6 +934,7 @@ function Tickets() {
                 type="button"
                 className="btn_confirm"
                 onClick={handleConfirmSeats}
+                disabled={reservedSeatsLoading || reservedSeatsError}
               >
                 선택하기
               </button>

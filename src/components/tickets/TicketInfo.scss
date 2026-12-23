@@ -1,172 +1,355 @@
+
 @charset "utf-8";
 
-.ticketinfo{
+.ticketinfo {
   width: 100%;
-  .ticketinfo_inner{
+  padding-bottom: 40px;
+
+  .ticketinfo_inner {
     width: 1200px;
-    margin: 100px auto;
-    padding: 30px 0 30px 70px;
+    margin: 100px auto 0;
+    padding: 30px 50px 50px 70px;
+    box-sizing: border-box;
     background: #f6f6f6;
     border-top: 20px solid var(--main-color);
     border-bottom: 20px solid var(--main-color);
     border-radius: 20px 20px 0 0;
-    img{width:15%; margin:0 50px 30px 0;}
-    .back{
-      float: right; 
-      margin-right:  20px;
+
+    // CGV 로고
+    > img {
+      width: 15%;
+      margin: 0 50px 30px 0;
+      object-fit: contain;
+    } // > img
+
+    // 메인으로 돌아가기
+    .back {
+      float: right;
+      margin-right: 20px;
       font-size: 14px;
-      color: #2c2c2c;}
-    .box{
+      color: #2c2c2c;
+    } // .back
+
+    // 예매정보 박스
+    .box {
       display: flex;
+      align-items: flex-start;
+      gap: 35px;
       width: 100%;
-      img{
-        width: 30%; height: 600px;
+
+      // 영화 포스터
+      > img {
+        display: block;
+        width: 340px;
+        height: 600px;
+        flex-shrink: 0;
+        object-fit: contain;
+        object-position: center;
         border-radius: 10px;
-      }
-      div{
-        width: 60%;
+      } // > img
+
+      // 예매정보 내용
+      > div {
+        flex: 1;
+        min-width: 0;
         margin-right: 20px;
-        h2{
+
+        h2 {
           font-size: 26px;
           font-weight: 400;
           margin: 0;
           line-height: 5rem;
           color: #2c2c2c;
           border-bottom: 2px solid #afaeae;
-          }
-        p{
+
+          svg {
+            margin-left: 8px;
+          } // svg
+        } // h2
+
+        p {
           display: flex;
           align-items: center;
           font-size: 16px;
           color: #2c2c2c;
           border-bottom: 1px solid #afaeae;
           line-height: 4.5rem;
-          .icon {
-            display: inline-flex;
-            align-items: center;
-            width: 220px; 
-            flex-shrink: 0;
-            svg{
-            width: 28px;
-            margin-right: 10px;
-            font-size: 25px;
-            color: #2c2c2c;
-            text-align: center;
-            }
-          }
-        }
-      }
-    }
-  }
-}
-
-@media screen and (min-width:768px) and (max-width:1024px) {
-.ticketinfo{
-  width: 100%;
-  .ticketinfo_inner{
-    width: 80%;
-    margin: 100px auto;
-    padding: 30px 0 30px 30px;
-    background: #f6f6f6;
-    border-top: 20px solid var(--main-color);
-    border-bottom: 20px solid var(--main-color);
-    border-radius: 20px 20px 0 0;
-    img{width:15%; margin:0 30px 30px 0;}
-    .back{
-      float: right; 
-      margin-right:  20px;
-      font-size: 14px;
-      color: #2c2c2c;}
-    .box{
-      display: flex;
-      width: 100%;
-      img{
-        width: 35%; height: 500px;
-        border-radius: 10px;
-      }
-      div{
-        width: 60%;
-        margin-right: 30px;
-        h2{
-          font-size: 23px;
-          font-weight: 400;
           margin: 0;
-          line-height: 5rem;
-          color: #2c2c2c;
-          border-bottom: 2px solid #afaeae;
-          }
-        p{
-          display: flex;
-          align-items: center;
-          font-size: 14px;
-          color: #2c2c2c;
-          border-bottom: 1px solid #afaeae;
-          line-height: 3.5rem;
+
           .icon {
             display: inline-flex;
             align-items: center;
-            width: 220px; 
+            width: 220px;
             flex-shrink: 0;
-            svg{
-            width: 28px;
-            margin-right: 10px;
-            font-size: 25px;
-            color: #2c2c2c;
-            text-align: center;
-            }
-          }
-        }
-      }
-    }
-  }
-}
-}//태블릿 끝
 
-@media screen and (max-width:767px) {
+            svg {
+              width: 28px;
+              margin-right: 10px;
+              font-size: 25px;
+              color: #2c2c2c;
+              text-align: center;
+            } // svg
+          } // .icon
+        } // p
+
+        // 예매 취소 버튼
+        .booking_cancel_btn {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 8px;
+          width: 130px;
+          height: 42px;
+          margin: 25px 0 0 auto;
+          padding: 0 12px;
+          border: 1px solid var(--main-color);
+          border-radius: 5px;
+          background: var(--main-color);
+          color: #fff;
+          font-size: 14px;
+          font-weight: 600;
+          cursor: pointer;
+          transition: 0.3s;
+
+          svg {
+            font-size: 13px;
+          } // svg
+
+          &:hover {
+            background: #fff;
+            color: var(--main-color);
+          } // &:hover
+
+          &:disabled {
+            background: #999;
+            border-color: #999;
+            color: #fff;
+            cursor: not-allowed;
+            opacity: 0.7;
+          } // &:disabled
+        } // .booking_cancel_btn
+      } // > div
+    } // .box
+  } // .ticketinfo_inner
+
+  // 페이지네이션
+  // 예매정보 영역 바깥에 배치
+  > .pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    width: 100%;
+    margin: 35px auto 20px;
+    padding: 0;
+    box-sizing: border-box;
+    text-align: center;
+
+    button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+
+      min-width: 38px;
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background: #fff;
+      color: #2c2c2c;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.3s;
+
+      &:hover:not(:disabled) {
+        background: var(--main-color);
+        border-color: var(--main-color);
+        color: #fff;
+      } // &:hover
+
+      &.active {
+        background: var(--main-color);
+        border-color: var(--main-color);
+        color: #fff;
+        font-weight: bold;
+      } // &.active
+
+      &:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      } // &:disabled
+    } // button
+  } // .pagination
+} // .ticketinfo
+
+
+// 태블릿
+@media screen and (min-width: 768px) and (max-width: 1024px) {
   .ticketinfo {
     width: 100%;
+
     .ticketinfo_inner {
       width: 90%;
-      margin: 20px auto;
+      margin: 80px auto 0;
+      padding: 30px;
+      background: #f6f6f6;
+      border-top: 20px solid var(--main-color);
+      border-bottom: 20px solid var(--main-color);
+      border-radius: 20px 20px 0 0;
+
+      > img {
+        width: 15%;
+        margin: 0 30px 30px 0;
+      } // > img
+
+      .back {
+        float: right;
+        margin-right: 20px;
+        font-size: 14px;
+        color: #2c2c2c;
+      } // .back
+
+      .box {
+        display: flex;
+        align-items: flex-start;
+        gap: 25px;
+        width: 100%;
+
+        > img {
+          width: 35%;
+          height: 500px;
+          flex-shrink: 0;
+          border-radius: 10px;
+          object-fit: contain;
+        } // > img
+
+        > div {
+          flex: 1;
+          min-width: 0;
+          margin-right: 10px;
+
+          h2 {
+            font-size: 23px;
+            font-weight: 400;
+            margin: 0;
+            line-height: 5rem;
+            color: #2c2c2c;
+            border-bottom: 2px solid #afaeae;
+          } // h2
+
+          p {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            color: #2c2c2c;
+            border-bottom: 1px solid #afaeae;
+            line-height: 3.5rem;
+
+            .icon {
+              display: inline-flex;
+              align-items: center;
+              width: 180px;
+              flex-shrink: 0;
+
+              svg {
+                width: 24px;
+                margin-right: 10px;
+                font-size: 21px;
+                color: #2c2c2c;
+                text-align: center;
+              } // svg
+            } // .icon
+          } // p
+
+          // 예매 취소 버튼
+          .booking_cancel_btn {
+            width: 120px;
+            height: 40px;
+            margin-top: 20px;
+            font-size: 13px;
+          } // .booking_cancel_btn
+        } // > div
+      } // .box
+    } // .ticketinfo_inner
+
+    // 페이지네이션
+    > .pagination {
+      width: 90%;
+      margin: 30px auto 15px;
+      justify-content: center;
+
+      button {
+        min-width: 35px;
+        height: 35px;
+        font-size: 13px;
+      } // button
+    } // .pagination
+  } // .ticketinfo
+} // 태블릿
+
+
+// 모바일
+@media screen and (max-width: 767px) {
+  .ticketinfo {
+    width: 100%;
+    padding-bottom: 30px;
+
+    .ticketinfo_inner {
+      width: 90%;
+      margin: 20px auto 0;
       padding: 20px;
       box-sizing: border-box;
       background: #f6f6f6;
       border: 1px solid #2c2c2c;
       border-radius: 10px;
+
       > img {
         display: none;
-      }
+      } // > img
+
       .back {
         display: block;
         float: none;
         text-align: right;
-        margin: 0 0 12px 0;
+        margin: 0 0 20px;
         font-size: 13px;
         color: #2c2c2c;
-      }
+      } // .back
+
       .box {
         display: flex;
         flex-direction: column;
+        align-items: center;
+        gap: 20px;
         width: 100%;
-        img {
+
+        // 영화 포스터
+        > img {
+          display: block;
           width: 100%;
+          max-width: 320px;
           height: auto;
-          max-height: 320px;
-          object-fit: cover;
+          max-height: 400px;
+          object-fit: contain;
           border-radius: 10px;
-          margin: 0 0 20px 0;
-        }
-        div {
+          margin: 0 auto;
+        } // > img
+
+        // 예매정보
+        > div {
           width: 100%;
           margin-right: 0;
+
           h2 {
             font-size: 18px;
             font-weight: 600;
-            margin: 0 0 16px 0;
+            margin: 0 0 16px;
             line-height: 1.4;
             color: #2c2c2c;
             border-bottom: none;
-          }
+          } // h2
+
           p {
             display: flex;
             align-items: center;
@@ -175,23 +358,51 @@
             border-bottom: none;
             line-height: 1.5;
             margin-bottom: 14px;
+
             .icon {
               display: inline-flex;
               align-items: center;
-              width: auto;
-              margin-right: 10px;
+              width: 145px;
+              margin-right: 5px;
               flex-shrink: 0;
+
               svg {
-                width: 24px;
-                margin-right: 10px;
-                font-size: 20px;
+                width: 20px;
+                margin-right: 7px;
+                font-size: 17px;
                 color: #2c2c2c;
                 text-align: center;
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-}//모바일 끝
+              } // svg
+            } // .icon
+          } // p
+
+          // 예매 취소 버튼
+          .booking_cancel_btn {
+            width: 100%;
+            max-width: 160px;
+            height: 40px;
+            margin: 25px auto 0;
+            font-size: 13px;
+          } // .booking_cancel_btn
+        } // > div
+      } // .box
+    } // .ticketinfo_inner
+
+    // 페이지네이션
+    > .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 90%;
+      gap: 5px;
+      margin: 25px auto 10px;
+
+      button {
+        min-width: 32px;
+        height: 32px;
+        padding: 0 8px;
+        font-size: 12px;
+      } // button
+    } // .pagination
+  } // .ticketinfo
+} // 모바일
