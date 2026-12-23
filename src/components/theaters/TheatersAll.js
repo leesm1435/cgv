@@ -55,9 +55,8 @@ function TheatersAll() {
 
               {regionNo === selectedId && (
                 <ul className='nameWrap'>
-                  {theaters
-                        .filter(t => t.region_no === regionNo)
-                    .map(t => (
+                  {filteredTheaters.length > 0 ? (
+                    filteredTheaters.map(t => (
                       <li key={t.theater_no} onClick={() => navigate('/404')}>
                         {t.theater_name}
                       </li>
