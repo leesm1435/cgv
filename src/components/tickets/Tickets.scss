@@ -5,8 +5,10 @@
   position: relative;
   isolation: isolate;
   width: 100%;
-  min-height: 100vh;
-  padding: 120px 0 100px;
+  height: calc(100vh - 110px);
+  min-height: 650px;
+  box-sizing: border-box;
+  padding: 25px 0;
   background: #09090d;
   color: #f5f5f5;
   font-size: 1rem;
@@ -35,7 +37,6 @@
     z-index: 1;
     inset: 0;
     pointer-events: none;
-
     background:
       radial-gradient(
         ellipse at 80% 15%,
@@ -55,47 +56,55 @@
       );
   }
 
+  // 전체 예매 영역
   .Tickets_inner {
     position: relative;
     z-index: 2;
-    width: 90%;
+    width: 92%;
     max-width: 1500px;
+    height: 100%;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
-    gap: 40px;
+    align-items: stretch;
+    gap: 35px;
   } // Tickets_inner
 
+  // 왼쪽 선택 영역
   .Tickets_left {
-    width: 68%;
+    width: 70%;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   } // Tickets_left
 
   h2 {
-    margin-bottom: 20px;
-    font-size: 1.375rem;
+    margin-bottom: 12px;
+    font-size: 1rem;
     font-weight: 700;
     color: #fff;
     letter-spacing: -0.5px;
   } // h2
 
+  // 영화, 지역, 극장, 날짜 공통 영역
   .Tickets_movie,
   .Tickets_region,
   .Tickets_theater,
   .Tickets_date {
-    margin-bottom: 35px;
+    margin-bottom: 12px;
 
     > ul {
       display: flex;
       align-items: center;
-      gap: 15px;
+      gap: 12px;
       padding: 0;
       list-style: none;
 
       > button {
         flex-shrink: 0;
-        width: 35px;
-        height: 35px;
+        width: 40px;
+        height: 40px;
         border: 1px solid #454550;
         border-radius: 50%;
         background: rgba(35, 35, 45, 0.85);
@@ -119,6 +128,7 @@
     }
   } // Tickets_movie, Tickets_region, Tickets_theater, Tickets_date
 
+  // 슬라이더 영역
   .slider_window {
     flex: 1;
     min-width: 0;
@@ -138,19 +148,20 @@
       min-width: 0;
       cursor: pointer;
       text-align: center;
-      font-size: 1rem;
+      font-size: 0.875rem;
     }
   } // slider_track
 
+  // 영화 포스터
   .Tickets_movie {
     .slider_track {
       align-items: stretch;
 
       > li {
         flex: 0 0 20%;
+        padding: 4px;
         box-sizing: border-box;
         min-width: 0;
-        padding: 5px;
 
         img {
           display: block;
@@ -165,7 +176,7 @@
 
         &.active img {
           border-color: #e71a0f;
-          transform: translateY(-5px);
+          transform: translateY(-3px);
           box-shadow:
             0 8px 20px rgba(0, 0, 0, 0.5),
             0 0 18px rgba(231, 26, 15, 0.35);
@@ -174,7 +185,7 @@
     }
   } // Tickets_movie
 
-  // 지역, 극장, 날짜 공통 버튼 디자인
+  // 지역, 극장, 날짜 버튼
   .Tickets_region,
   .Tickets_theater,
   .Tickets_date {
@@ -182,7 +193,7 @@
       > li {
         flex: 0 0 auto;
         min-width: 90px;
-        margin: 5px;
+        margin: 4px;
         padding: 12px 18px;
         border: 1px solid rgba(255, 255, 255, 0.2);
         border-radius: 6px;
@@ -190,7 +201,7 @@
         color: #ddd;
         text-align: center;
         white-space: nowrap;
-        font-size: 1rem;
+        font-size: 0.875rem;
         transition: 0.2s;
 
         &.active {
@@ -215,22 +226,21 @@
     }
   } // Tickets_region, Tickets_theater, Tickets_date
 
-  // 상영관 버튼
+  // 상영관 선택
   .Tickets_screen {
-    margin-bottom: 35px;
+    margin-bottom: 12px;
 
     ul {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
-      padding: 0;
-      padding-left: 50px;
+      gap: 10px;
+      padding: 0 0 0 45px;
       list-style: none;
 
       li {
         min-width: 90px;
-        margin: 5px;
+        margin: 3px;
         padding: 12px 18px;
         border: 1px solid rgba(255, 255, 255, 0.2);
         border-radius: 6px;
@@ -238,7 +248,7 @@
         color: #ddd;
         text-align: center;
         white-space: nowrap;
-        font-size: 1rem;
+        font-size: 0.875rem;
         cursor: pointer;
         transition: 0.2s;
 
@@ -270,26 +280,27 @@
     }
   } // Tickets_screen
 
+  // 상영 시간
   .Tickets_time {
-    margin-bottom: 35px;
+    margin-bottom: 12px;
 
     ul {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       padding: 0;
       list-style: none;
 
       li {
         min-width: 90px;
-        padding: 13px 15px;
+        padding: 12px 16px;
         border: 1px solid #41414c;
         border-radius: 5px;
         background: rgba(35, 35, 44, 0.85);
         text-align: center;
         cursor: pointer;
         color: #ccc;
-        font-size: 1rem;
+        font-size: 0.875rem;
         transition: 0.2s;
 
         &:hover {
@@ -317,11 +328,12 @@
     }
   } // Tickets_time
 
+  // 인원 선택
   .Tickets_people {
     ul {
       display: flex;
       flex-wrap: wrap;
-      gap: 15px;
+      gap: 12px;
       padding: 0;
       list-style: none;
 
@@ -329,17 +341,17 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 25px;
+        gap: 20px;
         min-width: 150px;
-        padding: 15px;
+        padding: 13px 15px;
         border: 1px solid rgba(255, 255, 255, 0.12);
         border-radius: 5px;
         background: rgba(35, 35, 44, 0.85);
-        font-size: 1rem;
+        font-size: 0.875rem;
 
         p {
           margin: 0;
-          font-size: 1rem;
+          font-size: 0.875rem;
           color: #eee;
         }
 
@@ -359,7 +371,7 @@
           }
 
           span {
-            min-width: 15px;
+            min-width: 18px;
             text-align: center;
             font-size: 1rem;
             color: #fff;
@@ -369,14 +381,16 @@
     }
   } // Tickets_people
 
+  // 오른쪽 영화 정보
   .Tickets_right {
-    width: 28%;
+    width: 27%;
+    min-width: 230px;
 
     figure {
       position: sticky;
-      top: 100px;
+      top: 20px;
       margin: 0;
-      padding: 25px;
+      padding: 20px;
       border: 1px solid rgba(255, 255, 255, 0.13);
       border-radius: 10px;
       background:
@@ -393,8 +407,9 @@
 
       > img {
         display: block;
-        width: 210px;
-        margin: 0 auto 25px;
+        width: 180px;
+        max-width: 100%;
+        margin: 0 auto 15px;
         border-radius: 5px;
         aspect-ratio: 2 / 3;
         object-fit: cover;
@@ -406,18 +421,18 @@
       > div {
         p {
           margin: 0;
-          padding: 10px 0;
+          padding: 9px 0;
           border-bottom: 1px solid rgba(255, 255, 255, 0.12);
           color: #ccc;
-          font-size: 1rem;
-          line-height: 1.5;
+          font-size: 0.875rem;
+          line-height: 1.4;
         }
       }
 
       > button {
         width: 100%;
-        height: 45px;
-        margin-top: 15px;
+        height: 48px;
+        margin-top: 14px;
         border: 0;
         border-radius: 5px;
         background: linear-gradient(100deg, #e71a0f, #b50e08);
@@ -454,6 +469,7 @@
     width: 100%;
     max-width: 650px;
     padding: 35px;
+    box-sizing: border-box;
     border: 1px solid #44444f;
     border-radius: 10px;
     background:
@@ -468,7 +484,7 @@
   } // seat_modal
 
   .seat_screen {
-    margin-bottom: 45px;
+    margin-bottom: 35px;
     text-align: center;
 
     .screen_line {
@@ -481,7 +497,7 @@
     }
 
     span {
-      font-size: 0.9rem;
+      font-size: 0.875rem;
       letter-spacing: 5px;
       color: #aaaab5;
     }
@@ -492,7 +508,7 @@
     grid-template-columns: repeat(9, 1fr);
     gap: 9px;
     max-width: 450px;
-    margin: 0 auto 35px;
+    margin: 0 auto 30px;
 
     .seat_btn {
       min-width: 0;
@@ -501,7 +517,7 @@
       border-radius: 5px;
       background: #383842;
       color: #eee;
-      font-size: 0.9rem;
+      font-size: 0.875rem;
       cursor: pointer;
       transition: 0.2s;
 
@@ -533,8 +549,8 @@
     gap: 15px;
 
     button {
-      min-width: 110px;
-      height: 42px;
+      min-width: 120px;
+      height: 46px;
       border: 0;
       border-radius: 5px;
       cursor: pointer;
@@ -565,12 +581,16 @@
 // 태블릿 (768px ~ 1024px)
 @media screen and (min-width: 768px) and (max-width: 1024px) {
   .Tickets {
-    padding: 100px 0 80px;
+    height: calc(100vh - 90px);
+    min-height: 700px;
+    padding: 25px 0;
+    overflow-y: auto;
 
     .Tickets_inner {
       width: 92%;
+      height: auto;
       flex-direction: column;
-      gap: 40px;
+      gap: 25px;
     }
 
     .Tickets_left,
@@ -578,8 +598,12 @@
       width: 100%;
     }
 
+    .Tickets_left {
+      gap: 15px;
+    }
+
     h2 {
-      font-size: 1.375rem;
+      font-size: 1rem;
     }
 
     .Tickets_movie {
@@ -594,7 +618,7 @@
       .slider_track > li {
         flex-basis: auto;
         min-width: 90px;
-        font-size: 1rem;
+        font-size: 0.875rem;
       }
     }
 
@@ -602,19 +626,19 @@
       figure {
         position: static;
         display: grid;
-        grid-template-columns: 200px 1fr;
+        grid-template-columns: 180px 1fr;
         align-items: center;
-        gap: 25px;
+        gap: 20px;
 
         > img {
-          width: 190px;
+          width: 170px;
           grid-row: span 2;
           margin: 0 auto;
         }
 
         > div {
           p {
-            font-size: 1rem;
+            font-size: 0.875rem;
           }
         }
 
@@ -635,7 +659,7 @@
       gap: 8px;
 
       .seat_btn {
-        font-size: 0.9rem;
+        font-size: 0.875rem;
       }
     }
   } // seat_modal_overlay
@@ -644,37 +668,42 @@
 // 모바일 (767px 이하)
 @media screen and (max-width: 767px) {
   .Tickets {
-    padding: 90px 0 50px;
+    height: calc(100vh - 90px);
+    min-height: 700px;
+    padding: 20px 0;
+    overflow-y: auto;
 
     .Tickets_inner {
       width: 94%;
+      height: auto;
       flex-direction: column;
-      gap: 30px;
+      gap: 25px;
     }
 
     .Tickets_left,
     .Tickets_right {
       width: 100%;
+      min-width: 0;
     }
 
     h2 {
-      margin-bottom: 15px;
-      font-size: 1.125rem;
+      margin-bottom: 12px;
+      font-size: 1rem;
     }
 
     .Tickets_movie,
     .Tickets_region,
     .Tickets_theater,
     .Tickets_date {
-      margin-bottom: 30px;
+      margin-bottom: 20px;
 
       > ul {
         gap: 8px;
 
         > button {
-          width: 30px;
-          height: 30px;
-          font-size: 0.9rem;
+          width: 36px;
+          height: 36px;
+          font-size: 0.875rem;
         }
       }
     }
@@ -686,7 +715,7 @@
       }
     }
 
-    // 지역, 극장, 날짜 버튼형 모바일 스타일
+    // 지역, 극장, 날짜 버튼
     .Tickets_region,
     .Tickets_theater,
     .Tickets_date {
@@ -694,31 +723,32 @@
         flex-basis: auto;
         min-width: 75px;
         margin: 4px;
-        padding: 10px 12px;
-        font-size: 0.9rem;
+        padding: 11px 13px;
+        font-size: 0.875rem;
       }
     }
 
-    // 상영관 모바일 버튼 정렬
+    // 상영관
     .Tickets_screen {
-      margin-bottom: 30px;
+      margin-bottom: 20px;
 
       ul {
         gap: 8px;
-        padding-left: 38px;
+        padding-left: 35px;
 
         li {
           min-width: 75px;
           flex: 0 1 auto;
           margin: 4px;
-          padding: 10px 12px;
-          font-size: 0.9rem;
+          padding: 11px 13px;
+          font-size: 0.875rem;
         }
       }
     } // Tickets_screen
 
+    // 상영 시간
     .Tickets_time {
-      margin-bottom: 30px;
+      margin-bottom: 20px;
 
       ul {
         gap: 10px;
@@ -727,11 +757,12 @@
           min-width: 0;
           flex: 1 1 25%;
           padding: 12px 8px;
-          font-size: 0.9rem;
+          font-size: 0.875rem;
         }
       }
     }
 
+    // 인원 선택
     .Tickets_people {
       ul {
         gap: 10px;
@@ -740,45 +771,47 @@
           flex: 1 1 40%;
           min-width: 0;
           gap: 10px;
-          padding: 12px;
-          font-size: 0.9rem;
+          padding: 13px;
+          font-size: 0.875rem;
 
           p,
           > div span {
-            font-size: 0.9rem;
+            font-size: 0.875rem;
           }
 
           > div {
-            gap: 10px;
+            gap: 12px;
           }
         }
       }
     }
 
+    // 영화 정보
     .Tickets_right {
       figure {
         position: static;
-        padding: 20px;
+        padding: 18px;
 
         > img {
-          width: 160px;
-          margin-bottom: 20px;
+          width: 150px;
+          margin-bottom: 15px;
         }
 
         > div {
           p {
-            font-size: 0.9rem;
+            font-size: 0.875rem;
           }
         }
 
         > button {
-          height: 45px;
-          font-size: 0.9rem;
+          height: 48px;
+          font-size: 1rem;
         }
       }
     }
   } // Tickets
 
+  // 좌석 모달
   .seat_modal_overlay {
     padding: 12px;
 
@@ -787,10 +820,10 @@
     }
 
     .seat_screen {
-      margin-bottom: 30px;
+      margin-bottom: 25px;
 
       span {
-        font-size: 0.9rem;
+        font-size: 0.875rem;
       }
     }
 
@@ -799,7 +832,7 @@
       margin-bottom: 25px;
 
       .seat_btn {
-        font-size: 0.9rem;
+        font-size: 0.875rem;
       }
     }
 
@@ -809,8 +842,8 @@
       button {
         min-width: 0;
         flex: 1;
-        height: 42px;
-        font-size: 0.9rem;
+        height: 46px;
+        font-size: 0.875rem;
       }
     }
   } // seat_modal_overlay

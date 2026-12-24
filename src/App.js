@@ -39,7 +39,9 @@ import Nav from './components/admin/Nav';
 import NoticeManage from './components/admin/NoticeManage';
 import NoticeForm from './components/admin/NoticeForm';
 import NoticeDetail from './components/NoticeDetail';
+import NotFound from './components/NotFound';
 
+// 404페이지
 
 
 // 사용자 레이아웃
@@ -92,6 +94,7 @@ function App() {
             </Route>
             <Route path='/notice' element={<Notice />} />
             <Route path='/notice/:n_no' element={<NoticeDetail />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
 
 

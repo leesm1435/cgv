@@ -67,7 +67,7 @@ function TicketInfo() {
 
     if (!check) return;
 
-    const userId = localStorage.getItem('user_id');
+    const userId = localStorage.getItem('username');
 
     if (!userId) {
       alert('로그인이 필요합니다.');

@@ -4,7 +4,7 @@ import MainContent from '../components/main/MainContent'
 import Store from '../components/main/Store'
 import Special from '../components/main/Special';
 import Help from '../components/main/Help';
-import Notice from '../components/main/Notice';
+import MainNotice from '../components/main/MainNotice';
 import ThumbSlider from '../components/main/Swiper';
 
 function Main() {
@@ -15,7 +15,7 @@ function Main() {
     <Icecon />
     <Store />
     <Special/>
-    <Notice/>
+    <MainNotice/>
     <Help/>
     </div>
   )

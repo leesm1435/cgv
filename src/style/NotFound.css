@@ -1,0 +1,620 @@
+@charset "UTF-8";
+/* ==========================================
+   DOCTOR DOOM 404 PAGE
+========================================== */
+.NotFound {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, #102416 0%, #07130b 45%, #020603 100%);
+  color: #e7ffe1;
+  isolation: isolate;
+  /* ==========================================
+     BACKGROUND
+  ========================================== */
+}
+.NotFound .space_bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 20%, rgba(0, 0, 0, 0.3) 70%, #000 100%);
+  /* 별빛 */
+}
+.NotFound .space_bg .stars {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, #c0ff9c 1px, transparent 2px), radial-gradient(circle, #75ff43 1px, transparent 2px), radial-gradient(circle, #fff 1px, transparent 2px), radial-gradient(circle, #8bff65 1px, transparent 2px);
+  background-size: 130px 130px, 190px 190px, 240px 240px, 310px 310px;
+  background-position: 0 0, 50px 80px, 100px 30px, 150px 120px;
+  opacity: 0.4;
+  animation: starMove 35s linear infinite;
+}
+.NotFound .space_bg {
+  /* 녹색 마력 광원 */
+}
+.NotFound .space_bg .red_light,
+.NotFound .space_bg .blue_light {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.2;
+  animation: lightPulse 5s ease-in-out infinite alternate;
+}
+.NotFound .space_bg .red_light {
+  top: -200px;
+  left: -150px;
+  background: #38ff36;
+}
+.NotFound .space_bg .blue_light {
+  right: -180px;
+  bottom: -200px;
+  background: #00a94f;
+  animation-delay: 2s;
+}
+.NotFound .space_bg {
+  /* 중앙 마법 에너지 */
+}
+.NotFound .space_bg .energy_circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(75vw, 750px);
+  aspect-ratio: 1/1;
+  border: 1px solid rgba(105, 255, 60, 0.12);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 30px rgba(75, 255, 40, 0.1), inset 0 0 50px rgba(75, 255, 40, 0.08);
+}
+.NotFound .space_bg .energy_circle::before, .NotFound .space_bg .energy_circle::after {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border: 1px dashed rgba(120, 255, 70, 0.2);
+  border-radius: 50%;
+}
+.NotFound .space_bg .energy_circle::after {
+  inset: 18%;
+  border-style: solid;
+  transform: rotate(45deg);
+}
+.NotFound {
+  /* ==========================================
+     RANDOM RUNE SYMBOLS
+  ========================================== */
+}
+.NotFound .magic_runes {
+  position: absolute;
+  inset: 0;
+}
+.NotFound .magic_rune {
+  position: absolute;
+  color: #a7ff7a;
+  font-family: Georgia, serif;
+  font-weight: bold;
+  text-shadow: 0 0 5px #75ff38, 0 0 12px #5dff29, 0 0 25px rgba(80, 255, 30, 0.8);
+  opacity: var(--rune-opacity);
+  animation-name: runeFlicker;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  will-change: opacity, filter;
+}
+.NotFound {
+  /* ==========================================
+     CIRCULAR RUNE ORBITS
+  ========================================== */
+}
+.NotFound .magic_rune_orbits {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.NotFound .rune_orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid rgba(115, 255, 65, 0.35);
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(90, 255, 45, 0.2), inset 0 0 12px rgba(90, 255, 45, 0.1);
+  animation-name: runeOrbitRotate;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.NotFound .rune_orbit::before {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  border: 1px dashed rgba(130, 255, 85, 0.4);
+  border-radius: 50%;
+}
+.NotFound .rune_orbit::after {
+  content: "";
+  position: absolute;
+  inset: 20%;
+  border: 1px solid rgba(130, 255, 85, 0.2);
+  border-radius: 50%;
+}
+.NotFound .rune_orbit {
+  /* 원 둘레의 룬 문자 */
+}
+.NotFound .rune_orbit .orbit_rune {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 30px;
+  height: 30px;
+  margin-left: -15px;
+  margin-top: -15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aaff83;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: bold;
+  text-shadow: 0 0 5px #7aff40, 0 0 12px #62ff35, 0 0 25px rgba(80, 255, 30, 0.8);
+}
+.NotFound .rune_orbit_1 {
+  opacity: 0.65;
+}
+.NotFound .rune_orbit_2 {
+  opacity: 0.55;
+}
+.NotFound .rune_orbit_3 {
+  opacity: 0.45;
+}
+.NotFound .rune_orbit_4 {
+  opacity: 0.35;
+}
+.NotFound .rune_orbit_5 {
+  opacity: 0.3;
+}
+.NotFound .rune_orbit_6 {
+  opacity: 0.2;
+}
+.NotFound {
+  /* ==========================================
+     RANDOM MAGIC CIRCLES
+  ========================================== */
+}
+.NotFound .magic_circles {
+  position: absolute;
+  inset: 0;
+}
+.NotFound .magic_circle {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(130, 255, 85, 0.55);
+  border-radius: 50%;
+  color: #b5ff91;
+  opacity: 0.45;
+  box-shadow: 0 0 8px rgba(110, 255, 55, 0.4), 0 0 25px rgba(80, 255, 40, 0.15), inset 0 0 25px rgba(80, 255, 40, 0.15);
+  animation-name: circleRotate;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.NotFound .magic_circle.reverse {
+  animation-direction: reverse;
+}
+.NotFound .magic_circle::before {
+  content: "";
+  position: absolute;
+  inset: -9%;
+  border: 1px dashed rgba(135, 255, 90, 0.55);
+  border-radius: 50%;
+}
+.NotFound .magic_circle {
+  /* 바깥 룬 문자 */
+}
+.NotFound .magic_circle .circle_runes {
+  position: absolute;
+  inset: -15%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #b7ff9b;
+  text-shadow: 0 0 5px #6bff3d, 0 0 12px #6bff3d;
+}
+.NotFound .magic_circle .circle_inner {
+  position: absolute;
+  inset: 13%;
+  border: 1px solid rgba(130, 255, 85, 0.5);
+  border-radius: 50%;
+}
+.NotFound .magic_circle .circle_inner::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 1px dashed rgba(130, 255, 85, 0.7);
+  border-radius: 50%;
+}
+.NotFound .magic_circle .circle_inner::after {
+  content: "";
+  position: absolute;
+  inset: 25%;
+  border: 1px solid rgba(130, 255, 85, 0.5);
+  transform: rotate(45deg);
+}
+.NotFound .magic_circle {
+  /* 별 모양 문양 */
+}
+.NotFound .magic_circle .circle_symbol {
+  position: absolute;
+  inset: 30%;
+  border: 1px solid rgba(150, 255, 110, 0.8);
+  transform: rotate(45deg);
+}
+.NotFound .magic_circle .circle_symbol::before, .NotFound .magic_circle .circle_symbol::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(150, 255, 110, 0.7);
+}
+.NotFound .magic_circle .circle_symbol::before {
+  transform: rotate(60deg);
+}
+.NotFound .magic_circle .circle_symbol::after {
+  transform: rotate(120deg);
+}
+.NotFound .magic_circle {
+  /* 중앙 마력 핵 */
+}
+.NotFound .magic_circle .circle_core {
+  position: absolute;
+  width: 10%;
+  height: 10%;
+  background: #b7ff8d;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #8aff4b, 0 0 20px #62ff28, 0 0 40px #62ff28;
+}
+.NotFound {
+  /* ==========================================
+     MAGIC PARTICLES
+  ========================================== */
+}
+.NotFound .magic_particles {
+  position: absolute;
+  inset: 0;
+}
+.NotFound .magic_particle {
+  position: absolute;
+  display: block;
+  background: #9aff65;
+  border-radius: 50%;
+  box-shadow: 0 0 5px #9aff65, 0 0 12px #5fff29, 0 0 20px rgba(95, 255, 41, 0.8);
+  animation: particleFloat ease-in-out infinite alternate;
+  opacity: 0;
+}
+.NotFound {
+  /* ==========================================
+     EDGE MAGIC LIGHT
+  ========================================== */
+}
+.NotFound .magic_edge {
+  position: absolute;
+  pointer-events: none;
+  filter: blur(30px);
+  opacity: 0.65;
+}
+.NotFound .magic_edge_top,
+.NotFound .magic_edge_bottom {
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: linear-gradient(to right, transparent, rgba(65, 255, 35, 0.35), transparent);
+  animation: edgePulse 4s ease-in-out infinite alternate;
+}
+.NotFound .magic_edge_top {
+  top: -50px;
+}
+.NotFound .magic_edge_bottom {
+  bottom: -50px;
+  animation-delay: 2s;
+}
+.NotFound .magic_edge_left,
+.NotFound .magic_edge_right {
+  top: 0;
+  width: 100px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, rgba(65, 255, 35, 0.35), transparent);
+  animation: edgePulse 5s ease-in-out infinite alternate;
+}
+.NotFound .magic_edge_left {
+  left: -50px;
+}
+.NotFound .magic_edge_right {
+  right: -50px;
+  animation-delay: 1s;
+}
+.NotFound {
+  /* ==========================================
+     404 CONTENT
+  ========================================== */
+}
+.NotFound .error_content {
+  position: relative;
+  z-index: 5;
+  width: 90%;
+  max-width: 900px;
+  text-align: center;
+  padding: 70px 20px;
+  animation: contentAppear 1.2s ease-out both;
+}
+.NotFound .error_subtitle {
+  margin-bottom: 15px;
+  color: #8dff63;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 7px;
+  text-shadow: 0 0 15px rgba(100, 255, 50, 0.6);
+}
+.NotFound .error_number {
+  margin: 0;
+  font-size: clamp(130px, 22vw, 260px);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -12px;
+  color: #d8e4d2;
+  background: linear-gradient(180deg, #ffffff 0%, #a7b9a1 35%, #465b43 70%, #172519 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 20px rgba(100, 255, 50, 0.3));
+}
+.NotFound .error_line {
+  width: 120px;
+  height: 2px;
+  margin: 30px auto;
+  background: linear-gradient(to right, transparent, #8dff63, transparent);
+  box-shadow: 0 0 15px #65ff35;
+}
+.NotFound h2 {
+  margin: 0 0 22px;
+  color: #b7ff9a;
+  font-size: clamp(18px, 3vw, 30px);
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(100, 255, 50, 0.5), 0 0 25px rgba(100, 255, 50, 0.25);
+}
+.NotFound .error_desc {
+  color: #c0cdbb;
+  font-size: 16px;
+  line-height: 2;
+  letter-spacing: 1px;
+}
+.NotFound {
+  /* ==========================================
+     HOME BUTTON
+  ========================================== */
+}
+.NotFound .error_buttons {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+.NotFound .home_btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-width: 230px;
+  padding: 17px 28px;
+  color: #caffb8;
+  text-decoration: none;
+  border: 1px solid rgba(140, 255, 100, 0.7);
+  background: rgba(15, 45, 20, 0.8);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  overflow: hidden;
+  box-shadow: 0 0 15px rgba(70, 255, 40, 0.15), inset 0 0 15px rgba(70, 255, 40, 0.1);
+  transition: 0.3s;
+}
+.NotFound .home_btn:hover {
+  color: #fff;
+  background: rgba(50, 110, 35, 0.7);
+  box-shadow: 0 0 20px rgba(90, 255, 50, 0.5), 0 0 45px rgba(90, 255, 50, 0.2);
+  border-color: #aaff85;
+  transform: translateY(-4px);
+}
+.NotFound .home_btn .arrow {
+  font-size: 18px;
+}
+.NotFound .error_bottom {
+  margin-top: 65px;
+  color: rgba(150, 200, 130, 0.5);
+  font-size: 10px;
+  letter-spacing: 5px;
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+/* 별 이동 */
+@keyframes starMove {
+  from {
+    background-position: 0 0, 50px 80px, 100px 30px, 150px 120px;
+  }
+  to {
+    background-position: 130px 130px, 240px 270px, 340px 230px, 460px 430px;
+  }
+}
+/* 광원 맥동 */
+@keyframes lightPulse {
+  from {
+    opacity: 0.12;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 0.35;
+    transform: scale(1.2);
+  }
+}
+/* 룬 깜빡임 */
+@keyframes runeFlicker {
+  0% {
+    opacity: 0.15;
+    filter: blur(1px);
+  }
+  50% {
+    opacity: 0.8;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0.3;
+    filter: drop-shadow(0 0 12px #72ff38);
+  }
+}
+/* 원형 룬 마법진 회전 */
+@keyframes runeOrbitRotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+/* 랜덤 마법진 회전 */
+@keyframes circleRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* 마력 입자 이동 */
+@keyframes particleFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.5);
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0.15;
+    transform: translateY(-40px) scale(1.5);
+  }
+}
+/* 가장자리 광원 */
+@keyframes edgePulse {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 0.8;
+  }
+}
+/* 콘텐츠 등장 */
+@keyframes contentAppear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* ==========================================
+   TABLET
+========================================== */
+@media (max-width: 1024px) {
+  .NotFound .magic_circle {
+    opacity: 0.3;
+  }
+  .NotFound .error_content {
+    padding: 50px 15px;
+  }
+  .NotFound .error_subtitle {
+    letter-spacing: 4px;
+  }
+}
+/* ==========================================
+   MOBILE
+========================================== */
+@media (max-width: 640px) {
+  .NotFound {
+    min-height: 100svh;
+  }
+  .NotFound .magic_rune {
+    font-size: 15px !important;
+  }
+  .NotFound .magic_rune_orbits {
+    transform: scale(0.65);
+  }
+  .NotFound .rune_orbit_5,
+  .NotFound .rune_orbit_6 {
+    display: none;
+  }
+  .NotFound .rune_orbit .orbit_rune {
+    font-size: 17px;
+  }
+  .NotFound .magic_circle {
+    opacity: 0.2;
+  }
+  .NotFound .magic_circle .circle_runes {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+  .NotFound .error_content {
+    width: 95%;
+    padding: 40px 10px;
+  }
+  .NotFound .error_subtitle {
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+  .NotFound .error_number {
+    font-size: clamp(110px, 35vw, 170px);
+    letter-spacing: -7px;
+  }
+  .NotFound h2 {
+    font-size: 17px;
+    line-height: 1.5;
+    letter-spacing: 1px;
+  }
+  .NotFound .error_desc {
+    font-size: 13px;
+  }
+  .NotFound .home_btn {
+    min-width: 190px;
+    padding: 15px 20px;
+    font-size: 11px;
+  }
+  .NotFound .error_bottom {
+    font-size: 8px;
+    letter-spacing: 3px;
+  }
+  .NotFound .magic_edge {
+    filter: blur(20px);
+  }
+}
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+@media (prefers-reduced-motion: reduce) {
+  .NotFound *,
+  .NotFound *::before,
+  .NotFound *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}/*# sourceMappingURL=NotFound.css.map */

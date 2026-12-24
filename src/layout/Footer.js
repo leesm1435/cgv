@@ -18,7 +18,7 @@ export default function Footer() {
           <nav>
             <ul className="f_lnb">
               <li><Link to="/">이용약관</Link></li>
-              <li><Link to="/">개인정보처리방침</Link></li>
+              <li><Link to="/"><span className='footer_pp'>개인정보처리방침</span></Link></li>
               <li><Link to="/">청소년보호정책</Link></li>
               <li><Link to="/">위치기반서비스이용약관</Link></li>
               <li><Link to="/">채용</Link></li>
@@ -61,9 +61,9 @@ export default function Footer() {
         <div className="f_right">
           {/* SNS 아이콘 */}
           <div className="sns">
-            <Link to="/"><FontAwesomeIcon icon={faFacebookF} aria-hidden="true" /></Link>
-            <Link to="/"><FontAwesomeIcon icon={faInstagram} aria-hidden="true" /></Link>
-            <Link to="/"><FontAwesomeIcon icon={faThreads} aria-hidden="true" /></Link>
+            <Link to="https://www.facebook.com/CJCGV/?locale=ko_KR" target='blank'><FontAwesomeIcon icon={faFacebookF} aria-hidden="true" /></Link>
+            <Link to="https://www.instagram.com/cgv_korea/?hl=ko" target='blank'><FontAwesomeIcon icon={faInstagram} aria-hidden="true" /></Link>
+            <Link to="https://www.threads.com/@cgv_korea" target='blank'><FontAwesomeIcon icon={faThreads} aria-hidden="true" /></Link>
           </div>
 
           {/* .f_family_wrap으로 감싸서 버튼과 목록을 위쪽으로 위치 고정 */}

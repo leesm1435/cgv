@@ -4,6 +4,7 @@
 .ticketinfo {
   width: 100%;
   padding-bottom: 40px;
+  min-height: calc(100vh - 340px);
 
   .ticketinfo_inner {
     width: 1200px;

@@ -57,6 +57,9 @@
 }
 .M_MC_Store .M_MC_Store_inner .Store_marquee .Store_track .Store_group li a img {
   width: 100%;
+  height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 .M_MC_Store .M_MC_Store_inner .Store_marquee .Store_track .Store_group li a span {
   position: absolute;
@@ -111,7 +114,11 @@
   margin: 0 auto;
 }
 .M_MC_Store .M_MC_Store_inner .Store_banner img {
+  display: block;
   width: 100%;
+  height: auto;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 
 @keyframes storeMarquee {
@@ -146,7 +153,12 @@
   }
   .M_MC_Store .M_MC_Store_inner .Store_banner {
     width: 96%;
-    height: 200px;
+    height: auto;
+    transform: translateY(30px);
+  }
+  .M_MC_Store .M_MC_Store_inner .Store_banner img {
+    width: 100%;
+    height: auto;
   }
 }
 @media screen and (max-width: 767px) {
@@ -154,6 +166,8 @@
     width: 100%;
     padding: var(--section-space) 0 0;
     overflow: hidden;
+    height: auto;
+    min-height: auto;
   }
   .M_MC_Store .M_MC_Store_inner {
     width: 96%;
@@ -185,6 +199,7 @@
     margin-bottom: 15px;
   }
   .M_MC_Store .M_MC_Store_inner .Store_marquee .Store_track .Store_group li a img {
+    display: block;
     width: 100%;
     height: 100%;
     -o-object-fit: contain;
@@ -213,11 +228,19 @@
     font-size: 16px;
   }
   .M_MC_Store .M_MC_Store_inner .Store_banner {
-    width: 96%;
+    display: block;
+    width: 100%;
     height: auto;
-    margin: var(--title-space) auto 0;
+    margin: var(--title-space) auto 50px;
+    transform: none;
+    overflow: visible;
   }
   .M_MC_Store .M_MC_Store_inner .Store_banner img {
+    display: block;
     width: 100%;
+    max-width: 100%;
+    height: auto;
+    -o-object-fit: contain;
+       object-fit: contain;
   }
 }/*# sourceMappingURL=Store.css.map */
