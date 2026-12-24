@@ -1,6 +1,6 @@
 
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faChevronLeft,
@@ -16,6 +16,9 @@ const API_URL = 'http://localhost:9070';
 function Tickets() {
   // DB 데이터
   const navigate = useNavigate();
+
+  // 메인 슬라이드에서 넘어온 영화 번호
+  const requestedMovieNo = useLocation().state?.movieNo;
 
   const [movies, setMovies] = useState([]);
   const [regions, setRegions] = useState([]);
@@ -121,7 +124,17 @@ function Tickets() {
         setMovies(movieList);
         setRegions(regionList);
 
-        setSelectedMovie(movieList[0] || null);
+        const requestedIndex = Math.max(
+          0,
+          movieList.findIndex((movie) => movie.no === requestedMovieNo)
+        );
+        const visibleCount = window.innerWidth <= 767 ? 3 : 5;
+
+        setSelectedMovie(movieList[requestedIndex] || null);
+        // 선택한 영화가 포스터 목록에 보이도록 이동
+        setMovieStartIndex(
+          Math.max(0, Math.min(requestedIndex, movieList.length - visibleCount))
+        );
         setSelectedRegion(regionList[0] || null);
       } catch (error) {
         console.error('영화 또는 지역 목록 불러오기 실패:', error);
@@ -129,7 +142,7 @@ function Tickets() {
     };
 
     loadInitialData();
-  }, []);
+  }, [requestedMovieNo]);
 
   // 2. 지역 선택 시 극장 불러오기
   useEffect(() => {
