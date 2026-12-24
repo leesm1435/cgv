@@ -24,26 +24,9 @@ function TheatersAll() {
   // 극장 데이터 가져오기
   useEffect(() => {
     axios.get('http://localhost:9070/theater')
-      .then((res) => {
-        console.log('극장 데이터:', res.data);
-
-        // 백엔드 응답이 배열인지 확인
-        const theaterData = Array.isArray(res.data)
-          ? res.data
-          : Array.isArray(res.data.theaters)
-            ? res.data.theaters
-            : [];
-
-        setTheaters(theaterData);
-      })
-      .catch((err) => {
-        console.log('극장 데이터 조회 오류:', err);
-        setTheaters([]);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  }, []);
+      .then(res => setTheaters(res.data.theaters))
+      .catch(err => console.log(err))
+  }, [])
 
   return (
     <div className='theatersAllWrap'>
@@ -72,14 +55,9 @@ function TheatersAll() {
 
               {regionNo === selectedId && (
                 <ul className='nameWrap'>
-                  {loading ? (
-                    <li>극장 정보를 불러오는 중입니다.</li>
-                  ) : filteredTheaters.length > 0 ? (
-                    filteredTheaters.map((t) => (
-                      <li
-                        key={t.theater_no}
-                        onClick={() => navigate('/404')}
-                      >
+                  {filteredTheaters.length > 0 ? (
+                    filteredTheaters.map(t => (
+                      <li key={t.theater_no} onClick={() => navigate('/404')}>
                         {t.theater_name}
                       </li>
                     ))

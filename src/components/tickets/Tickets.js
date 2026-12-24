@@ -462,7 +462,7 @@ function Tickets() {
     }
 
     // 로그인한 회원 아이디 가져오기
-    const userId = localStorage.getItem('user_id');
+    const userId = localStorage.getItem('username');
 
     if (!userId) {
       alert('로그인이 필요합니다.');

@@ -5,11 +5,13 @@ import Store from '../components/main/Store'
 import Special from '../components/main/Special';
 import Help from '../components/main/Help';
 import Notice from '../components/main/Notice';
+import ThumbSlider from '../components/main/Swiper';
 
 function Main() {
   return (
     <div className='mainbackground'>
-    <MainContent />
+    {/* <MainContent /> */}
+    <ThumbSlider />
     <Icecon />
     <Store />
     <Special/>

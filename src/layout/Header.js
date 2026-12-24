@@ -3,7 +3,7 @@ import '../style/Reset.css'
 import '../style/header.css'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faMagnifyingGlass, faUser, faXmark, faBars, faChevronUp, faChevronDown } from '@fortawesome/free-solid-svg-icons'
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 // 메인 메뉴 (상단 메뉴와 슬라이드 메뉴에서 같이 사용)
 const menus = [
@@ -49,7 +49,7 @@ function MenuList({ openTitle, onToggle }) {
 }
 
 export default function Header() {
-
+  const navigate = useNavigate()
   // 검색창 열림 / 닫힘 상태
   const [searchOpen, setSearchOpen] = useState(false);
 
@@ -76,7 +76,13 @@ export default function Header() {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
-
+  const username = localStorage.getItem('username')
+  const handleLogout=()=>{
+    localStorage.removeItem('token')
+    localStorage.removeItem('username')
+    alert('로그아웃되었습니다')
+    navigate('/')
+  }
   return (
     <>
       <header>
@@ -91,9 +97,15 @@ export default function Header() {
         </nav>
 
         <ul className="lnb">
-          {accountLinks.map(([title, to]) => (
-            <li key={title}><Link to={to}>{title}</Link></li>
-          ))}
+            <li>
+              {
+                username?
+                (<Link to='/' onClick={handleLogout}>로그아웃</Link>):(<Link to='/login'>로그인</Link>)
+            }
+
+              </li>
+            <li><Link to='/join'>회원가입</Link></li>
+            <li><Link to='/notice'>공지사항</Link></li>
         </ul>
 
         <div className='iconBox'>

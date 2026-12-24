@@ -34,7 +34,7 @@ function TicketInfo() {
   // 예매 내역 불러오기
   useEffect(() => {
     const getBookings = async () => {
-      const userId = localStorage.getItem('user_id');
+      const userId = localStorage.getItem('username');
 
       if (!userId) {
         setError('로그인이 필요합니다.');

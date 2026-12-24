@@ -8,60 +8,7 @@ import axios from 'axios';
 
 
 function Movies() {
-  // 일단 가져오기
-  const [item, setItem] = useState(movielist.movies)
-  // 아이디 중복안되게 기본값(초기값)설정해주기
-  const nextId = useRef(item.length+1)
-  // 이제 막힌다 뭐해야되지?
-
-  // 이것도 입력의 기본값인것같아
-  const [inputs, setInputs] = useState({
-    image:'',
-    age:'',
-    title:'',
-    like:''
-  })
   
-  //////////////////////onremove
-  const onRemove=(id)=>{
-    setItem(item.filter((number)=>number.id!==id))
-  }
-  ////////////////////////ondatachange
-  const{image, age, title, like}=inputs;
-  const onDataChange=(e)=>{
-    const {name, value} = e.target;
-
-    setInputs({
-      ...inputs,
-      [name]:value
-    })
-  }
-/////////////////////////oncreate
-const onCreate = ()=>{
-  const product={
-    id:nextId.current,
-    image,
-    age,
-    title,
-    like
-  }
-  
-
-  setItem([
-      ...item,
-      product      
-    ])
-    setInputs({
-      image:'',
-      age:'',
-      title:'',
-      like:''
-    })
-    nextId.current+=1
-  }
-    console.log(inputs)
-    const [open, setOpen] = useState(false)
-    const [on, setOn] = useState(false)
 
     const [movie, setMovie] = useState([])
 
@@ -75,6 +22,9 @@ const onCreate = ()=>{
     useEffect(()=>{
       loadData()
     },[])
+    const [addItems, setAddItems]= useState(1) 
+    let itemPerPage = 12*addItems
+    const newMovies = movie.slice(0, itemPerPage)
   return (
     <div className='Movies'>
       <ul className='MoviesTab'>
@@ -87,17 +37,15 @@ const onCreate = ()=>{
       
       
     <ul className='MoviesUl'>
-      {movie.map((abcd)=>
+      {newMovies.map((abcd)=>
       <MoviesOutput 
       item={abcd} 
       key={abcd.no}
-      onRemove={onRemove}
-      on={on}
       />
     )}
     </ul>
 
-    <button className='seeMore'>더보기</button>
+    <button className='seeMore' onClick={()=>{setAddItems(addItems+1)}}>더보기</button>
     </div>
   )
 }

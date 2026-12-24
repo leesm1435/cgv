@@ -15,33 +15,22 @@ function Login() {
   const handleChange = (e) => {
     setForm({
       ...form,
-      [e.target.name]: e.target.value
-    });
-  };
+      [e.target.name]:e.target.value
+    })
+  }
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError("");
+  const handleSubmit = async (e)=>{
+    e.preventDefault()
+    try{
+      const item = await axios.post('http://localhost:9070/login', form)
 
-    try {
-      const item = await axios.post(
-        "http://localhost:9070/login",
-        form
-      );
-
-      // 로그인 정보 저장
-      localStorage.setItem("token", item.data.token);
-      localStorage.setItem("user_id", item.data.user_id);
-
-      alert("로그인 성공");
-      navigate("/");
-    } catch (error) {
-      console.log("로그인 오류:", error);
-
-      setError(
-        error.response?.data?.error ||
-        "로그인 실패하였습니다."
-      );
+      localStorage.setItem('token', item.data.token)
+      localStorage.setItem('username', form.user_id)
+      alert('로그인 성공')
+      navigate('/')
+    }catch(error){
+      setError('로그인 실패하였습니다')
+      console.log(error)
     }
   };
 
