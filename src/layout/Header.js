@@ -120,7 +120,7 @@ export default function Header() {
 
           </div>
 
-          <Link to="/ticketinfo">
+          <Link to="/ticketinfo" aria-label="예매 내역 확인">
             <FontAwesomeIcon icon={faUser} />
           </Link>
 

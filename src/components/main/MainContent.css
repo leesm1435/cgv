@@ -36,7 +36,7 @@
 .MainContent .M_MC_Swiper .swiper {
   width: 100%;
   overflow: hidden;
-  padding-bottom: 0;
+  padding: 0 0 45px;
 }
 .MainContent .M_MC_Swiper .swiper-wrapper {
   display: flex;
@@ -106,7 +106,27 @@
   cursor: pointer;
 }
 .MainContent .M_MC_Swiper .swiper-button-prev,
-.MainContent .M_MC_Swiper .swiper-button-next,
+.MainContent .M_MC_Swiper .swiper-button-next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+}
+.MainContent .M_MC_Swiper .swiper-button-prev::after,
+.MainContent .M_MC_Swiper .swiper-button-next::after {
+  font-size: 18px;
+  font-weight: bold;
+}
+.MainContent .M_MC_Swiper .swiper-button-prev {
+  left: 5px;
+}
+.MainContent .M_MC_Swiper .swiper-button-next {
+  right: 5px;
+}
 .MainContent .M_MC_Swiper .swiper-pagination {
   display: none;
 }
@@ -180,6 +200,19 @@
   .MainContent .M_MC_Swiper .swiper-slide button {
     height: 40px;
     font-size: 1rem;
+  }
+  .MainContent .M_MC_Swiper .swiper-button-prev,
+  .MainContent .M_MC_Swiper .swiper-button-next {
+    display: flex;
+    width: 36px;
+    height: 36px;
+  }
+  .MainContent .M_MC_Swiper .swiper-button-prev::after,
+  .MainContent .M_MC_Swiper .swiper-button-next::after {
+    font-size: 16px;
+  }
+  .MainContent .M_MC_Swiper .swiper-pagination {
+    display: none;
   }
   .MainContent .M_MC_QuickBtn {
     width: calc(min(94%, 1200px) - 6%);
