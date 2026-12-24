@@ -1,0 +1,138 @@
+@charset "utf-8";
+
+.MainNotice {
+  width: 1200px;
+  max-width: calc(100% - 40px);
+  margin: 30px auto 0;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+/* 헤더 위 더보기 */
+.MainNotice .notice_top {
+  width: 100%;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.MainNotice .notice_top a {
+  color: #bbbbbb;
+  font-size: 0.75rem;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.MainNotice .notice_top a:hover {
+  color: var(--main-color);
+}
+
+/* 공지사항 헤더 */
+.MainNotice .notice_header {
+  width: 100%;
+  height: 45px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* 번호 */
+.MainNotice .notice_no {
+  width: 80px;
+  text-align: center;
+}
+
+/* 제목 */
+.MainNotice .notice_title {
+  flex: 1;
+  padding: 0 15px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+
+/* 날짜 */
+.MainNotice .notice_date {
+  width: 140px;
+  color: #bbbbbb;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+/* 공지사항 슬라이드 */
+.MainNotice .notice_slide {
+  width: 100%;
+  height: 45px;
+  overflow: hidden;
+}
+
+.MainNotice .notice_slide_inner {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.MainNotice .notice_slide_inner > li {
+  width: 100%;
+  height: 45px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.MainNotice .notice_slide_inner > li:hover .notice_title {
+  color: var(--main-color);
+}
+
+/* 공지사항이 없을 때 */
+.MainNotice .notice_slide > p {
+  width: 100%;
+  height: 45px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #bbbbbb;
+  font-size: 0.9rem;
+}
+
+/* 태블릿 */
+@media (max-width: 1024px) {
+  .MainNotice {
+    width: 90%;
+    max-width: 100%;
+  }
+}
+
+/* 모바일 */
+@media (max-width: 640px) {
+  .MainNotice {
+    width: 100%;
+    margin-top: 20px;
+  }
+
+  .MainNotice .notice_no {
+    width: 45px;
+    font-size: 0.75rem;
+  }
+
+  .MainNotice .notice_title {
+    padding: 0 5px;
+    font-size: 0.8rem;
+  }
+
+  .MainNotice .notice_date {
+    width: 85px;
+    font-size: 0.7rem;
+  }
+}

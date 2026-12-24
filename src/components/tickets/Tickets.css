@@ -2,8 +2,10 @@
   position: relative;
   isolation: isolate;
   width: 100%;
-  min-height: 100vh;
-  padding: 120px 0 100px;
+  height: calc(100vh - 110px);
+  min-height: 650px;
+  box-sizing: border-box;
+  padding: 25px 0;
   background: #09090d;
   color: #f5f5f5;
   font-size: 1rem;
@@ -34,20 +36,25 @@
 .Tickets .Tickets_inner {
   position: relative;
   z-index: 2;
-  width: 90%;
+  width: 92%;
   max-width: 1500px;
+  height: 100%;
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
-  gap: 40px;
+  align-items: stretch;
+  gap: 35px;
 }
 .Tickets .Tickets_left {
-  width: 68%;
+  width: 70%;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 .Tickets h2 {
-  margin-bottom: 20px;
-  font-size: 1.375rem;
+  margin-bottom: 12px;
+  font-size: 1rem;
   font-weight: 700;
   color: #fff;
   letter-spacing: -0.5px;
@@ -56,7 +63,7 @@
 .Tickets .Tickets_region,
 .Tickets .Tickets_theater,
 .Tickets .Tickets_date {
-  margin-bottom: 35px;
+  margin-bottom: 12px;
 }
 .Tickets .Tickets_movie > ul,
 .Tickets .Tickets_region > ul,
@@ -64,7 +71,7 @@
 .Tickets .Tickets_date > ul {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 12px;
   padding: 0;
   list-style: none;
 }
@@ -73,8 +80,8 @@
 .Tickets .Tickets_theater > ul > button,
 .Tickets .Tickets_date > ul > button {
   flex-shrink: 0;
-  width: 35px;
-  height: 35px;
+  width: 40px;
+  height: 40px;
   border: 1px solid #454550;
   border-radius: 50%;
   background: rgba(35, 35, 45, 0.85);
@@ -119,16 +126,16 @@
   min-width: 0;
   cursor: pointer;
   text-align: center;
-  font-size: 1rem;
+  font-size: 0.875rem;
 }
 .Tickets .Tickets_movie .slider_track {
   align-items: stretch;
 }
 .Tickets .Tickets_movie .slider_track > li {
   flex: 0 0 20%;
+  padding: 4px;
   box-sizing: border-box;
   min-width: 0;
-  padding: 5px;
 }
 .Tickets .Tickets_movie .slider_track > li img {
   display: block;
@@ -143,7 +150,7 @@
 }
 .Tickets .Tickets_movie .slider_track > li.active img {
   border-color: #e71a0f;
-  transform: translateY(-5px);
+  transform: translateY(-3px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), 0 0 18px rgba(231, 26, 15, 0.35);
 }
 .Tickets .Tickets_region .slider_track > li,
@@ -151,7 +158,7 @@
 .Tickets .Tickets_date .slider_track > li {
   flex: 0 0 auto;
   min-width: 90px;
-  margin: 5px;
+  margin: 4px;
   padding: 12px 18px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 6px;
@@ -159,7 +166,7 @@
   color: #ddd;
   text-align: center;
   white-space: nowrap;
-  font-size: 1rem;
+  font-size: 0.875rem;
   transition: 0.2s;
 }
 .Tickets .Tickets_region .slider_track > li.active,
@@ -185,20 +192,19 @@
   color: #fff;
 }
 .Tickets .Tickets_screen {
-  margin-bottom: 35px;
+  margin-bottom: 12px;
 }
 .Tickets .Tickets_screen ul {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  padding: 0;
-  padding-left: 50px;
+  gap: 10px;
+  padding: 0 0 0 45px;
   list-style: none;
 }
 .Tickets .Tickets_screen ul li {
   min-width: 90px;
-  margin: 5px;
+  margin: 3px;
   padding: 12px 18px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 6px;
@@ -206,7 +212,7 @@
   color: #ddd;
   text-align: center;
   white-space: nowrap;
-  font-size: 1rem;
+  font-size: 0.875rem;
   cursor: pointer;
   transition: 0.2s;
 }
@@ -232,25 +238,25 @@
   color: #ccc;
 }
 .Tickets .Tickets_time {
-  margin-bottom: 35px;
+  margin-bottom: 12px;
 }
 .Tickets .Tickets_time ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   padding: 0;
   list-style: none;
 }
 .Tickets .Tickets_time ul li {
   min-width: 90px;
-  padding: 13px 15px;
+  padding: 12px 16px;
   border: 1px solid #41414c;
   border-radius: 5px;
   background: rgba(35, 35, 44, 0.85);
   text-align: center;
   cursor: pointer;
   color: #ccc;
-  font-size: 1rem;
+  font-size: 0.875rem;
   transition: 0.2s;
 }
 .Tickets .Tickets_time ul li:hover {
@@ -274,7 +280,7 @@
 .Tickets .Tickets_people ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 15px;
+  gap: 12px;
   padding: 0;
   list-style: none;
 }
@@ -282,17 +288,17 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 25px;
+  gap: 20px;
   min-width: 150px;
-  padding: 15px;
+  padding: 13px 15px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 5px;
   background: rgba(35, 35, 44, 0.85);
-  font-size: 1rem;
+  font-size: 0.875rem;
 }
 .Tickets .Tickets_people ul li p {
   margin: 0;
-  font-size: 1rem;
+  font-size: 0.875rem;
   color: #eee;
 }
 .Tickets .Tickets_people ul li > div {
@@ -309,19 +315,20 @@
   color: #ff827c;
 }
 .Tickets .Tickets_people ul li > div span {
-  min-width: 15px;
+  min-width: 18px;
   text-align: center;
   font-size: 1rem;
   color: #fff;
 }
 .Tickets .Tickets_right {
-  width: 28%;
+  width: 27%;
+  min-width: 230px;
 }
 .Tickets .Tickets_right figure {
   position: sticky;
-  top: 100px;
+  top: 20px;
   margin: 0;
-  padding: 25px;
+  padding: 20px;
   border: 1px solid rgba(255, 255, 255, 0.13);
   border-radius: 10px;
   background: radial-gradient(ellipse at 50% 0%, rgba(231, 26, 15, 0.18), transparent 60%), rgba(20, 20, 28, 0.88);
@@ -330,8 +337,9 @@
 }
 .Tickets .Tickets_right figure > img {
   display: block;
-  width: 210px;
-  margin: 0 auto 25px;
+  width: 180px;
+  max-width: 100%;
+  margin: 0 auto 15px;
   border-radius: 5px;
   aspect-ratio: 2/3;
   -o-object-fit: cover;
@@ -340,16 +348,16 @@
 }
 .Tickets .Tickets_right figure > div p {
   margin: 0;
-  padding: 10px 0;
+  padding: 9px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   color: #ccc;
-  font-size: 1rem;
-  line-height: 1.5;
+  font-size: 0.875rem;
+  line-height: 1.4;
 }
 .Tickets .Tickets_right figure > button {
   width: 100%;
-  height: 45px;
-  margin-top: 15px;
+  height: 48px;
+  margin-top: 14px;
   border: 0;
   border-radius: 5px;
   background: linear-gradient(100deg, #e71a0f, #b50e08);
@@ -381,6 +389,7 @@
   width: 100%;
   max-width: 650px;
   padding: 35px;
+  box-sizing: border-box;
   border: 1px solid #44444f;
   border-radius: 10px;
   background: radial-gradient(ellipse at 50% 0%, rgba(231, 26, 15, 0.13), transparent 60%), linear-gradient(145deg, #292932, #17171e);
@@ -388,7 +397,7 @@
   box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6);
 }
 .seat_modal_overlay .seat_screen {
-  margin-bottom: 45px;
+  margin-bottom: 35px;
   text-align: center;
 }
 .seat_modal_overlay .seat_screen .screen_line {
@@ -400,7 +409,7 @@
   box-shadow: 0 5px 20px rgba(255, 255, 255, 0.25);
 }
 .seat_modal_overlay .seat_screen span {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   letter-spacing: 5px;
   color: #aaaab5;
 }
@@ -409,7 +418,7 @@
   grid-template-columns: repeat(9, 1fr);
   gap: 9px;
   max-width: 450px;
-  margin: 0 auto 35px;
+  margin: 0 auto 30px;
 }
 .seat_modal_overlay .seat_grid .seat_btn {
   min-width: 0;
@@ -418,7 +427,7 @@
   border-radius: 5px;
   background: #383842;
   color: #eee;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   cursor: pointer;
   transition: 0.2s;
 }
@@ -445,8 +454,8 @@
   gap: 15px;
 }
 .seat_modal_overlay .seat_actions button {
-  min-width: 110px;
-  height: 42px;
+  min-width: 120px;
+  height: 46px;
   border: 0;
   border-radius: 5px;
   cursor: pointer;
@@ -470,19 +479,26 @@
 
 @media screen and (min-width: 768px) and (max-width: 1024px) {
   .Tickets {
-    padding: 100px 0 80px;
+    height: calc(100vh - 90px);
+    min-height: 700px;
+    padding: 25px 0;
+    overflow-y: auto;
   }
   .Tickets .Tickets_inner {
     width: 92%;
+    height: auto;
     flex-direction: column;
-    gap: 40px;
+    gap: 25px;
   }
   .Tickets .Tickets_left,
   .Tickets .Tickets_right {
     width: 100%;
   }
+  .Tickets .Tickets_left {
+    gap: 15px;
+  }
   .Tickets h2 {
-    font-size: 1.375rem;
+    font-size: 1rem;
   }
   .Tickets .Tickets_movie .slider_track > li {
     flex-basis: 20%;
@@ -492,22 +508,22 @@
   .Tickets .Tickets_date .slider_track > li {
     flex-basis: auto;
     min-width: 90px;
-    font-size: 1rem;
+    font-size: 0.875rem;
   }
   .Tickets .Tickets_right figure {
     position: static;
     display: grid;
-    grid-template-columns: 200px 1fr;
+    grid-template-columns: 180px 1fr;
     align-items: center;
-    gap: 25px;
+    gap: 20px;
   }
   .Tickets .Tickets_right figure > img {
-    width: 190px;
+    width: 170px;
     grid-row: span 2;
     margin: 0 auto;
   }
   .Tickets .Tickets_right figure > div p {
-    font-size: 1rem;
+    font-size: 0.875rem;
   }
   .Tickets .Tickets_right figure > button {
     grid-column: 2;
@@ -520,31 +536,36 @@
     gap: 8px;
   }
   .seat_modal_overlay .seat_grid .seat_btn {
-    font-size: 0.9rem;
+    font-size: 0.875rem;
   }
 }
 @media screen and (max-width: 767px) {
   .Tickets {
-    padding: 90px 0 50px;
+    height: calc(100vh - 90px);
+    min-height: 700px;
+    padding: 20px 0;
+    overflow-y: auto;
   }
   .Tickets .Tickets_inner {
     width: 94%;
+    height: auto;
     flex-direction: column;
-    gap: 30px;
+    gap: 25px;
   }
   .Tickets .Tickets_left,
   .Tickets .Tickets_right {
     width: 100%;
+    min-width: 0;
   }
   .Tickets h2 {
-    margin-bottom: 15px;
-    font-size: 1.125rem;
+    margin-bottom: 12px;
+    font-size: 1rem;
   }
   .Tickets .Tickets_movie,
   .Tickets .Tickets_region,
   .Tickets .Tickets_theater,
   .Tickets .Tickets_date {
-    margin-bottom: 30px;
+    margin-bottom: 20px;
   }
   .Tickets .Tickets_movie > ul,
   .Tickets .Tickets_region > ul,
@@ -556,9 +577,9 @@
   .Tickets .Tickets_region > ul > button,
   .Tickets .Tickets_theater > ul > button,
   .Tickets .Tickets_date > ul > button {
-    width: 30px;
-    height: 30px;
-    font-size: 0.9rem;
+    width: 36px;
+    height: 36px;
+    font-size: 0.875rem;
   }
   .Tickets .Tickets_movie .slider_track > li {
     flex: 0 0 33.333%;
@@ -570,25 +591,25 @@
     flex-basis: auto;
     min-width: 75px;
     margin: 4px;
-    padding: 10px 12px;
-    font-size: 0.9rem;
+    padding: 11px 13px;
+    font-size: 0.875rem;
   }
   .Tickets .Tickets_screen {
-    margin-bottom: 30px;
+    margin-bottom: 20px;
   }
   .Tickets .Tickets_screen ul {
     gap: 8px;
-    padding-left: 38px;
+    padding-left: 35px;
   }
   .Tickets .Tickets_screen ul li {
     min-width: 75px;
     flex: 0 1 auto;
     margin: 4px;
-    padding: 10px 12px;
-    font-size: 0.9rem;
+    padding: 11px 13px;
+    font-size: 0.875rem;
   }
   .Tickets .Tickets_time {
-    margin-bottom: 30px;
+    margin-bottom: 20px;
   }
   .Tickets .Tickets_time ul {
     gap: 10px;
@@ -597,7 +618,7 @@
     min-width: 0;
     flex: 1 1 25%;
     padding: 12px 8px;
-    font-size: 0.9rem;
+    font-size: 0.875rem;
   }
   .Tickets .Tickets_people ul {
     gap: 10px;
@@ -606,30 +627,30 @@
     flex: 1 1 40%;
     min-width: 0;
     gap: 10px;
-    padding: 12px;
-    font-size: 0.9rem;
+    padding: 13px;
+    font-size: 0.875rem;
   }
   .Tickets .Tickets_people ul li p,
   .Tickets .Tickets_people ul li > div span {
-    font-size: 0.9rem;
+    font-size: 0.875rem;
   }
   .Tickets .Tickets_people ul li > div {
-    gap: 10px;
+    gap: 12px;
   }
   .Tickets .Tickets_right figure {
     position: static;
-    padding: 20px;
+    padding: 18px;
   }
   .Tickets .Tickets_right figure > img {
-    width: 160px;
-    margin-bottom: 20px;
+    width: 150px;
+    margin-bottom: 15px;
   }
   .Tickets .Tickets_right figure > div p {
-    font-size: 0.9rem;
+    font-size: 0.875rem;
   }
   .Tickets .Tickets_right figure > button {
-    height: 45px;
-    font-size: 0.9rem;
+    height: 48px;
+    font-size: 1rem;
   }
   .seat_modal_overlay {
     padding: 12px;
@@ -638,17 +659,17 @@
     padding: 20px 12px;
   }
   .seat_modal_overlay .seat_screen {
-    margin-bottom: 30px;
+    margin-bottom: 25px;
   }
   .seat_modal_overlay .seat_screen span {
-    font-size: 0.9rem;
+    font-size: 0.875rem;
   }
   .seat_modal_overlay .seat_grid {
     gap: 5px;
     margin-bottom: 25px;
   }
   .seat_modal_overlay .seat_grid .seat_btn {
-    font-size: 0.9rem;
+    font-size: 0.875rem;
   }
   .seat_modal_overlay .seat_actions {
     gap: 10px;
@@ -656,7 +677,7 @@
   .seat_modal_overlay .seat_actions button {
     min-width: 0;
     flex: 1;
-    height: 42px;
-    font-size: 0.9rem;
+    height: 46px;
+    font-size: 0.875rem;
   }
 }/*# sourceMappingURL=Tickets.css.map */

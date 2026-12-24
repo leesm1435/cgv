@@ -2,7 +2,7 @@
 .noticeWrap {
   width: 1200px;
   margin: 0 auto;
-  padding: 100px 0px 50px 0px;
+  padding: 100px 0px 50px;
 }
 .noticeWrap > h2 {
   font-size: 2.5rem;
@@ -87,13 +87,18 @@
   text-align: center;
 }
 .noticeWrap > .pagination {
-  width: 100%;
+  width: -moz-fit-content;
+  width: fit-content;
   min-height: 35px;
   margin: 30px auto;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 8px;
+  float: none;
+  position: relative;
+  left: auto;
+  transform: none;
 }
 .noticeWrap > .pagination > button {
   min-width: 35px;
@@ -158,6 +163,12 @@
   .noticeWrap > .noticeTable > tbody > tr {
     height: 40px;
     line-height: 40px;
+  }
+  .noticeWrap > .pagination {
+    width: -moz-fit-content;
+    width: fit-content;
+    margin: 30px auto;
+    justify-content: center;
   }
 }
 /* 모바일 767px 이하 */
@@ -245,10 +256,19 @@
     line-height: 100px;
   }
   .noticeWrap > .pagination {
-    width: 100%;
+    width: -moz-fit-content;
+    width: fit-content;
+    min-height: 30px;
     margin: 25px auto;
-    gap: 5px;
+    display: flex;
     justify-content: center;
+    align-items: center;
+    gap: 5px;
+    float: none;
+    position: relative;
+    left: auto;
+    transform: none;
+    box-sizing: border-box;
   }
   .noticeWrap > .pagination > button {
     min-width: 30px;
